@@ -24,6 +24,7 @@
 | **Status dagger + Restage** (most cited) | Bleed/frost daggers (Reduvia, Blood Scavenger's Curved Swords early) | Dump a dagger combo → Restage doubles the bleed/frost buildup and damage. Deep invulnerability on Restage covers you. | Improved Character Skill Attack Power, Character Skill Cooldown Reduction, Starting armament inflicts blood loss / frost, Attack power up when facing frostbite-afflicted enemy, deep i-frames |
 | **Dagger chain reprise** | Daggers (Crown Medal) | Finishing a dagger chain triggers a free mini-Restage (36–39%) that ignores cooldown | [Duchess] Reprise events…, Improved Dagger Attack Power, Improved Attack Power with 3+ Daggers Equipped, chain-attack finisher boosts |
 | **Stealth / crit assassin** | Daggers (best crit multipliers) | Finale → kill under invisibility for stacking +15% AP. Backstab crits grant 9 s of stealth. | Defeating enemies while Art is active…, Become difficult to spot…, Improved Critical Hits (+1), Critical hits fill more of the Art gauge |
+| **Twinblade + Restage** | Str/Dex or bleed twinblades | Two-handed twinblade chains feed Restage. Deep i-frames on Restage cover her. | Vigor/Str swap (Str +24), Dormant Power: Twinblades, rally, Physical Attack Up |
 | **Divine / caster Duchess** (niche) | Dagger + seal or staff | Deep Mind+Faith swap (Faith +13) for incantation buffs, or Int-scaling magic | Mind and Faith swap, Faith or Int effects |
 
 ## Vessels
@@ -52,10 +53,10 @@ Ratings: **Status** = status dagger + Restage, **Chain** = dagger chain reprise,
 | [Duchess] Defeating enemies while Art is active ups attack power | std | +15% damage for 30 s per kill during Finale, stacking | niche | niche | core | niche | 16 |
 | [Duchess] Become difficult to spot and silence footsteps after landing critical from behind | std | 9 s of stealth after a backstab | skip | skip | good | skip | 17 |
 | [Duchess] Use Character Skill for Brief Invulnerability | deep | Restage grants 0.4 s of invulnerability, usable mid-animation, so it works as a panic button | core | core | core | core | 34 |
-| [Duchess] Improved Vigor and Strength, Reduced Mind | deep | Vigor +3, Str +24, Mind −14 | niche (Str weapons only) | skip | skip | skip | 6 deep, 1 std |
+| [Duchess] Improved Vigor and Strength, Reduced Mind | deep | Vigor +3, Str +24, Mind −14 | niche (Str weapons only); **good for twinblades** | skip | skip | skip | 6 deep, 1 std |
 | [Duchess] Improved Mind and Faith, Reduced Intelligence | deep | Mind +3, Faith +13, Int −5 | skip | skip | skip | core | 8 deep, 1 std |
 
-**Stat swaps:** Vigor/Str costs 14 Mind for +24 Str, which only matters with Strength-scaling weapons. Not a dagger build. Mind/Faith is cheap (Int −5) and is the core of a Faith Duchess. On a Dex dagger build it's roughly neutral filler. The standard copies come from DLC Scene relics (Grand Burning Scene 3 and Grand Drizzly Scene 1, Collector Signboard after the Dreglord), with magnitudes **(unverified)**.
+**Stat swaps:** Vigor/Str costs 14 Mind for +24 Str, which only matters with Strength-scaling weapons. Not a dagger build, but good for twinblades: most scale on Str and Dex, and +24 lifts her Str D to a quality spread **(unverified)**. Restage and Finale don't use FP, so the Mind loss only hurts weapon skills. Mind/Faith is cheap (Int −5) and is the core of a Faith Duchess. On a Dex dagger build it's roughly neutral filler. The standard copies come from DLC Scene relics (Grand Burning Scene 3 and Grand Drizzly Scene 1, Collector Signboard after the Dreglord), with magnitudes **(unverified)**.
 
 ## Remembrance / unique relics
 
