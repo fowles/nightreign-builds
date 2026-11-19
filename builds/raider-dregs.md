@@ -86,6 +86,27 @@ Utility, poise and flat curse penalties are still hand-weighted.
 
 **Near-tie (82.1, more damage):** swap the deep side for **R00288** Deep Polished Burning Scene (Physical Attack Up +3 *(curse: Reduced Dexterity and Faith)*; Improved Magic Damage Negation +2 *(curse: Rot Buildup When Below Max HP)*), **R01065** Deep Grand Tranquil Scene (Defeating enemies fills more of the Art gauge +1 *(curse: Repeated Evasions Lower Damage Negation)*; Greenspill Crystal Tear in possession at start of expedition *(**unverified_effect**)*; Physical Attack Up +4 *(curse: **Ultimate Art Charging Impaired**)*), and **R00128** in W (see the alternative below). Damage goes to 43.0, but it carries `Ultimate Art Charging Impaired` and an unverified flag. I'd skip it.
 
+## Sustain variant: Forgotten Raider's Goblet with rally +2
+
+**Score 80.4:** damage 26.2, sustain **71.2**, utility 5.0, penalties −22.0. This is the best rally +2 loadout by sustain (`--min-rally 2`), and the highest sustain of any Dregs loadout. It is 2.2 points behind the best pick on total, all of it damage.
+
+| Slot | Relic | Effects (curse attached) |
+|---|---|---|
+| Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
+| Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
+| Normal R | **R00844** The Night of Dregs | Status Ailment Gauges Slowly Increase Attack Power; Attacks Inflict Rot when Damage is Taken; Rot in Vicinity Causes Continuous HP Recovery |
+| Deep R | **R00162** Deep Polished Burning Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation)*; Max HP increased for each great enemy defeated at a Great Church. |
+| Deep G | **R00246** Deep Polished Tranquil Scene | Improved Damage Negation at Low HP; Improved Affinity Damage Negation |
+| Deep W | **R01209** Deep Grand Luminous Scene (Yellow) | Physical Attack Up +3 *(curse: Reduced Vigor and Arcane)*; Improved Lightning Damage Negation +2 *(curse: Reduced Dexterity and Faith)*; Improved Physical Damage Negation +1 *(curse: **Rot Buildup When Below Max HP**, the engine)* |
+
+- **Curses: 4, all mild.** Rot Buildup When Below Max HP (the engine). Repeated Evasions Lower Damage Negation: only chained dodges trigger it. Reduced Dexterity and Faith: near-free. Reduced Vigor and Arcane: ~5% max HP. No duplicates, and **no Strength loss**, unlike R00531 in the best pick.
+- **Dormant Powers:** none.
+- **`unverified_effect` flags:** none.
+- **Rally:** R00162 (+2).
+- **Sustain:** rally +2, max HP, Great Church max HP, Continuous HP Recovery, low-HP regen, Dregs rot regen, and negation for physical, affinity, lightning and low HP.
+- **Gives up:** one `Physical Attack Up` (+3 only, so damage 34 → 26) and the Retaliate debuff (R01860).
+- **Next best rally +2 loadouts:** Forgotten Goblet with R00288 / R01089 / R00128 (80.4, damage 34.1, sustain 60.7), and Raider's Chalice with R00128 (79.2, sustain 66.7, but 6 curses including Near Death Reduces Max HP).
+
 ## Alternative: Raider's Goblet (Normal R B Y / Deep R B Y), damage-leaning
 
 **Score 81.6:** damage 43.0, sustain 55.2, utility 5.0, penalties −21.7. One point behind, with 26% more damage and rally +2.

@@ -1,6 +1,6 @@
 """Raider Deep of Night loadout search: The Night of Dregs (R00844).
 
-Usage: python3 -I scripts/raider_dregs.py [--top N] [--vessel NAME] [--max-curses N] [--no-engine]
+Usage: python3 -I scripts/raider_dregs.py [--top N] [--vessel NAME] [--max-curses N] [--no-engine] [--min-rally N]
 
 Build: the charged-heavy Retaliate bruiser (scripts/raider_charged.py) with The
 Night of Dregs locked into a normal Red slot. Its three effects (wiki.gg):
@@ -290,6 +290,11 @@ STACKING = {
 }
 RALLY = "Partial HP Restoration upon Post-Damage Attacks"  # non-negotiable for melee (CLAUDE.md)
 
+
+def rally_tier(relics):
+    """Best rally tier in `relics` (0 = base), or -1 without rally."""
+    return max((family(e["text"])[1] for r in relics for e in r.effects if family(e["text"])[0] == RALLY), default=-1)
+
 # Prefix rules for effects not listed above.
 PREFIX_WEIGHTS = [
     ("Starting armament deals", -1, "damage"),  # converts the physical starting Greataxe
@@ -532,7 +537,7 @@ def curse_count(relics):
     return sum(len(r.curses) for r in relics)
 
 
-def top_triples(pool, colors, per_slot, keep, max_curses, context=(), require=None):
+def top_triples(pool, colors, per_slot, keep, max_curses, context=(), require=None, min_rally=-1):
     """Best relic triples (by triple score) for the given slot colors.
 
     Keeps the best `keep` / 2 triples with rally and the best `keep` / 2
@@ -552,6 +557,8 @@ def top_triples(pool, colors, per_slot, keep, max_curses, context=(), require=No
             continue
         if require and require not in ids:
             continue
+        if rally_tier(combo) < min_rally:
+            continue
         seen.add(ids)
         out.append((score(combo + tuple(context)), combo))
     out.sort(key=lambda t: -t[0])
@@ -560,7 +567,7 @@ def top_triples(pool, colors, per_slot, keep, max_curses, context=(), require=No
     return with_rally[: keep // 2] + without[: keep // 2]
 
 
-def search(relics, normal, deep, per_slot, keep, max_curses=99, no_engine=False):
+def search(relics, normal, deep, per_slot, keep, max_curses=99, no_engine=False, min_rally=-1):
     relics = [r for r in relics if not r.excluded]
     if no_engine:  # comparison: no self-buildup curses, Dregs ramp from enemy buildup only
         relics = [r for r in relics if not ENGINE_CURSES & set(r.curses)]
@@ -574,7 +581,8 @@ def search(relics, normal, deep, per_slot, keep, max_curses=99, no_engine=False)
     dp = [r for r in relics if r.kind == "deep" and r.solo > DISQUALIFY / 2]
     nt = top_triples(std, normal, per_slot, keep, max_curses, require=DREGS)
     # Deep triples are ranked with Dregs present, so engine curses get credit.
-    dt = top_triples(dp, deep, per_slot, keep, max_curses, context=dregs)
+    # Rally +2 only exists on deep relics, so --min-rally filters the deep side.
+    dt = top_triples(dp, deep, per_slot, keep, max_curses, context=dregs, min_rally=min_rally)
     results = []
     for _, n in nt:
         for _, d in dt:
@@ -613,6 +621,7 @@ def main():
     ap.add_argument("--keep", type=int, default=2000)
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
     ap.add_argument("--no-engine", action="store_true", help="drop relics with self-buildup curses")
+    ap.add_argument("--min-rally", type=int, default=-1, help="require a deep rally relic of at least this tier")
     args = ap.parse_args()
     relics = load()
     summary = []
@@ -621,7 +630,7 @@ def main():
             continue
         if "R" not in normal and "W" not in normal:
             continue  # no slot for The Night of Dregs (Red)
-        res = search(relics, normal, deep, args.per_slot, args.keep, args.max_curses, args.no_engine)
+        res = search(relics, normal, deep, args.per_slot, args.keep, args.max_curses, args.no_engine, args.min_rally)
         best = res[0][1] + res[0][2]
         has_rally = any(RALLY in r.fams for r in best)
         summary.append((res[0][0], name, breakdown(best), has_rally))
