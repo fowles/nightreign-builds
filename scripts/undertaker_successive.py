@@ -1,6 +1,6 @@
 """Undertaker Deep of Night loadout search: successive-attack light chains, survivability first.
 
-Usage: python3 -I scripts/undertaker_successive.py [--weapon hammer|dual|twinblade|curved]
+Usage: python3 -I scripts/undertaker_successive.py [--weapon hammer|dual|twinblade|curved|fist]
        [--top N] [--vessel NAME] [--max-curses N] [--no-necklace]
 
 Build: Undertaker keeps light-attack chains going inside Trance (30% negation,
@@ -16,6 +16,7 @@ Weapon variants (--weapon):
   dual       power-stanced hammers (two light-chain hammers)
   twinblade  a Str/Dex twinblade drop, with the [Undertaker] Dex swap
   curved     a curved sword drop (paired or single), with the Dex swap
+  fist       paired fists from a drop (Caestus, Spiked Caestus, Katar...), no Dex swap
 
 Reuses the scoring engine in scripts/raider_charged.py (damage and sustain
 products, curses, stacking). This script replaces its coverage, weights, curse,
@@ -44,19 +45,22 @@ WEAPONS = {
     # Blade classes need a drop and a Dex swap; the starting hammer covers the early run.
     "twinblade": dict(scope=0.5, cls="Twinblade", plural="Twinblades", three=0.1, two_hand=2, two_arm=0.5, dex_swap=12),
     "curved": dict(scope=0.5, cls="Curved Sword", plural="Curved Swords", three=0.2, two_hand=0.5, two_arm=2, dex_swap=12),
+    # Fists come paired and chain fast. Str/Dex scaling, so no stat swap needed.
+    "fist": dict(scope=0.5, cls="Fist", plural="Fists", three=0.25, two_hand=0.5, two_arm=3, dex_swap=None, drop=True),
 }
 
 
 def configure(weapon):
     w = WEAPONS[weapon]
     blade = w["dex_swap"] is not None
+    drop = w.get("drop", blade)  # main weapon needs a drop; the starting hammer covers the early run
     cls, plural = w["cls"], w["plural"]
     rc.COVERAGE.clear()
     rc.COVERAGE.update({
         "all": 1.0,  # everything is physical: hammer chains, Hex
         "weapon": w["scope"],
         # Starting hammer before a blade drops (blade variants only).
-        "hammer": 0.2 if blade else 0.0,
+        "hammer": 0.2 if drop else 0.0,
         "initial": 0.12,  # first hit of each light chain: ~1/5 of chain damage x ~0.6 of damage from light chains
         "skill": 0.05,  # weapon skill (Prayerful Strike heals; small damage share)
         "crit": 0.04,  # stance-break crits; Trance chains break stance well
@@ -88,7 +92,7 @@ def configure(weapon):
         "Attack power up when facing scarlet rot-afflicted enemy": rc.pct([1, 1.5, 2]),
         "Strength": [0, 1.5, 2, 3],  # guess; Str A
         "Faith": [0, 1, 1.5, 2],  # guess; Faith A, Marika's Hammer
-        "Dexterity": [0, 1, 1.5, 2] if blade else [0, 0, 0, 0],
+        "Dexterity": [0, 1, 1.5, 2] if blade else [0, 0.5, 0.8, 1] if drop else [0, 0, 0, 0],
         "Improved Stance-Breaking when Two-Handing": [w["two_hand"]],  # hand-weighted
         "Improved Stance-Breaking when Wielding Two Armaments": [w["two_arm"]],  # hand-weighted
         MIND_SWAP: [-8],  # Str -15 on a Str A build
@@ -98,6 +102,7 @@ def configure(weapon):
         # Dex +19 on a Str/Dex blade: guessed +12% AR on blade hits. Its Vigor and
         # Faith costs are scored in penalties (see stat_cost()).
         damage[DEX_SWAP] = rc.pct([w["dex_swap"]], "weapon")
+    if drop:
         damage["Improved Hammer Attack Power"] = rc.pct([10], "hammer")
     sustain = {
         # Rally: meta anchor, non-negotiable for melee. Trance eats a hit, the next
@@ -135,7 +140,7 @@ def configure(weapon):
         # way to a boss is occasional (guess).
         "[Undertaker] Contact with allies restores their HP while Ultimate Art is activated": rc.team([3]),
     }
-    if blade:
+    if drop:
         sustain["HP Restoration upon Hammer Attacks"] = rc.heal([0.07])  # early run only
     utility = {
         # All hand-weighted. Trance uptime is this build's defense, so cooldown is worth more than usual.
@@ -165,11 +170,11 @@ def configure(weapon):
     }
     # Starting armament conversions turn the physical starting hammer elemental.
     rc.PREFIX_WEIGHTS = [
-        ("Starting armament deals", -1 if not blade else -0.3, "damage"),
-        ("Starting armament inflicts", 0.5 if not blade else 0.2, "damage"),
+        ("Starting armament deals", -0.3 if drop else -1, "damage"),
+        ("Starting armament inflicts", 0.2 if drop else 0.5, "damage"),
         ("Changes compatible armament's incantation", 0, "utility"),
     ]
-    rc.DORMANT_OK = {"Hammers": 0} if not blade else {plural: 3, "Hammers": -1}
+    rc.DORMANT_OK = {plural: 3, "Hammers": -1} if drop else {"Hammers": 0}
     rc.CURSE_PENALTY.clear()
     rc.CURSE_PENALTY.update({
         "Taking Damage Causes Death Buildup": rc.DISQUALIFY,  # frontline tank in Trance
@@ -180,7 +185,7 @@ def configure(weapon):
         "Taking Damage Causes Blood Loss Buildup": -6,
         "Taking Damage Causes Madness Buildup": -6,
         "Ultimate Art Charging Impaired": -10,  # Art buff and Hex -> Trance both ride on Hex
-        "Reduced Intelligence and Dexterity": -3 if blade else -0.5,
+        "Reduced Intelligence and Dexterity": -3 if blade else -1 if drop else -0.5,
         "Reduced Dexterity and Faith": -4 if blade else -2.5,
         "Reduced Strength and Intelligence": -2.5 if blade else -5,  # Str A
         "Reduced Faith and Strength": -3 if blade else -5,

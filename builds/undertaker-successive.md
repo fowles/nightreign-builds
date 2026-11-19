@@ -1,6 +1,6 @@
 # Undertaker: Successive Attacks / Survivability
 
-> Run 2026-11-19 with `scripts/undertaker_successive.py --weapon hammer|dual|twinblade|curved`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights, curse, Dormant Power and vessel tables at the top of the script. Every vessel with a normal Green or White slot was searched with **Glass Necklace (R01931) locked in**. The other two normal slots use the top 60 relics per slot, and the deep side keeps the best 1500 triples. Every loadout must carry rally.
+> Run 2026-11-19 with `scripts/undertaker_successive.py --weapon hammer|dual|twinblade|curved|fist`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights, curse, Dormant Power and vessel tables at the top of the script. Every vessel with a normal Green or White slot was searched with **Glass Necklace (R01931) locked in**. The other two normal slots use the top 60 relics per slot, and the deep side keeps the best 1500 triples. Every loadout must carry rally.
 >
 > **Build as I read it:** Undertaker lives inside Trance (30% negation, hyperarmor) and keeps light-attack chains going. That keeps up Glass Necklace's `Successive Attacks Boost Attack Power`, the only copy you own. Trance tanks hits, and rally heals them back on the next chain. Loathsome Hex closes gaps and triggers the Art attack buff. The deep `Executing Art readies Character Skill` puts her straight back into Trance after Hex.
 >
@@ -101,6 +101,7 @@ If you'd rather feel the chain bonus, take the first swap: −7.3 points, almost
 | **Single hammer** (Undertaker's Hammer, Marika's Hammer) | Best | Sealed Urn 76.0 | Meta pick. Light chains on hammers are what the chain tags were tuned for. |
 | **Dual hammers** (power-stanced) | Good, **same relics** | Sealed Urn 76.0 (identical loadout) | Paired light chains hit more often, so Successive Attacks ramps faster. Two-Armaments stance-breaking and `3+ Hammers` gain value but still don't make the cut, so the Sealed Urn and Urn loadouts are unchanged. The Chalice rises to 75.0 (damage-leaning, below). |
 | **Twinblade / curved sword** with the `[Undertaker]` Dex swap | **Poor fit for survivability** | Chalice 75.6 / 77.1, but sustain only 39.6 | The search reaches that total only by stacking `Physical Attack Up` relics with Str-reducing curses: **6 curses**, including `Lower Attack When Below Max HP`, plus the Dex swap's Vigor −5 / Faith −13. On the Sealed Urn the search keeps the hammer loadout. It needs a blade drop, and the +12% Dex-swap gain is a guess. Skip it. |
+| **Paired fists** (Caestus, Spiked Caestus, Katar, etc.) | **Good**, same top loadout | Sealed Urn 75.0 (identical relics); Chalice 74.9 with sustain 48.4 | Fast paired jabs keep Successive Attacks and the chain-finisher up. **None of the fist relics you own make any loadout** (`Improved Fist Attack Power`, `3+ Fists`, `HP Restoration upon Fist Attacks`). The Sealed Urn loses only the hammer FP effect (−1). The one fist-specific pick is the Fists Dormant Power on R01158. Needs a fist drop, and no guide covers fists on Undertaker, so how her moveset and Trance work with them is **unverified**. |
 | Great hammers | Not scored | — | Too slow to keep Successive Attacks up. The character file flags them as off-kit **(unverified)**. |
 
 ### Damage-leaning option: Undertaker's Chalice (Normal G Y W / Deep B G Y), dual hammers
@@ -120,6 +121,27 @@ If you'd rather feel the chain bonus, take the first swap: −7.3 points, almost
 - **Dormant Powers:** none. **Flags:** R01931. **Rally:** R00128 (+2).
 - No `Executing Art readies Character Skill` on this loadout: Hex no longer resets Trance.
 - Chalice normal colors are disputed: Fextralife says R Y Y, which has no slot for the Necklace. Check the game before you build it.
+
+### Fist option: Undertaker's Chalice (Normal G Y W / Deep B G Y), paired fists
+
+**Score 74.9:** damage 19.2, sustain 48.4, utility 10.0, penalties −2.7. With fists, the Chalice is a real survivability pick, unlike the damage-leaning hammer version. It carries the chain-finisher tag, max HP plus regen, rally +2, and Hex → Trance, with only 2 curses.
+
+| Slot | Relic | Effects (curse attached) |
+|---|---|---|
+| Normal G | **R01931** Glass Necklace | [Undertaker] Activating Ultimate Art increases attack power; Successive Attacks Boost Attack Power *(scanner flag)*; Ultimate Art Auto Charge +3 |
+| Normal Y | **R01444** Grand Luminous Scene | [Undertaker] Attack power increased by landing the final blow of a chain attack; Improved Stance-Breaking when Wielding Two Armaments; Character Skill Cooldown Reduction +3 |
+| Normal W | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
+| Deep B | **R01158** Deep Grand Drizzly Scene | [Undertaker] Executing Art readies Character Skill; FP Restoration upon Flail Attacks *(0)*; **Dormant Power Helps Discover Fists** |
+| Deep G | **R00186** Deep Polished Tranquil Scene | Flask Also Heals Allies; Attack power up when facing poison-afflicted enemy |
+| Deep Y | **R00128** Deep Polished Luminous Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Reduced Vigor and Arcane)*; Physical Attack Up +4 *(curse: Reduced Intelligence and Dexterity)* |
+
+- **Curses: 2.** Reduced Vigor and Arcane costs ~5% max HP (scored). Reduced Intelligence and Dexterity is near-free, though Dex matters slightly on fists.
+- **Dormant Powers: Fists (R01158).** Scored **+3**, not neutral: Undertaker's default drop pool is hammers, so this raises fist availability, the same reasoning as the Duchess twinblade build. If you count it as neutral, R01097 (Hex → Trance; boluses; Lightning Damage Negation Up, no Dormant Power) takes the slot instead, and the loadout scores about 72–73.
+- **Flags:** R01931. **Rally:** R00128 (+2).
+- Chalice normal colors are disputed (Fextralife R Y Y would have no slot for the Necklace).
+- **Starter-vessel version (Undertaker's Urn, 70.1):** the Urn alternative above, with R01097 swapped for R01158 (Fists Dormant Power) and R01421 for R00246.
+
+**Loop:** start on the hammer until fists drop, then the same Trance → chain → rally rhythm. Paired fist strings are long, so the chain-finisher and Successive Attacks stay up nearly all the time. Fists reach less far than hammers, so lean on Hex to close the gap.
 
 ## Unknowns
 
