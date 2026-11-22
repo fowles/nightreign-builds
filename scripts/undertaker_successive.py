@@ -15,7 +15,8 @@ Weapon variants (--weapon):
   hammer     one hammer, two-handed or with a seal (Undertaker's Hammer, Marika's Hammer)
   dual       power-stanced hammers (two light-chain hammers)
   twinblade  a Str/Dex twinblade drop, with the [Undertaker] Dex swap
-  curved     a curved sword drop (paired or single), with the Dex swap
+  curved     a curved sword drop (paired or single). Every loadout must carry the
+             [Undertaker] Dex swap: at base Dex 13 a curved sword isn't worth wielding
   fist       paired fists from a drop (Caestus, Spiked Caestus, Katar...), no Dex swap
 
 Reuses the scoring engine in scripts/raider_charged.py (damage and sustain
@@ -44,7 +45,10 @@ WEAPONS = {
     "dual": dict(scope=0.7, cls="Hammer", plural="Hammers", three=0.3, two_hand=0.5, two_arm=3, dex_swap=None),
     # Blade classes need a drop and a Dex swap; the starting hammer covers the early run.
     "twinblade": dict(scope=0.5, cls="Twinblade", plural="Twinblades", three=0.1, two_hand=2, two_arm=0.5, dex_swap=12),
-    "curved": dict(scope=0.5, cls="Curved Sword", plural="Curved Swords", three=0.2, two_hand=0.5, two_arm=2, dex_swap=12),
+    # Curved swords lean on Dex (Scimitar, Shamshir, Bandit's Curved Sword), so Dex
+    # 13 -> 32 gains more than on a Str/Dex twinblade: guessed +20% AR (unverified).
+    # The swap is required: without it the class isn't worth picking up.
+    "curved": dict(scope=0.5, cls="Curved Sword", plural="Curved Swords", three=0.2, two_hand=0.5, two_arm=2, dex_swap=20, require_dex=True),
     # Fists come paired and chain fast. Str/Dex scaling, so no stat swap needed.
     "fist": dict(scope=0.5, cls="Fist", plural="Fists", three=0.25, two_hand=0.5, two_arm=3, dex_swap=None, drop=True),
 }
@@ -210,6 +214,9 @@ def configure(weapon):
 
 
 STAT_COST = 0.0
+# Search-only bonus for carrying the Dex swap when the weapon requires it. It keeps
+# swap relics through the per-slot and triple cuts; results are rescored without it.
+REQUIRE_BONUS = 0.0
 _breakdown = rc.breakdown
 
 
@@ -217,7 +224,7 @@ def breakdown(relics):
     """rc.breakdown plus the Dex swap's stat costs, as a penalty."""
     parts = _breakdown(relics)
     if any(DEX_SWAP in r.cats for r in relics):
-        parts["penalties"] += STAT_COST
+        parts["penalties"] += STAT_COST + REQUIRE_BONUS
     return parts
 
 
@@ -282,8 +289,11 @@ def search(relics, normal, deep, per_slot, keep, max_curses, lock):
         for _, d in dt:
             if rc.curse_count(n + d) <= max_curses:
                 results.append((rc.score(n + d), n, d))
+    results = [t for t in results if has(t[1] + t[2], rc.RALLY)]  # rally is non-negotiable for melee
+    if REQUIRE_BONUS:
+        results = [(rc.score(n + d) - REQUIRE_BONUS, n, d) for _, n, d in results if has(n + d, DEX_SWAP)]
     results.sort(key=lambda t: -t[0])
-    return [t for t in results if has(t[1] + t[2], rc.RALLY)]  # rally is non-negotiable for melee
+    return results
 
 
 def main():
@@ -299,7 +309,9 @@ def main():
     configure(args.weapon)
     rc.VESSELS.clear()
     rc.VESSELS.update(VESSELS)
-    relics = rc.load()
+    global REQUIRE_BONUS
+    REQUIRE_BONUS = 100.0 if WEAPONS[args.weapon].get("require_dex") else 0.0
+    relics = rc.load()  # relic solo scores include the bonus, so swap relics rank first
     lock = not args.no_necklace
     summary = []
     for name, (normal, deep) in VESSELS.items():
@@ -308,8 +320,10 @@ def main():
         if lock and not any(c in "GW" for c in normal):
             continue  # no normal slot for Glass Necklace (Green)
         res = search(relics, normal, deep, args.per_slot, args.keep, args.max_curses, lock)
+        bonus, REQUIRE_BONUS = REQUIRE_BONUS, 0.0  # describe() and the summary show true scores
         if not res:
             print(f"--- {name}: no loadout meets the requirements")
+            REQUIRE_BONUS = bonus
             continue
         best = res[0][1] + res[0][2]
         summary.append((res[0][0], name, rc.breakdown(best)))
@@ -317,6 +331,7 @@ def main():
         for total, n, d in res[: args.top]:
             print(rc.describe(total, n, d, normal, deep))
         print()
+        REQUIRE_BONUS = bonus
     print(f"=== summary ({args.weapon})")
     for s, name, parts in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:32}  {rc.format_parts(parts)}")
