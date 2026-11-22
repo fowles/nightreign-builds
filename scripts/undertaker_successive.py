@@ -9,7 +9,8 @@ hyperarmor), so the chain-finisher buff and Glass Necklace's
 tanks. Loathsome Hex closes gaps, triggers the Art attack buff, and with the deep
 `Executing Art readies Character Skill` she goes straight back into Trance.
 Glass Necklace (R01931, Green, the only relic with Successive Attacks) is locked
-into a normal slot unless --no-necklace.
+into a normal slot unless --no-necklace. Weapon-drop variants (twinblade, curved,
+fist) must carry a Dormant Power for their weapon.
 
 Weapon variants (--weapon):
   hammer     one hammer, two-handed or with a seal (Undertaker's Hammer, Marika's Hammer)
@@ -178,7 +179,9 @@ def configure(weapon):
         ("Starting armament inflicts", 0.2 if drop else 0.5, "damage"),
         ("Changes compatible armament's incantation", 0, "utility"),
     ]
-    rc.DORMANT_OK = {plural: 3, "Hammers": -1} if drop else {"Hammers": 0}
+    # Drop variants must carry their own weapon's Dormant Power (see main), so it
+    # scores neutral; a Hammers one would dilute it.
+    rc.DORMANT_OK = {plural: 0, "Hammers": -1} if drop else {"Hammers": 0}
     rc.CURSE_PENALTY.clear()
     rc.CURSE_PENALTY.update({
         "Taking Damage Causes Death Buildup": rc.DISQUALIFY,  # frontline tank in Trance
@@ -214,17 +217,21 @@ def configure(weapon):
 
 
 STAT_COST = 0.0
-# Search-only bonus for carrying the Dex swap when the weapon requires it. It keeps
-# swap relics through the per-slot and triple cuts; results are rescored without it.
+# Loadout requirements for the weapon variant: predicates over a relic list. Every
+# loadout must meet all of them. During search each met requirement adds
+# REQUIRE_BONUS, which keeps qualifying relics through the per-slot and triple
+# cuts; results are rescored without it.
+REQUIRES = []
 REQUIRE_BONUS = 0.0
 _breakdown = rc.breakdown
 
 
 def breakdown(relics):
-    """rc.breakdown plus the Dex swap's stat costs, as a penalty."""
+    """rc.breakdown plus the Dex swap's stat costs (as a penalty) and the search bonus."""
     parts = _breakdown(relics)
     if any(DEX_SWAP in r.cats for r in relics):
-        parts["penalties"] += STAT_COST + REQUIRE_BONUS
+        parts["penalties"] += STAT_COST
+    parts["penalties"] += REQUIRE_BONUS * sum(req(relics) for req in REQUIRES)
     return parts
 
 
@@ -290,8 +297,9 @@ def search(relics, normal, deep, per_slot, keep, max_curses, lock):
             if rc.curse_count(n + d) <= max_curses:
                 results.append((rc.score(n + d), n, d))
     results = [t for t in results if has(t[1] + t[2], rc.RALLY)]  # rally is non-negotiable for melee
-    if REQUIRE_BONUS:
-        results = [(rc.score(n + d) - REQUIRE_BONUS, n, d) for _, n, d in results if has(n + d, DEX_SWAP)]
+    if REQUIRES:
+        full = REQUIRE_BONUS * len(REQUIRES)
+        results = [(t - full, n, d) for t, n, d in results if all(req(n + d) for req in REQUIRES)]
     results.sort(key=lambda t: -t[0])
     return results
 
@@ -310,8 +318,19 @@ def main():
     rc.VESSELS.clear()
     rc.VESSELS.update(VESSELS)
     global REQUIRE_BONUS
-    REQUIRE_BONUS = 100.0 if WEAPONS[args.weapon].get("require_dex") else 0.0
-    relics = rc.load()  # relic solo scores include the bonus, so swap relics rank first
+    w = WEAPONS[args.weapon]
+    REQUIRES.clear()
+    if w.get("drop", w["dex_swap"] is not None):
+        # A weapon-drop variant must carry its own weapon's Dormant Power.
+        REQUIRES.append(lambda rs, p=w["plural"]: any(p in r.dormant for r in rs))
+    if w.get("require_dex"):
+        REQUIRES.append(lambda rs: any(DEX_SWAP in r.cats for r in rs))
+    REQUIRE_BONUS = 100.0 if REQUIRES else 0.0
+    relics = rc.load()  # relic solo scores include the bonus, so qualifying relics rank first
+    bonus, REQUIRE_BONUS = REQUIRE_BONUS, 0.0
+    true_solo = {r.id: rc.score([r]) for r in relics}  # for display
+    search_solo = {r.id: r.solo for r in relics}
+    REQUIRE_BONUS = bonus
     lock = not args.no_necklace
     summary = []
     for name, (normal, deep) in VESSELS.items():
@@ -320,11 +339,12 @@ def main():
         if lock and not any(c in "GW" for c in normal):
             continue  # no normal slot for Glass Necklace (Green)
         res = search(relics, normal, deep, args.per_slot, args.keep, args.max_curses, lock)
-        bonus, REQUIRE_BONUS = REQUIRE_BONUS, 0.0  # describe() and the summary show true scores
         if not res:
             print(f"--- {name}: no loadout meets the requirements")
-            REQUIRE_BONUS = bonus
             continue
+        bonus, REQUIRE_BONUS = REQUIRE_BONUS, 0.0  # describe() and the summary show true scores
+        for r in relics:
+            r.solo = true_solo[r.id]
         best = res[0][1] + res[0][2]
         summary.append((res[0][0], name, rc.breakdown(best)))
         print(f"=== {name}  normal {normal} / deep {deep}")
@@ -332,6 +352,8 @@ def main():
             print(rc.describe(total, n, d, normal, deep))
         print()
         REQUIRE_BONUS = bonus
+        for r in relics:
+            r.solo = search_solo[r.id]
     print(f"=== summary ({args.weapon})")
     for s, name, parts in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:32}  {rc.format_parts(parts)}")

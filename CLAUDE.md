@@ -58,6 +58,7 @@ Weight = **focus × size × coverage × uptime × availability**, scored at **0.
 2. **Dormant Power effects matter a lot.** `Dormant Power Helps Discover <Weapon>` changes what weapons drop during the run.
    - Avoid any Dormant Power for a weapon type the build doesn't use. Treat it as a real negative, not filler.
    - A Dormant Power for the build's own weapon is **neutral**: allowed, but not needed. The character's default drop pool is fine.
+   - **Exception: a weapon-specific variant must carry a Dormant Power for its weapon.** That's any build or variant whose weapon has to drop rather than being the character's default (e.g. curved swords on Undertaker). Every loadout for it must include that Dormant Power; it's scored neutral, since all of them carry it.
    - Several conflicting Dormant Powers dilute each other. Never stack them by accident.
    - Always flag which Dormant Powers a loadout carries, if any.
 3. **Curses: judge each one against the build.**
@@ -100,7 +101,7 @@ Grails usable by every Nightfarer:
 
 ## Character notes
 
-Read the Nightfarer's file before building for them. Each covers kit and stat scaling, meta archetypes, vessels, every `[Character]`-tagged effect (with how many I own), remembrance relics (with `relic_id`s), key universal effects, on-build Dormant Powers, curse judgments, patch history, and sources. Character files are reference only: don't put builds in them. Each build gets its own file in `builds/`, named `<nightfarer>-<goal>.md` (e.g. `builds/guardian-sustain.md`), with the full presentation from the workflow above. Update a build's file when it changes.
+Read the Nightfarer's file before building for them. Each covers kit and stat scaling, meta archetypes, vessels, every `[Character]`-tagged effect (with how many I own), remembrance relics (with `relic_id`s), key universal effects, on-build Dormant Powers, curse judgments, patch history, and sources. Character files are reference only: don't put builds in them. Each build gets its own file in `builds/`, named `<nightfarer>-<goal>.md` (e.g. `builds/guardian-sustain.md`), with the full presentation from the workflow above. Each weapon-specific variant of a build gets its own file too, named `<nightfarer>-<goal>-<weapon>.md` (e.g. `builds/undertaker-successive-curved.md`), and links back to the base build. Update a build's file when it changes.
 
 | Nightfarer | File |
 |---|---|
