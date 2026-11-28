@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12,<3.14"
-# dependencies = ["opencv-python-headless", "numpy", "pytesseract", "rapidfuzz"]
+# dependencies = ["opencv-python-headless", "numpy", "tesserocr", "rapidfuzz"]
 # ///
 """Build a relic DB from a screen recording of the Relic Rites "All Relics" grid.
 
@@ -34,7 +34,9 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -43,7 +45,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-import pytesseract
+import tesserocr
 from rapidfuzz import fuzz, process
 from rapidfuzz.distance import Levenshtein
 
@@ -317,6 +319,46 @@ def ink_span(img_bgr, max_gap):
     return int(xs[0]), int(end) + 1
 
 
+def tessdata_dir() -> str:
+    """The tessdata folder: $TESSDATA_PREFIX, else the one the tesseract CLI reports
+    (the tesserocr wheel bundles libtesseract but no language data)."""
+    if os.environ.get("TESSDATA_PREFIX"):
+        return os.environ["TESSDATA_PREFIX"]
+    out = subprocess.run(["tesseract", "--list-langs"], capture_output=True, text=True)
+    m = re.search(r'"(.+?)"', out.stdout + out.stderr)
+    if not m:
+        sys.exit("cannot find tessdata: install tesseract or set TESSDATA_PREFIX")
+    return m.group(1)
+
+
+_TESS = None  # one engine per process: loading the model costs more than reading a line
+
+
+def ocr_words(gray, psm):
+    """Words tesseract reads in a grayscale image: {text, conf, left, width} lists, in the
+    shape of pytesseract.image_to_data's word rows."""
+    global _TESS
+    if _TESS is None:
+        _TESS = tesserocr.PyTessBaseAPI(path=tessdata_dir(), lang="eng")
+    api = _TESS
+    api.SetPageSegMode(psm)
+    gray = np.ascontiguousarray(gray)
+    api.SetImageBytes(gray.tobytes(), gray.shape[1], gray.shape[0], 1, gray.shape[1])
+    api.Recognize()
+    data = {"text": [], "conf": [], "left": [], "width": []}
+    it, level = api.GetIterator(), tesserocr.RIL.WORD
+    if it is not None and not it.Empty(level):
+        while True:
+            x0, _, x1, _ = it.BoundingBox(level)
+            data["text"].append(it.GetUTF8Text(level) or "")
+            data["conf"].append(it.Confidence(level))
+            data["left"].append(x0)
+            data["width"].append(x1 - x0)
+            if not it.Next(level):
+                break
+    return data
+
+
 def ocr_line(img_bgr, max_gap=None, margin=6, variant=0):
     """One text line -> (text, x0, x1, conf) in crop px, or None.
 
@@ -331,10 +373,8 @@ def ocr_line(img_bgr, max_gap=None, margin=6, variant=0):
             return None
         off = max(span[0] - margin, 0)
         img_bgr = img_bgr[:, off : span[1] + margin]
-    for psm in (7, 8):
-        data = pytesseract.image_to_data(
-            prep(img_bgr, variant), config=f"--psm {psm}", output_type=pytesseract.Output.DICT
-        )
+    for psm in (tesserocr.PSM.SINGLE_LINE, tesserocr.PSM.SINGLE_WORD):
+        data = ocr_words(prep(img_bgr, variant), psm)
         ks = [k for k, w in enumerate(data["text"]) if w.strip()]
         if ks:
             break
@@ -968,7 +1008,7 @@ def main():
             "scan_id": scan_id,
             "source": args.source or str(args.video),
             "created_at": dt.datetime.now().astimezone().isoformat(),
-            "model": f"scan_relics.py/tesseract-{pytesseract.get_tesseract_version()}",
+            "model": f"scan_relics.py/tesseract-{tesserocr.tesseract_version().split()[1]}",
             "relic_count": total,
             "added": len(out) - reused,
             "reactivated": 0,
