@@ -1,6 +1,6 @@
 # Revenant: Beast Claw
 
-> Run 2026-11-02 with `python3 -I scripts/revenant_incant.py --build beast --min-focus 3`; re-run 2026-11-28 on the new relic DB. The Chalice (41.2) now edges out the Urn (41.0), the Beast Claw flags are gone, and my Goblet pick keeps its relics at 38.3. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
+> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build beast --min-focus 3`; re-run 2026-11-28 on the new relic DB. The Chalice (41.2) now edges out the Urn (41.0), the Beast Claw flags are gone, and my Goblet pick keeps its relics at 38.3. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
 >
 > **Requirements:** a `Beast Claw` spell relic, plus at least 3 copies of `Physical Attack Up` or `Improved Bestial Incantations`.
 >

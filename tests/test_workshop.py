@@ -1,6 +1,6 @@
 """Tests for the build-file format and the workshop server.
 
-Run: python3 -I -m unittest discover -s tests
+Run: uv run -m unittest discover -s tests
 """
 import argparse
 import json

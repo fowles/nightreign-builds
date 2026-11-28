@@ -1,6 +1,6 @@
 """Wylder Deep of Night loadout search: skill use, with a required base set.
 
-Usage: python3 -I scripts/wylder_skill.py [--top N] [--vessel NAME] [--bleed PCT] [--skill-share F]
+Usage: uv run scripts/wylder_skill.py [--top N] [--vessel NAME] [--bleed PCT] [--skill-share F]
 
 Build: The Wylder's Earring (two Claw Shots), The Will of the Balancers and The Will
 of Balance (your rule) fill all three normal slots. Wylder opens with Claw Shot and

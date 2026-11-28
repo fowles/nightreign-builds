@@ -16,7 +16,7 @@ three *kept* relics dominate it: then any loadout using it can swap in one not a
 Relics are walked best-first (topological order of dominance) and kept unless three kept
 relics already dominate them.
 
-Usage: python -I scripts/dominated_relics.py [mfk-relicdb.json] [--md builds/out.md]
+Usage: uv run scripts/dominated_relics.py [mfk-relicdb.json] [--md builds/out.md]
 """
 
 import json

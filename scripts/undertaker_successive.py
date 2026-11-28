@@ -1,6 +1,6 @@
 """Undertaker Deep of Night loadout search: successive-attack light chains, survivability first.
 
-Usage: python3 -I scripts/undertaker_successive.py [--weapon hammer|dual|twinblade|curved|fist]
+Usage: uv run scripts/undertaker_successive.py [--weapon hammer|dual|twinblade|curved|fist]
        [--top N] [--vessel NAME] [--max-curses N] [--no-necklace]
 
 Build: Undertaker keeps light-attack chains going inside Trance (30% negation,

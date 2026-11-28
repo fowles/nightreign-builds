@@ -1,6 +1,6 @@
 """Duchess Deep of Night loadout search: twinblade melee + Restage.
 
-Usage: python3 -I scripts/duchess_twinblade.py [--top N] [--vessel NAME] [--max-curses N]
+Usage: uv run scripts/duchess_twinblade.py [--top N] [--vessel NAME] [--max-curses N]
        [--need-str] [--twinblade SHARE]
 
 Build: Duchess opens with her dagger and switches to the first twinblade that drops,

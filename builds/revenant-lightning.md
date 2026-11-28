@@ -1,6 +1,6 @@
 # Revenant: Lightning Spear
 
-> Run 2026-11-02 with `python3 -I scripts/revenant_incant.py --build lightning --min-focus 3`; re-run 2026-11-28 on the new relic DB. The new R02009 (Improved Incantations plus a Dragon Cult buff) lifts the Sealed Revenant's Urn to the top (42.8) and the Chalice to 40.6; the Urn is unchanged at 37.6. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
+> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build lightning --min-focus 3`; re-run 2026-11-28 on the new relic DB. The new R02009 (Improved Incantations plus a Dragon Cult buff) lifts the Sealed Revenant's Urn to the top (42.8) and the Chalice to 40.6; the Urn is unchanged at 37.6. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
 >
 > **Requirements:** a `Lightning Spear` spell relic, plus at least 3 copies of `Lightning Attack Power Up` or `Improved Dragon Cult Incantations`.
 >

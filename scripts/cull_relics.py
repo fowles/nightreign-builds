@@ -13,7 +13,7 @@ A relic is KEPT if any of these hold:
     Nightfarer (character-tagged) or for universal relics
 Everything else is a cull candidate, worst first.
 
-Usage: python -I scripts/cull_relics.py [--md reports/cull-relics.md]
+Usage: uv run scripts/cull_relics.py [--md reports/cull-relics.md]
 """
 
 import json

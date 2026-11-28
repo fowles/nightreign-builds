@@ -1,6 +1,6 @@
 """Raider Deep of Night loadout search: charged heavy attacks + sustain.
 
-Usage: python3 -I scripts/raider_charged.py [--top N] [--vessel NAME] [--max-curses N]
+Usage: uv run scripts/raider_charged.py [--top N] [--vessel NAME] [--max-curses N]
 
 Build: two-handed heavy weapon (starting Greataxe, or a Colossal Weapon / Great
 Hammer that drops), fishing for charged heavy attacks between Retaliate counters.

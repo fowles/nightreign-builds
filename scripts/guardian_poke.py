@@ -1,6 +1,6 @@
 """Guardian Deep of Night loadout search: guard and poke, stacking Improved Initial Standard Attack (ISA).
 
-Usage: python3 -I scripts/guardian_poke.py [--top N] [--min-isa N] [--initial SHARE] [--base ID,ID,ID]
+Usage: uv run scripts/guardian_poke.py [--top N] [--min-isa N] [--initial SHARE] [--base ID,ID,ID]
        [--max-curses N]
 
 Build: Guardian holds guard and answers with single halberd light attacks (thrusts), so most

@@ -1,6 +1,6 @@
 # Revenant: Incantation Caster (general)
 
-> Run 2026-11-02 with `python3 -I scripts/revenant_incant.py --build general`; re-run 2026-11-28 on the new relic DB. The Chalice now takes the new R01950 over R00139 (48.1 → 48.5), and the Goblet alternative loses R00120 (gone) for R01915 (45.2 → 47.0). Specialized variants: [revenant-fire.md](revenant-fire.md), [revenant-lightning.md](revenant-lightning.md), [revenant-beast-claw.md](revenant-beast-claw.md), [revenant-holy.md](revenant-holy.md). Character reference: [characters/revenant.md](../characters/revenant.md).
+> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build general`; re-run 2026-11-28 on the new relic DB. The Chalice now takes the new R01950 over R00139 (48.1 → 48.5), and the Goblet alternative loses R00120 (gone) for R01915 (45.2 → 47.0). Specialized variants: [revenant-fire.md](revenant-fire.md), [revenant-lightning.md](revenant-lightning.md), [revenant-beast-claw.md](revenant-beast-claw.md), [revenant-holy.md](revenant-holy.md). Character reference: [characters/revenant.md](../characters/revenant.md).
 >
 > **Meta check:** I found no current Deep of Night guide for a Revenant caster and no guide using the incantation-changing relics. General guides agree on HP, FP, damage negation and whichever incantation type you run. Every size marked as a guess below comes from me, not a source.
 

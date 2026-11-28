@@ -1,6 +1,6 @@
 # Ironeye: Weapon-Switch Affinity
 
-> Generated 2026-11-01 with `python3 -I scripts/ironeye.py --build affinity`; re-run 2026-11-28 on the new relic DB. New relic R02075 (Physical Attack Up +3; Flask Also Heals Allies) lifts the Forgotten Goblet from 41.6 to 44.3–45.0, at the cost of a `Taking Damage Causes Rot Buildup` curse. Character reference: [characters/ironeye.md](../characters/ironeye.md).
+> Generated 2026-11-01 with `uv run scripts/ironeye.py --build affinity`; re-run 2026-11-28 on the new relic DB. New relic R02075 (Physical Attack Up +3; Flask Also Heals Allies) lifts the Forgotten Goblet from 41.6 to 44.3–45.0, at the cost of a `Taking Damage Causes Rot Buildup` curse. Character reference: [characters/ironeye.md](../characters/ironeye.md).
 
 **Goal:** build around **R00860 Night of the Lord** (Blue, standard, Heolstor reward). It's the only relic you own with `Switching Weapons Adds an Affinity Attack`. Swap between two bows often. Each swap adds random-element damage and +10% attack for 10 s.
 

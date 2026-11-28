@@ -1,6 +1,6 @@
 """Raider Deep of Night loadout search: fists, with `Dormant Power Helps Discover Fists`.
 
-Usage: python3 -I scripts/raider_fists.py [--top N] [--vessel NAME] [--max-curses N]
+Usage: uv run scripts/raider_fists.py [--top N] [--vessel NAME] [--max-curses N]
 
 Build: Raider starts on his Greataxe, and a required Fists Dormant Power steers drops
 toward fists (Caestus, Spiked Caestus, Star Fist, Iron Ball, Katar, ...). Once a fist

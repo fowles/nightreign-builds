@@ -1,6 +1,6 @@
 """Regenerate every builds/<name>.json by re-running the scoring scripts.
 
-Usage: python3 -I scripts/regen_builds.py [--jobs N] [NAME ...]
+Usage: uv run scripts/regen_builds.py [--jobs N] [NAME ...]
 
 RUNS lists, for each build writeup, the script runs it reports on. Each run
 becomes a variant in the build file. Run this after the relic DB changes.

@@ -1,6 +1,6 @@
 """Guardian Deep of Night loadout search: sustain + guard counters + Ultimate Art regen.
 
-Usage: python3 -I scripts/guardian_sustain.py [--top N] [--vessel NAME] [--max-curses N]
+Usage: uv run scripts/guardian_sustain.py [--top N] [--vessel NAME] [--max-curses N]
 
 Scoring:
   - Each family belongs to a category (damage / sustain / utility); output

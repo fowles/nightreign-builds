@@ -1,6 +1,6 @@
 """Serve the build workshop: browse builds, swap relics, save loadouts.
 
-Usage: python3 -I scripts/serve.py [--port 8765] [--host 127.0.0.1]
+Usage: uv run scripts/serve.py [--port 8765] [--host 127.0.0.1]
 """
 import argparse
 import sys

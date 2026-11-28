@@ -1,8 +1,8 @@
 """Revenant Deep of Night loadout search: incantation caster, general and one-spell variants.
 
-Usage: python3 -I scripts/revenant_incant.py --build {general,oflame,dragonfire,lightning,beast,holy}
+Usage: uv run scripts/revenant_incant.py --build {general,oflame,dragonfire,lightning,beast,holy}
        [--top N] [--vessel NAME] [--max-curses N] [--rally X] [--min-focus N]
-       python3 -I scripts/revenant_incant.py --inventory
+       uv run scripts/revenant_incant.py --inventory
 
 Builds:
   - general:    cast whatever incantations the run's seals drop.

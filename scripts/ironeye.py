@@ -1,6 +1,6 @@
 """Ironeye Deep of Night loadout search: poison mark, initial standard attack, and affinity builds.
 
-Usage: python3 -I scripts/ironeye.py --build {poison,isa,affinity} [--switch-add PCT] [--top N]
+Usage: uv run scripts/ironeye.py --build {poison,isa,affinity} [--switch-add PCT] [--top N]
        [--vessel NAME] [--max-curses N] [--min-isa N] [--no-art-poison]
 
 Every build requires `[Ironeye] +1 additional Character Skill use` (your rule).

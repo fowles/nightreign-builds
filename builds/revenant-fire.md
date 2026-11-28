@@ -1,6 +1,6 @@
 # Revenant: Fire Incantations
 
-> Run 2026-11-02 with `python3 -I scripts/revenant_incant.py --build {dragonfire,oflame} --min-focus 3`; re-run 2026-11-28 on the new relic DB. R00242 and R00350 are gone, so the Dragonfire Urn and the Sealed Urn loadouts drop out: the Chalice is now the Dragonfire best, and O, Flame! rises to 40.4 with the new R02165. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
+> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build {dragonfire,oflame} --min-focus 3`; re-run 2026-11-28 on the new relic DB. R00242 and R00350 are gone, so the Dragonfire Urn and the Sealed Urn loadouts drop out: the Chalice is now the Dragonfire best, and O, Flame! rises to 40.4 with the new R02165. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
 >
 > **Requirements:** the matching spell relic, plus at least 3 copies of `Fire Attack Power Up` or the spell's school buff.
 >

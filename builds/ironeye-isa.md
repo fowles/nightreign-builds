@@ -1,6 +1,6 @@
 # Ironeye: Initial Standard Attack Stack
 
-> Generated 2026-11-01 with `python3 -I scripts/ironeye.py --build isa --min-isa 4`; re-run 2026-11-28 on the new relic DB. New ISA relics R01937 and R02091 put the Sealed Ironeye's Urn on top at 40.0, 0.1 ahead of the Ironeye's Goblet, and give curse-free swaps; the copies table's 0- and 2-copy rows rise to 50.8 / 47.7. Character reference: [characters/ironeye.md](../characters/ironeye.md).
+> Generated 2026-11-01 with `uv run scripts/ironeye.py --build isa --min-isa 4`; re-run 2026-11-28 on the new relic DB. New ISA relics R01937 and R02091 put the Sealed Ironeye's Urn on top at 40.0, 0.1 ahead of the Ironeye's Goblet, and give curse-free swaps; the copies table's 0- and 2-copy rows rise to 50.8 / 47.7. Character reference: [characters/ironeye.md](../characters/ironeye.md).
 
 **Goal:** stack `Improved Initial Standard Attack` (ISA: "damage of first light attack in a chain +15%", wiki.gg) and play a tap-fire bow, so most of your arrows open a fresh chain. **ISA copies stack** (confirmed by you) and multiply like other attack buffs: 4 copies = ×1.75 on chain-opening arrows.
 

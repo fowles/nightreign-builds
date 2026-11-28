@@ -834,7 +834,7 @@ async function route() {
     <div class="home">
       <h2>Nightreign Build Workshop</h2>
       <p>Pick a loadout on the left to see its six relics. <strong>Swap</strong> a slot to search your inventory for a replacement, then <strong>Save</strong> under a new name. Saved builds go to <code>builds/saved/</code>.</p>
-      <p>Build files come from the scoring scripts (<code>python3 -I scripts/regen_builds.py</code>). Every relic is looked up live in <code>mfk-relicdb.json</code>.</p>
+      <p>Build files come from the scoring scripts (<code>uv run scripts/regen_builds.py</code>). Every relic is looked up live in <code>mfk-relicdb.json</code>.</p>
       <p><a href="#/relics">Browse all relics</a></p>
     </div>`;
   renderSidebar();

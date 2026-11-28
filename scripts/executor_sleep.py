@@ -1,6 +1,6 @@
 """Executor Deep of Night loadout search: the sleep-curse engine.
 
-Usage: python3 -I scripts/executor_sleep.py [--top N] [--vessel NAME] [--max-curses N] [--min-engine N]
+Usage: uv run scripts/executor_sleep.py [--top N] [--vessel NAME] [--max-curses N] [--min-engine N]
 
 The build deliberately takes `Taking Damage Causes Sleep Buildup` and
 `All Resistances Down` curses. Sleep procs Tenacity (+20% attack, 20 s)

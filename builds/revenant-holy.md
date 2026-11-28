@@ -1,6 +1,6 @@
 # Revenant: Holy (Wrath of Gold)
 
-> Run 2026-11-02 with `python3 -I scripts/revenant_incant.py --build holy --min-focus 3`; re-run 2026-11-28 on the new relic DB. The new R02106 lifts the Revenant's Chalice to the top (35.1); the previous best, the Soot-Covered Urn, is unchanged at 33.9. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
+> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build holy --min-focus 3`; re-run 2026-11-28 on the new relic DB. The new R02106 lifts the Revenant's Chalice to the top (35.1); the previous best, the Soot-Covered Urn, is unchanged at 33.9. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
 >
 > **Requirements:** a `Wrath of Gold` spell relic, plus at least 3 copies of `Holy Attack Power Up` or `Improved Fundamentalist Incantations`.
 >

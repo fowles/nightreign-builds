@@ -13,7 +13,7 @@ Nightlord relics (unique names), and Small Jar Bazaar / Collector Signboard reli
     an error in the reference.
   - INFO: the Bazaar/Collector relics found, matched exactly.
 
-Usage: python -I scripts/check_fixed_relics.py [DB ...] [--ref reference/fixed-relics.json]
+Usage: uv run scripts/check_fixed_relics.py [DB ...] [--ref reference/fixed-relics.json]
 Exits 1 if anything FAILs.
 """
 

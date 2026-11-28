@@ -1,6 +1,6 @@
 """Raider Deep of Night loadout search: The Night of Dregs (R00844).
 
-Usage: python3 -I scripts/raider_dregs.py [--top N] [--vessel NAME] [--max-curses N] [--no-engine] [--min-rally N]
+Usage: uv run scripts/raider_dregs.py [--top N] [--vessel NAME] [--max-curses N] [--no-engine] [--min-rally N]
 
 Build: the charged-heavy Retaliate bruiser (scripts/raider_charged.py) with The
 Night of Dregs locked into a normal Red slot. Its three effects (wiki.gg):

@@ -101,7 +101,7 @@ The top three are within about 1 point, which is inside the noise of the guessed
 
 ## Unknowns
 
-- How much +24 Str raises twinblade AR (guessed +12%). Run `python3 -I scripts/duchess_twinblade.py --need-str --vessel "Duchess' Chalice"` after changing `STR_SWAP` in the script to test other values.
+- How much +24 Str raises twinblade AR (guessed +12%). Run `uv run scripts/duchess_twinblade.py --need-str --vessel "Duchess' Chalice"` after changing `STR_SWAP` in the script to test other values.
 - The size of `Improved Twinblade Attack Power` (guessed 9%).
 - Whether Restage's replay is boosted by the original hits' attack buffs. The model assumes yes.
 - The standard swap copy's magnitudes (R00783).

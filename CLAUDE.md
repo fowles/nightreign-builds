@@ -6,7 +6,7 @@ This project is for designing **Elden Ring Nightreign** relic loadouts for **Dee
 
 - `mfk-relicdb.json` is my full relic inventory, produced by a video-scan pipeline.
   - `scripts/scan_relics.py` rebuilds it from a recording of the Relic Rites grid (`mfk-relic.mp4`, not in git): `uv run scripts/scan_relics.py mfk-relic.mp4 -o new-relicdb.json`. It reuses `relic_id`s from `--prev` (default `mfk-relicdb.json`) and writes a fresh file; replacing the inventory is a manual step. The video predates the sale of the 75 relics pruned in commit `852b4ac`, so a scan of it shows them again.
-  - `reference/fixed-relics.json` lists every fixed-effect relic (remembrance, Nightlord, Small Jar Bazaar, Collector Signboard), compiled from eldenring.wiki.gg and cross-checked with Fextralife. The scanner uses it as vocabulary. `python -I scripts/check_fixed_relics.py <db>` checks a DB against it and exits 1 on a mismatch.
+  - `reference/fixed-relics.json` lists every fixed-effect relic (remembrance, Nightlord, Small Jar Bazaar, Collector Signboard), compiled from eldenring.wiki.gg and cross-checked with Fextralife. The scanner uses it as vocabulary. `uv run scripts/check_fixed_relics.py <db>` checks a DB against it and exits 1 on a mismatch.
   - `scripts/audit_scan.py` re-reads a scan's `--debug-dir` crops a second way and lists every relic the two readings don't both confirm, with its crop, to check by eye.
   - The original Gemini scan had `FP` for `HP Restoration upon <weapon> Attacks` on 26 relics. Both versions exist in the game: HP has a red slot icon, FP a blue one, and the scanner checks the icon.
   - `next_relic_id`: the number the next new relic gets (`R` + 5 digits). It's a high-water mark and never goes down. When pruning sold relics, delete their entries and leave this alone, so a sold relic's `relic_id` is never reused.
@@ -16,13 +16,14 @@ This project is for designing **Elden Ring Nightreign** relic loadouts for **Dee
     - `nightfarer`: null for universal relics, or the character name for relics with a `[Character]`-tagged effect
     - `flags`: `unverified_effect:<text>` means the scanner wasn't sure of that effect text. Call these out, and prefer unflagged alternatives when they're close in value.
   - `scans[]`: scan history. Newer scans may add relics or mark them missing.
-- Don't read the whole file into context (~1.5 MB). Query it with scripts (Python `-I`, `json` module).
+- Don't read the whole file into context (~1.5 MB). Query it with scripts (`uv run python -I`, `json` module).
 - **Build files** (`builds/<name>.json`) are the source of truth for loadouts. The scoring scripts write them, and the markdown writeups explain them.
   - Format: see `scripts/buildfile.py`. A file holds relic ids only, never relic text; the relic DB is the only source of what a relic is.
   - Every scoring script takes `--json PATH` (best loadout per vessel; `--json-top N` for more) and `--json-variant LABEL` (replaces just that variant, so one file can hold several runs).
-  - `python3 -I scripts/regen_builds.py [NAME ...]` re-runs every writeup's runs (listed in its `RUNS` table) and rewrites the build files. Run it after the relic DB changes, and add a new build to `RUNS`.
+  - `uv run scripts/regen_builds.py [NAME ...]` re-runs every writeup's runs (listed in its `RUNS` table) and rewrites the build files. Run it after the relic DB changes, and add a new build to `RUNS`.
   - Builds saved from the workshop go to `builds/saved/<name>.json` in the same format.
-- **Workshop server:** `python3 -I scripts/serve.py` (http://127.0.0.1:8765) browses build files and writeups, swaps relics with filtered search, and saves loadouts. Code in `scripts/workshop/`; tests: `python3 -I -m unittest discover -s tests`.
+- **Python: always use `uv run`.** `pyproject.toml` makes the repo a uv project (stdlib-only, no package); the scanner scripts carry their own PEP 723 dependencies. Run scripts as `uv run scripts/<name>.py`, tests as `uv run -m unittest`, ad-hoc code as `uv run python -I -c ...`. Never call `python`/`python3` directly.
+- **Workshop server:** `uv run scripts/serve.py` (http://127.0.0.1:8765) browses build files and writeups, swaps relics with filtered search, and saves loadouts. Code in `scripts/workshop/`; tests: `uv run -m unittest discover -s tests`.
 
 ## Core game rules
 
