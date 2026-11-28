@@ -54,6 +54,7 @@ NAME = (712, 508, 1235, 534)
 BODY = (739, 534, 1235, 662)  # starts right of the slot icons
 ICON = (620, 495, 705, 588)  # big relic icon (color fallback)
 SLOT_ICON_X = (717, 739)  # small per-effect icon left of each effect line
+HP_FP_ICON_SPLIT = -14  # slot icon R - B: above is an HP (red) icon, below an FP (blue) one
 LINE_MAX_H = 22  # one text line's ink is ~13-16 px tall; lines are ~19.5 px apart
 WORD_GAP = 14  # wider blank columns than this end a line's text (word spaces are ~4-6 px)
 JUNK_CONF = 60  # low-confidence specks at a line's ends below this are dropped (see ocr_line)
@@ -61,7 +62,7 @@ JUNK_CONF = 60  # low-confidence specks at a line's ends below this are dropped 
 CHANGE_THRESHOLD = 0.5  # mean abs diff (0-255) of downscaled panel between frames
 
 SNAP_OK = 92  # confidence (fuzz.ratio) recorded for a text snapped to the vocabulary
-SNAP_MAX_EDITS = 4  # more edits than this is a different text ("Magma Shot" vs "Night Shard")
+SNAP_MAX_EDITS = 4  # more edits than this (or 1 per 6 chars) is a different text
 SAME_MOMENT_S = 0.3  # max start-time gap for matching a misread relic to the previous DB
 RETRY_CONF = 85  # read a relic's other frames too if any line's confidence is below this
 
@@ -228,6 +229,7 @@ class Line:
     blue: bool
     has_icon: bool
     conf: float = 100.0
+    icon_bgr: tuple = (0.0, 0.0, 0.0)  # mean color of the slot icon (HP red, FP blue)
 
 
 @dataclass
@@ -241,14 +243,31 @@ class RawRelic:
         return min([self.name_conf, *(ln.conf for ln in self.lines)])
 
 
-def prep(img_bgr):
+# Ways to prepare a line image for tesseract: (upscale, interpolation, unsharp amount).
+# The first is used for every relic; the others only when a reading is still in doubt.
+# Soft, compressed text (mfk-relic-v2.mp4) reads better larger and sharpened, and which
+# one works differs from line to line.
+PREP_VARIANTS = (
+    (3, cv2.INTER_CUBIC, 0.0),
+    (4, cv2.INTER_CUBIC, 1.0),
+    (5, cv2.INTER_CUBIC, 1.0),
+    (4, cv2.INTER_LANCZOS4, 1.0),
+)
+PREP_PAD = 8  # px of padding per unit of upscale
+
+
+def prep(img_bgr, variant=0):
     """Light text on dark background -> dark text on light, upscaled and padded."""
+    k, interp, sharpen = PREP_VARIANTS[variant]
     v = img_bgr.max(axis=2)
-    v = cv2.resize(v, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
+    v = cv2.resize(v, None, fx=k, fy=k, interpolation=interp)
+    if sharpen:
+        blur = cv2.GaussianBlur(v, (0, 0), k * 0.5)
+        v = cv2.addWeighted(v, 1 + sharpen, blur, -sharpen, 0)
     v = 255 - cv2.normalize(v, None, 0, 255, cv2.NORM_MINMAX)
     # tesseract misreads glyphs touching the image edge; pad with the background level
-    bg = int(np.median(v))
-    return cv2.copyMakeBorder(v, 24, 24, 24, 24, cv2.BORDER_CONSTANT, value=bg)
+    bg, pad = int(np.median(v)), PREP_PAD * k
+    return cv2.copyMakeBorder(v, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=bg)
 
 
 def text_rows(img_bgr, min_h=5, pad=3, max_h=None):
@@ -298,7 +317,7 @@ def ink_span(img_bgr, max_gap):
     return int(xs[0]), int(end) + 1
 
 
-def ocr_line(img_bgr, max_gap=None, margin=6):
+def ocr_line(img_bgr, max_gap=None, margin=6, variant=0):
     """One text line -> (text, x0, x1, conf) in crop px, or None.
 
     With max_gap, OCR only the ink span (a short word alone in a wide strip often reads
@@ -314,7 +333,7 @@ def ocr_line(img_bgr, max_gap=None, margin=6):
         img_bgr = img_bgr[:, off : span[1] + margin]
     for psm in (7, 8):
         data = pytesseract.image_to_data(
-            prep(img_bgr), config=f"--psm {psm}", output_type=pytesseract.Output.DICT
+            prep(img_bgr, variant), config=f"--psm {psm}", output_type=pytesseract.Output.DICT
         )
         ks = [k for k, w in enumerate(data["text"]) if w.strip()]
         if ks:
@@ -337,8 +356,10 @@ def ocr_line(img_bgr, max_gap=None, margin=6):
     # leading: only symbols; "[Recluse]" and the "is" of "is low" are real
     while len(ks) > 1 and unsure(ks[0]) and no_letters(data["text"][ks[0]]):
         ks.pop(0)
-    x0 = off + max(min(data["left"][k] for k in ks) - 24, 0) // 3
-    x1 = off + (max(data["left"][k] + data["width"][k] for k in ks) - 24) // 3
+    scale = PREP_VARIANTS[variant][0]
+    pad = PREP_PAD * scale
+    x0 = off + max(min(data["left"][k] for k in ks) - pad, 0) // scale
+    x1 = off + (max(data["left"][k] + data["width"][k] for k in ks) - pad) // scale
     text = " ".join(data["text"][k] for k in ks)
     conf = float(np.mean([float(data["conf"][k]) for k in ks]))
     return text, x0, x1, conf
@@ -358,9 +379,9 @@ def is_blue(patch_bgr) -> bool:
     return b > 0 and (b - r) / b > 0.16
 
 
-def read_panel(frame) -> RawRelic:
+def read_panel(frame, variant=0) -> RawRelic:
     h, w = frame.shape[:2]
-    got = ocr_line(crop(frame, NAME))
+    got = ocr_line(crop(frame, NAME), variant=variant)
     name, name_conf = (got[0], got[3]) if got else ("", 0.0)
 
     body = crop(frame, BODY)
@@ -371,7 +392,7 @@ def read_panel(frame) -> RawRelic:
     line_max = round(LINE_MAX_H * h / REF_H)
     word_gap = round(WORD_GAP * w / REF_W)
     for y0, y1 in text_rows(body, max_h=line_max):
-        got = ocr_line(body[y0:y1], max_gap=word_gap)
+        got = ocr_line(body[y0:y1], max_gap=word_gap, variant=variant)
         if not got:
             continue
         text, x0, x1, conf = got
@@ -382,10 +403,9 @@ def read_panel(frame) -> RawRelic:
         icon_patch = gray[max(cy - 6, 0) : cy + 6, ix0:ix1]
         # an icon row has std ~10-40; plain panel background next to wrapped/curse lines ~1
         has_icon = icon_patch.size > 0 and float(icon_patch.std()) > 6
-        if has_icon and conf < 40:
-            continue  # an empty slot's box + "-" read as noise; short wrapped words
-            # ("is low") also get low confidence, but have no icon
-        lines.append(Line(text, ay0, is_blue(body[y0:y1, x0:x1]), has_icon, conf))
+        icon_px = frame[max(cy - 6, 0) : cy + 6, ix0:ix1].reshape(-1, 3).astype(np.float32)
+        icon_bgr = tuple(float(c) for c in icon_px.mean(axis=0)) if len(icon_px) else (0, 0, 0)
+        lines.append(Line(text, ay0, is_blue(body[y0:y1, x0:x1]), has_icon, conf, icon_bgr))
     icon = crop(frame, ICON)
     hsv = cv2.cvtColor(icon, cv2.COLOR_BGR2HSV)
     mask = (hsv[..., 1] > 90) & (hsv[..., 2] > 90)
@@ -394,7 +414,7 @@ def read_panel(frame) -> RawRelic:
 
 
 # --- 3. vocabulary snapping -----------------------------------------------------------
-def close_enough(raw, text):
+def close_enough(raw, text, words=frozenset()):
     """Is the vocabulary text a plausible misread-fix of the OCR text?
 
     OCR errors are scattered letters ("Accack", "Faich", "Reiiced"); a different effect
@@ -403,14 +423,27 @@ def close_enough(raw, text):
     letters, three for 9+: "Conuntous", "'tncelligence"). Weapon classes differ by more:
     Spears/Axes, Bows/Claws, Halberds/Hammers.
     When OCR merged or split words ("arstart" for "at start"), compare with spaces removed.
+
+    A word OCR read as a real word (one of `words`, the vocabulary's words) is never
+    changed, except in case or punctuation ("inflicts"/"Inflicts", "allies"/"allies'"):
+    misreads make non-words, while "HP"/"FP", "Fire"/"Fist" or "+1"/"+2" are
+    different effects. Otherwise a correct "HP Restoration upon Claw Attacks" would be
+    "fixed" into the vocabulary's "FP Restoration upon Claw Attacks".
     """
     if raw == text:
         return True
-    if Levenshtein.distance(raw, text) > SNAP_MAX_EDITS:
+    if re.findall(r"\d", raw) != re.findall(r"\d", text):
+        return False  # a tier or count ("+2", "3+") is never guessed
+    if Levenshtein.distance(raw, text) > max(SNAP_MAX_EDITS, len(text) // 6):
         return False
     rw, tw = raw.split(), text.split()
     if len(rw) != len(tw):
         return Levenshtein.distance(raw.replace(" ", ""), text.replace(" ", "")) <= 2
+    def bare(w):
+        return re.sub(r"[^\w+]", "", w).lower()
+
+    if any(bare(a) != bare(b) and a in words for a, b in zip(rw, tw)):
+        return False
     dists = [Levenshtein.distance(a, b) for a, b in zip(rw, tw)]
     if all(d <= (3 if len(b) >= 9 else 2 if len(b) >= 5 else 1) for d, b in zip(dists, tw)):
         return True
@@ -472,11 +505,43 @@ class Vocab:
         name_attrs = {n: next(iter(a)) for n, a in attrs.items() if len(a) == 1}
         return cls(names | GENERIC_NAMES, trusted, curses, effects - trusted, name_attrs)
 
-    @classmethod
-    def knows(cls, raw, choices):
+    def words(self):
+        """Every word of every vocabulary text (cached until the vocabulary grows)."""
+        key = (len(self.names), len(self.effects), len(self.curses), len(self.unconfirmed))
+        if getattr(self, "_words_key", None) != key:
+            texts = (*self.names, *self.effects, *self.curses, *self.unconfirmed)
+            self._words = frozenset(w for t in texts for w in t.split())
+            self._words_key = key
+        return self._words
+
+    def knows(self, raw, choices):
         """Does raw match a vocabulary entry closely enough to be snapped to it?"""
-        text, _ = cls.snap(raw, choices)
-        return close_enough(raw, text)
+        text, _ = self.snap(raw, choices)
+        return close_enough(raw, text, self.words())
+
+    def fits_pattern(self, raw, choices):
+        """Is raw an unseen text built like a known one? Only vocabulary words, and some
+        known text has the same opening and closing words around a short differing middle:
+        "HP Restoration upon Curved Sword Attacks" from "HP Restoration upon Bow Attacks",
+        "... with 3+ Great Spears Equipped" from "... with 3+ Spears Equipped"."""
+        rw = raw.split()
+        if len(rw) < 3 or not all(w in self.words() for w in rw):
+            return False
+        for t in choices:
+            tw = t.split()
+            p = 0
+            while p < min(len(rw), len(tw)) and rw[p] == tw[p]:
+                p += 1
+            q = 0
+            while q < min(len(rw), len(tw)) - p and rw[-1 - q] == tw[-1 - q]:
+                q += 1
+            if p >= 1 and q >= 1 and p + q >= 2 and len(rw) - p - q <= 3 and len(tw) - p - q <= 3:
+                return True
+        return False
+
+    def accepts(self, raw, choices):
+        """Known text, or an unseen text that fits a known pattern."""
+        return self.knows(raw, choices) or self.fits_pattern(raw, choices)
 
     @staticmethod
     def snap(raw, choices):
@@ -519,7 +584,7 @@ def color_from_icon(bgr):
 
 
 def group_lines(raw: RawRelic, vocab: "Vocab"):
-    """-> [(effect_text, curse_text | None)] in OCR form.
+    """-> [(effect_text, curse_text | None, first_line, icon_bgr)] in OCR form.
 
     A line with a slot icon starts an effect. A line without one either continues the
     effect (a wrapped line) or is its curse; once a curse has started, it continues the
@@ -531,15 +596,15 @@ def group_lines(raw: RawRelic, vocab: "Vocab"):
       - otherwise the color decides.
     """
     def known_effect(t):
-        return vocab.knows(t, vocab.effects) or vocab.knows(t, vocab.unconfirmed)
+        return vocab.accepts(t, vocab.effects) or vocab.knows(t, vocab.unconfirmed)
 
-    groups = []  # [effect_text, curse_text | None]
+    groups = []  # [effect_text, curse_text | None, first_line, icon_bgr]
     for ln in raw.lines:
         t = clean_ocr(ln.text)
         if ln.has_icon or not groups:
-            groups.append([t, None])
+            groups.append([t, None, t, ln.icon_bgr])
             continue
-        effect, curse = groups[-1]
+        effect, curse, _, _ = groups[-1]
         if curse is not None:
             groups[-1][1] = f"{curse} {t}"  # wrapped curse
             continue
@@ -567,7 +632,7 @@ def learn_vocab(raws, vocab: Vocab, min_count=3):
     names, effects, curses = defaultdict(int), defaultdict(int), defaultdict(int)
     for raw in raws:
         names[clean_ocr(raw.name)] += 1
-        for e, c in group_lines(raw, vocab):
+        for e, c, _, _ in group_lines(raw, vocab):
             effects[e] += 1
             if c:
                 curses[c] += 1
@@ -582,6 +647,36 @@ def learn_vocab(raws, vocab: Vocab, min_count=3):
     return learned
 
 
+def hp_fp_from_icon(text, icon_bgr, vocab, flags):
+    """"HP ..." and "FP ..." effects differ by one letter, but their slot icons differ in
+    color: HP red (R - B ~ -3..8), FP blue (~ -35..-23). The icon decides; text that
+    contradicts it is switched when the switched text is known, else flagged."""
+    word = text.split(" ", 1)[0]
+    if word not in ("HP", "FP") or not any(icon_bgr):
+        return text
+    b, _, r = icon_bgr
+    want = "HP" if r - b > HP_FP_ICON_SPLIT else "FP"
+    if word == want:
+        return text
+    other = want + text[2:]
+    if vocab.accepts(other, vocab.effects):
+        return other
+    flags.append(f"unverified_effect:{text} (icon says {want})")
+    return text
+
+
+def complete_wrapped(head, joined, vocab):
+    """A wrapped effect whose second line is garbled ("... active ups" + "uuiek power"):
+    the known effect its first line begins, if exactly one has the same word count."""
+    hw, n = head.split(), len(joined.split())
+    found = {
+        t for t in vocab.effects
+        if len(t.split()) == n and len(t.split()) > len(hw)
+        and close_enough(head, " ".join(t.split()[: len(hw)]), vocab.words())
+    }
+    return found.pop() if len(found) == 1 else None
+
+
 def build_relic(raw: RawRelic, vocab: Vocab):
     flags = []
 
@@ -590,18 +685,25 @@ def build_relic(raw: RawRelic, vocab: Vocab):
         (The nearest vocabulary text would usually be a different effect: "Improved Reaper
         Attack Power" is nearest to "Improved Spear Attack Power".)"""
         text, score = vocab.snap(raw_text, choices)
-        if close_enough(raw_text, text):
+        if close_enough(raw_text, text, vocab.words()):
             return text, max(score, SNAP_OK)
+        if flag != "unverified_name" and vocab.fits_pattern(raw_text, choices):
+            choices.append(raw_text)  # a new text read cleanly; later reads snap to it
+            return raw_text, SNAP_OK
         flags.append(f"{flag}:{raw_text}")
         return raw_text, score
 
     name, nscore = resolve(clean_ocr(raw.name), vocab.names, "unverified_name")
     effects, scores = [], []
-    for raw_eff, raw_c in group_lines(raw, vocab):
+    for raw_eff, raw_c, head, icon_bgr in group_lines(raw, vocab):
+        if head != raw_eff and not vocab.accepts(raw_eff, vocab.effects):
+            raw_eff = complete_wrapped(head, raw_eff, vocab) or raw_eff
+        raw_eff = hp_fp_from_icon(raw_eff, icon_bgr, vocab, flags)
         if not vocab.knows(raw_eff, vocab.effects):
             # two independent readers (previous scan + tesseract) agreeing settles it
             other, _ = vocab.snap(raw_eff, vocab.unconfirmed)
-            if Levenshtein.distance(raw_eff, other) <= 1:
+            if (Levenshtein.distance(raw_eff, other) <= 1
+                    and close_enough(raw_eff, other, vocab.words())):
                 raw_eff = other
                 vocab.effects = sorted({*vocab.effects, other})
         text, s = resolve(raw_eff, vocab.effects, "unverified_effect")
@@ -642,25 +744,40 @@ def _init_worker(vocab):
 
 def _ocr_job(args):
     """OCR a relic's best frame. When tesseract is unsure, or the reading has text the
-    vocabulary does not know (a confident misread: "tipon" for "upon"), also read its
-    second-best frame and the sharpest frame of each other stable run
-    (-> main readings, alternate readings)."""
+    vocabulary does not know (a confident misread: "tipon" for "upon"), also read its other
+    frames and same-panel frames of other runs, and if all of those are in doubt, read the
+    sharpest ones again with each PREP_VARIANT (-> main readings, alternate readings)."""
     k, frames, alternates, shape = args
+
+    def doubtful(raw):
+        return (not raw.lines or raw.min_conf() < RETRY_CONF
+                or bool(build_relic(raw, _WORKER_VOCAB)["flags"]))
+
     raws = [read_panel(uncrop(frames[0], shape))]
     alts = []
-    first = raws[0]
-    if (not first.lines or first.min_conf() < RETRY_CONF
-            or build_relic(first, _WORKER_VOCAB)["flags"]):
+    if doubtful(raws[0]):
         raws += [read_panel(uncrop(f, shape)) for f in frames[1:]]
         alts = [read_panel(uncrop(f, shape)) for f in alternates]
+        # still unsure: read the sharpest frames again, prepared other ways
+        if all(doubtful(r) for r in raws + alts):
+            for variant in range(1, len(PREP_VARIANTS)):
+                for f, into in ((frames[0], raws), *((a, alts) for a in alternates[:1])):
+                    into.append(read_panel(uncrop(f, shape), variant))
+                if not doubtful(raws[-1]) or (alts and not doubtful(alts[-1])):
+                    break
     return k, raws, alts
 
 
 def pick_reading(raws, alts, vocab):
-    """Best reading of a relic: fewest flags, then highest confidence. Alternate-run
-    readings are considered only when the main readings are flagged."""
+    """Best reading of a relic: most cleanly read effects, then fewest flags, then highest
+    confidence. Alternate-run readings are considered only when the main readings are
+    flagged."""
     def quality(x):
-        return (-len(x["flags"]), x["confidence"])
+        # A blurred line can be missed but not invented, so cleanly read effects count
+        # first; a reading that dropped a line must not win on having fewer flags.
+        bad = {f.split(":", 1)[1] for f in x["flags"]}
+        clean = sum(1 for e in x["effects"] if e["text"] not in bad and e["curse"] not in bad)
+        return (clean, -len(x["flags"]), x["confidence"])
 
     built = [build_relic(r, vocab) for r in raws if r.name.strip() and r.lines]
     if not built:
@@ -807,14 +924,29 @@ def main():
     ids, olds = assign_ids(relics, prev_db, args.same_video)
     # A flagged reading of a relic the previous DB has: its text there is better than a
     # garbled read ("Staring dimament inflicts poiyan" for "Starting armament inflicts poison").
-    kept_text = 0
+    words = vocab.words()
+
+    def garbled_text(flag):
+        """The flagged text, if it holds a non-word (a misread, not an unseen text)."""
+        text = re.sub(r" \(icon says \w+\)$", "", flag.split(":", 1)[1])
+        return text if any(w not in words for w in text.split()) else None
+
+    # Only garbled parts are replaced, one effect or curse at a time: a reading of real
+    # words is an unseen text, and the previous DB can be the one that is wrong (it had
+    # "FP" for "HP Restoration upon ... Attacks" on 26 relics).
     for old, x in zip(olds, relics):
-        if old and x["flags"] and same_relic(x, old["relic"]):
-            x["name"], x["effects"] = old["relic"]["name"], old["relic"]["effects"]
-            x["flags"] = list(old["relic"].get("flags", []))  # its own doubts, if any
-            kept_text += 1
-    if kept_text:
-        print(f"misread relics given their previous DB text: {kept_text}", file=sys.stderr)
+        bad = {t for f in x["flags"] if (t := garbled_text(f))}
+        if not (old and bad and same_relic(x, old["relic"])):
+            continue
+        fixed = []
+        for e, o in zip(x["effects"], old["relic"]["effects"]):
+            for part in ("text", "curse"):
+                if e[part] in bad:
+                    fixed.append(f"{e[part]} -> {o[part]}")
+                    e[part] = o[part]
+        x["flags"] = [f for f in x["flags"] if garbled_text(f) not in bad]
+        print(f"misread {old['relic_id']} at {x['start_s']:.2f}s, took previous text: "
+              + " | ".join(fixed), file=sys.stderr)
     out = []
     for rid, old, x in zip(ids, olds, relics):
         x = {k: x[k] for k in ("name", "color", "kind", "effects", "nightfarer",
