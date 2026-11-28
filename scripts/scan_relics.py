@@ -57,7 +57,7 @@ SLOT_ICON_X = (717, 739)  # small per-effect icon left of each effect line
 
 CHANGE_THRESHOLD = 0.5  # mean abs diff (0-255) of downscaled panel between frames
 
-SNAP_OK = 92  # fuzz.ratio needed to snap OCR text to a vocabulary text with > 1 edit
+SNAP_OK = 92  # confidence (fuzz.ratio) recorded for a text snapped to the vocabulary
 SNAP_MAX_EDITS = 4  # more edits than this is a different text ("Magma Shot" vs "Night Shard")
 SAME_MOMENT_S = 0.3  # max start-time gap for matching a misread relic to the previous DB
 RETRY_CONF = 85
@@ -327,22 +327,22 @@ def read_panel(frame) -> RawRelic:
 
 
 # --- 3. vocabulary snapping -----------------------------------------------------------
-def close_enough(raw, text, score):
+def close_enough(raw, text):
     """Is the vocabulary text a plausible misread-fix of the OCR text?
 
-    OCR errors are scattered letters ("Accack", "Faich"); a different effect differs in a
-    whole word ("Spears"/"Axes", "Magma Shot"/"Night Shard"). So: few edits overall, and no
-    single word changed by more than one letter (two for words of 5+ letters: "Auack",
-    "Redticed"). Weapon classes differ by more: Spears/Axes, Bows/Claws, Halberds/Hammers.
+    OCR errors are scattered letters ("Accack", "Faich", "Reiiced"); a different effect
+    differs in a whole word ("Spears"/"Axes", "Magma Shot"/"Night Shard"). So: few edits
+    overall, and no single word changed by more than one letter (two for words of 5+
+    letters). Weapon classes differ by more: Spears/Axes, Bows/Claws, Halberds/Hammers.
+    When OCR merged or split words ("arstart" for "at start"), compare with spaces removed.
     """
     if raw == text:
         return True
-    edits = Levenshtein.distance(raw, text)
-    if edits > SNAP_MAX_EDITS or (score < SNAP_OK and edits > 1):
+    if Levenshtein.distance(raw, text) > SNAP_MAX_EDITS:
         return False
     rw, tw = raw.split(), text.split()
     if len(rw) != len(tw):
-        return edits <= 2  # a merged/split word ("acstart" for "at start")
+        return Levenshtein.distance(raw.replace(" ", ""), text.replace(" ", "")) <= 2
     return all(Levenshtein.distance(a, b) <= (2 if len(b) >= 5 else 1) for a, b in zip(rw, tw))
 
 
@@ -402,8 +402,8 @@ class Vocab:
     @classmethod
     def knows(cls, raw, choices):
         """Does raw match a vocabulary entry closely enough to be snapped to it?"""
-        text, score = cls.snap(raw, choices)
-        return close_enough(raw, text, score)
+        text, _ = cls.snap(raw, choices)
+        return close_enough(raw, text)
 
     @staticmethod
     def snap(raw, choices):
@@ -499,7 +499,7 @@ def build_relic(raw: RawRelic, vocab: Vocab):
         (The nearest vocabulary text would usually be a different effect: "Improved Reaper
         Attack Power" is nearest to "Improved Spear Attack Power".)"""
         text, score = vocab.snap(raw_text, choices)
-        if close_enough(raw_text, text, score):
+        if close_enough(raw_text, text):
             return text, max(score, SNAP_OK)
         flags.append(f"{flag}:{raw_text}")
         return raw_text, score
