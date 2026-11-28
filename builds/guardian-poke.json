@@ -11,8 +11,16 @@
         "--min-isa",
         "3"
       ],
-      "generated_at": "2026-11-28T22:38:01Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:50:00Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "guardian_poke",
+        "params": {
+          "min_isa": 3,
+          "initial": 0.5,
+          "base": "R01922,R00156,R01208"
+        }
+      }
     },
     {
       "variant": "2 ISA",
@@ -21,8 +29,16 @@
         "--min-isa",
         "2"
       ],
-      "generated_at": "2026-11-28T22:38:02Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:50:02Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "guardian_poke",
+        "params": {
+          "min_isa": 2,
+          "initial": 0.5,
+          "base": "R01922,R00156,R01208"
+        }
+      }
     }
   ],
   "loadouts": [

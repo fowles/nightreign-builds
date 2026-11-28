@@ -10,15 +10,29 @@
       "args": [
         "--need-str"
       ],
-      "generated_at": "2026-11-28T22:45:29Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:44:33Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "duchess_twinblade",
+        "params": {
+          "twinblade": 0.5,
+          "need_str": true
+        }
+      }
     },
     {
       "variant": "score-maximizing",
       "script": "scripts/duchess_twinblade.py",
       "args": [],
-      "generated_at": "2026-11-28T22:52:39Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:49:25Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "duchess_twinblade",
+        "params": {
+          "twinblade": 0.5,
+          "need_str": false
+        }
+      }
     }
   ],
   "loadouts": [
@@ -102,8 +116,8 @@
       "deep_colors": "BGG",
       "normal": [
         "R00823",
-        "R01101",
-        "R00871"
+        "R00871",
+        "R01101"
       ],
       "deep": [
         "R00221",
@@ -130,8 +144,8 @@
         "R01924"
       ],
       "deep": [
-        "R01863",
         "R00504",
+        "R01863",
         "R01257"
       ],
       "score": {
@@ -149,8 +163,8 @@
       "normal_colors": "RRG",
       "deep_colors": "RRG",
       "normal": [
-        "R01041",
         "R00783",
+        "R01041",
         "R00890"
       ],
       "deep": [
@@ -178,9 +192,9 @@
         "R02017"
       ],
       "deep": [
-        "R00467",
+        "R00221",
         "R00222",
-        "R00221"
+        "R00467"
       ],
       "score": {
         "damage": 16.22,
@@ -197,9 +211,9 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
-        "R01041",
+        "R00783",
         "R00813",
-        "R00783"
+        "R01041"
       ],
       "deep": [
         "R00162",
@@ -222,13 +236,13 @@
       "deep_colors": "YYY",
       "normal": [
         "R00156",
-        "R01380",
-        "R00861"
+        "R00861",
+        "R01380"
       ],
       "deep": [
         "R00128",
-        "R01262",
-        "R00504"
+        "R00504",
+        "R01262"
       ],
       "score": {
         "damage": 20.82,
@@ -294,8 +308,8 @@
       "deep_colors": "BGG",
       "normal": [
         "R00823",
-        "R01101",
-        "R00871"
+        "R00871",
+        "R01101"
       ],
       "deep": [
         "R00222",
@@ -389,8 +403,8 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
-        "R01101",
         "R00890",
+        "R01101",
         "R01924"
       ],
       "deep": [
@@ -418,8 +432,8 @@
         "R02017"
       ],
       "deep": [
-        "R00467",
         "R00222",
+        "R00467",
         "R00669"
       ],
       "score": {
@@ -437,8 +451,8 @@
       "normal_colors": "RRG",
       "deep_colors": "RRG",
       "normal": [
-        "R01041",
         "R00783",
+        "R01041",
         "R00890"
       ],
       "deep": [
@@ -461,8 +475,8 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
-        "R01041",
         "R00813",
+        "R01041",
         "R01915"
       ],
       "deep": [
@@ -486,13 +500,13 @@
       "deep_colors": "YYY",
       "normal": [
         "R00156",
-        "R01380",
-        "R00861"
+        "R00861",
+        "R01380"
       ],
       "deep": [
         "R00128",
-        "R01262",
-        "R00185"
+        "R00185",
+        "R01262"
       ],
       "score": {
         "damage": 23.52,

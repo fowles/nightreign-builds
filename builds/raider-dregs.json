@@ -8,8 +8,15 @@
       "variant": "default",
       "script": "scripts/raider_dregs.py",
       "args": [],
-      "generated_at": "2026-11-28T22:42:56Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:53:45Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "raider_dregs",
+        "params": {
+          "no_engine": false,
+          "min_rally": -1
+        }
+      }
     },
     {
       "variant": "rally +2",
@@ -18,8 +25,15 @@
         "--min-rally",
         "2"
       ],
-      "generated_at": "2026-11-28T22:44:59Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:55:40Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "raider_dregs",
+        "params": {
+          "no_engine": false,
+          "min_rally": 2
+        }
+      }
     }
   ],
   "loadouts": [
@@ -78,8 +92,8 @@
       "normal_colors": "RRW",
       "deep_colors": "RYY",
       "normal": [
-        "R01915",
         "R00844",
+        "R01915",
         "R00156"
       ],
       "deep": [
@@ -150,9 +164,9 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
+        "R00844",
         "R01041",
-        "R01915",
-        "R00844"
+        "R01915"
       ],
       "deep": [
         "R00162",
@@ -222,8 +236,8 @@
       "normal_colors": "RRW",
       "deep_colors": "RYY",
       "normal": [
-        "R01915",
         "R00844",
+        "R01915",
         "R00156"
       ],
       "deep": [
@@ -252,8 +266,8 @@
       ],
       "deep": [
         "R00162",
-        "R02075",
-        "R01257"
+        "R01257",
+        "R02075"
       ],
       "score": {
         "damage": 41.76,
@@ -294,9 +308,9 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
+        "R00844",
         "R01041",
-        "R01915",
-        "R00844"
+        "R01915"
       ],
       "deep": [
         "R00162",

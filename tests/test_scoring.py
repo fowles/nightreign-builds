@@ -5,7 +5,6 @@ Run: uv run -m unittest tests.test_scoring -v
 import json
 import os
 import random
-import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -18,52 +17,30 @@ from scoring.damage import coverage_slices, damage_points  # noqa: E402
 from scoring.model import Pct  # noqa: E402
 
 PARTS = ("damage", "sustain", "utility", "penalties")
-N_RANDOM = 300
 
 
-def active_ids():
-    data = json.loads((ROOT / "mfk-relicdb.json").read_text())
-    std = [r["relic_id"] for r in data["relics"] if r["status"] == "active" and r["relic"]["kind"] == "standard"]
-    deep = [r["relic_id"] for r in data["relics"] if r["status"] == "active" and r["relic"]["kind"] == "deep"]
-    return std, deep
-
-
-def random_loadouts(n=N_RANDOM, seed=0):
-    """Legal-kind six-relic loadouts (colors ignored; scoring doesn't look at slots)."""
+def random_loadout(seed):
     rng = random.Random(seed)
-    std, deep = active_ids()
-    return [rng.sample(std, 3) + rng.sample(deep, 3) for _ in range(n)]
-
-
-def legacy_scores(script, args, loadouts):
-    proc = subprocess.run(
-        [sys.executable, "-I", str(ROOT / "tests" / "legacy_score.py"), script, *args],
-        input=json.dumps({"loadouts": loadouts}), capture_output=True, text=True, cwd=ROOT,
-    )
-    if proc.returncode:
-        raise AssertionError(proc.stderr)
-    return json.loads(proc.stdout)
-
-
-class ParityMixin:
-    """Compare a config with its legacy script on random loadouts."""
-
-    def assert_parity(self, config, params, script, args, loadouts=None):
-        loadouts = loadouts or random_loadouts()
-        build = scoring.get(config, **params)
-        relics = {r.id: r for r in scoring.load_relics()}
-        old = legacy_scores(script, args, loadouts)
-        for ids, want in zip(loadouts, old):
-            got = build.breakdown([relics[i] for i in ids])
-            for k in PARTS:
-                self.assertAlmostEqual(got[k], want[k], places=6, msg=f"{config} {params} {ids} {k}")
+    relics = scoring.load_relics()
+    std = [r for r in relics if r.kind == "standard"]
+    deep = [r for r in relics if r.kind == "deep"]
+    return rng.sample(std, 3) + rng.sample(deep, 3)
 
 
 class DamageModelTest(unittest.TestCase):
-    def test_coverage_slices_match_rc_formula(self):
-        import raider_charged as rc  # legacy module, unpatched in this process
+    def test_coverage_slices_match_coverage_formula(self):
+        """Slices reproduce CLAUDE.md's coverage formula:
+        total = Π(1 + all-damage buffs) × [(1 − Σc) + Σ c × Π(1 + that scope's buffs)]."""
+        cov = {"all": 1.0, "greataxe": 0.4, "colossal": 0.2, "skill": 0.15, "crit": 0.03}
 
-        cov = dict(rc.COVERAGE)
+        def formula(buffs):
+            mult = {}
+            for b in buffs:
+                mult[b.scope] = mult.get(b.scope, 1.0) * (1 + b.size / 100)
+            sub = [s for s in cov if s != "all"]
+            narrow = 1 - sum(cov[s] for s in sub) + sum(cov[s] * mult.get(s, 1.0) for s in sub)
+            return 0.4 * (mult.get("all", 1.0) * narrow - 1) * 100
+
         cases = [
             [],
             [Pct(0, "damage", "all", 12)],
@@ -71,117 +48,32 @@ class DamageModelTest(unittest.TestCase):
             [Pct(0, "damage", "skill", 15), Pct(0, "damage", "crit", 23), Pct(0, "damage", "colossal", 10)],
         ]
         for buffs in cases:
-            self.assertAlmostEqual(damage_points(buffs, coverage_slices(cov)), rc.damage_points(buffs), places=9)
+            self.assertAlmostEqual(damage_points(buffs, coverage_slices(cov)), formula(buffs), places=9)
 
 
-class RaiderChargedTest(ParityMixin, unittest.TestCase):
-    def test_parity_raider_charged(self):
-        self.assert_parity("raider_charged", {}, "raider_charged", [])
+class ConfigTest(unittest.TestCase):
+    def test_every_config_loads(self):
+        params = {"ironeye": {"build": "isa"}, "revenant_incant": {"build": "general"}}
+        loadout = random_loadout(1)
+        for name in scoring.CONFIGS:
+            with self.subTest(config=name):
+                parts = scoring.get(name, **params.get(name, {})).breakdown(loadout)
+                self.assertEqual(set(parts), set(PARTS))
 
     def test_configs_isolated(self):
-        relics = {r.id: r for r in scoring.load_relics()}
-        ids = random_loadouts(1, seed=7)[0]
-        loadout = [relics[i] for i in ids]
+        loadout = random_loadout(7)
         a = scoring.get("raider_charged")
         before = a.breakdown(loadout)
         b = scoring.get("raider_charged")
         b.coverage = dict(b.coverage, skill=0.9)  # instance-level change must not leak
         b.breakdown(loadout)
+        scoring.get("ironeye", build="poison").breakdown(loadout)
         self.assertEqual(a.breakdown(loadout), before)
         self.assertEqual(scoring.get("raider_charged").breakdown(loadout), before)
 
-
-class RaiderFamilyTest(ParityMixin, unittest.TestCase):
-    def test_parity_duchess_twinblade(self):
-        self.assert_parity("duchess_twinblade", {}, "duchess_twinblade", [])
-        self.assert_parity("duchess_twinblade", {"twinblade": 0.7}, "duchess_twinblade", ["--twinblade", "0.7"])
-
-    def test_parity_wylder_skill(self):
-        self.assert_parity("wylder_skill", {}, "wylder_skill", [])
-        self.assert_parity("wylder_skill", {"skill_share": 0.6, "bleed": 10.0}, "wylder_skill",
-                           ["--skill-share", "0.6", "--bleed", "10"])
-
-    def test_parity_raider_fists(self):
-        self.assert_parity("raider_fists", {}, "raider_fists", [])
-
-    def test_parity_undertaker_successive(self):
-        for weapon in ("hammer", "dual", "twinblade", "curved", "fist"):
-            with self.subTest(weapon=weapon):
-                self.assert_parity("undertaker_successive", {"weapon": weapon}, "undertaker_successive",
-                                   ["--weapon", weapon])
-
-
-class GuardianTest(ParityMixin, unittest.TestCase):
-    def test_parity_guardian_sustain(self):
-        self.assert_parity("guardian_sustain", {}, "guardian_sustain", [])
-
-    def test_parity_guardian_poke(self):
-        self.assert_parity("guardian_poke", {}, "guardian_poke", [])
-        self.assert_parity("guardian_poke", {"initial": 0.7}, "guardian_poke", ["--initial", "0.7"])
-
-
-class AilmentTest(ParityMixin, unittest.TestCase):
-    """Random loadouts rarely carry engine curses, so also score curse-heavy ones."""
-
-    def curse_loadouts(self, n=150, seed=3):
-        rng = random.Random(seed)
-        data = json.loads((ROOT / "mfk-relicdb.json").read_text())
-        act = [r for r in data["relics"] if r["status"] == "active"]
-        std = [r["relic_id"] for r in act if r["relic"]["kind"] == "standard"]  # standard relics carry no curses
-        deep = [r["relic_id"] for r in act if r["relic"]["kind"] == "deep" and sum(bool(e["curse"]) for e in r["relic"]["effects"]) >= 2]
-        return [rng.sample(std, 3) + rng.sample(deep, 3) for _ in range(n)]
-
-    def test_parity_executor_sleep(self):
-        self.assert_parity("executor_sleep", {}, "executor_sleep", [])
-        self.assert_parity("executor_sleep", {}, "executor_sleep", [], self.curse_loadouts())
-
-    def test_parity_raider_dregs(self):
-        self.assert_parity("raider_dregs", {}, "raider_dregs", [])
-        self.assert_parity("raider_dregs", {}, "raider_dregs", [], self.curse_loadouts())
-        dregs = [ids[:2] + ["R00844"] + ids[3:] for ids in self.curse_loadouts(seed=4) if "R00844" not in ids]
-        self.assert_parity("raider_dregs", {}, "raider_dregs", [], dregs)
-
-
-class SliceTest(ParityMixin, unittest.TestCase):
-    def ironeye_loadouts(self):
-        """Random loadouts plus ones built around Ironeye's engine relics (starting poison, ISA, switch)."""
-        rng = random.Random(5)
-        relics = scoring.load_relics()
-        key = scoring.get("ironeye", build="poison").is_key
-        std = [r.id for r in relics if r.kind == "standard"]
-        deep = [r.id for r in relics if r.kind == "deep"]
-        kstd = [r.id for r in relics if r.kind == "standard" and key(r)]
-        kdeep = [r.id for r in relics if r.kind == "deep" and key(r)]
-        mixed = []
-        for _ in range(200):
-            n = rng.sample(kstd, 2) + rng.sample([i for i in std if i not in kstd], 1)
-            d = rng.sample(kdeep, 2) + rng.sample([i for i in deep if i not in kdeep], 1)
-            mixed.append(n + d)
-        return random_loadouts(150) + mixed
-
-    def test_parity_ironeye(self):
-        loadouts = self.ironeye_loadouts()
-        for build in ("poison", "isa", "affinity"):
-            with self.subTest(build=build):
-                self.assert_parity("ironeye", {"build": build}, "ironeye", ["--build", build], loadouts)
-        self.assert_parity("ironeye", {"build": "affinity", "switch_add": 20.0}, "ironeye",
-                           ["--build", "affinity", "--switch-add", "20"], loadouts)
-
-
-    def test_parity_revenant_incant(self):
-        rng = random.Random(6)
-        relics = scoring.load_relics()
-        # Random loadouts plus ones heavy in incantation buffs and converters.
-        hot = lambda r: any(f.startswith(("Improved", "Changes compatible armament's incantation")) or "Attack Power Up" in f  # noqa: E731
-                            or "FP" in f for f, _, _ in r.parsed)
-        std = [r.id for r in relics if r.kind == "standard" and hot(r)]
-        deep = [r.id for r in relics if r.kind == "deep" and hot(r)]
-        loadouts = random_loadouts(150) + [rng.sample(std, 3) + rng.sample(deep, 3) for _ in range(200)]
-        for build in ("general", "oflame", "dragonfire", "lightning", "beast", "holy"):
-            with self.subTest(build=build):
-                self.assert_parity("revenant_incant", {"build": build}, "revenant_incant", ["--build", build], loadouts)
-        self.assert_parity("revenant_incant", {"build": "general", "rally": 1.0}, "revenant_incant",
-                           ["--build", "general", "--rally", "1"], loadouts)
+    def test_unknown_param_rejected(self):
+        with self.assertRaises(TypeError):
+            scoring.get("raider_charged", nonsense=1)
 
 
 class GoldenTest(unittest.TestCase):

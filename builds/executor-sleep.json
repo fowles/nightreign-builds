@@ -11,8 +11,14 @@
         "--min-engine",
         "3"
       ],
-      "generated_at": "2026-11-28T22:40:06Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:52:08Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "executor_sleep",
+        "params": {
+          "min_engine": 3
+        }
+      }
     },
     {
       "variant": "4 engine curses",
@@ -21,8 +27,14 @@
         "--min-engine",
         "4"
       ],
-      "generated_at": "2026-11-28T22:41:00Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:53:04Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "executor_sleep",
+        "params": {
+          "min_engine": 4
+        }
+      }
     }
   ],
   "loadouts": [
@@ -38,8 +50,8 @@
         "R00880"
       ],
       "deep": [
-        "R02046",
         "R01257",
+        "R02046",
         "R01425"
       ],
       "score": {
@@ -62,8 +74,8 @@
         "R00880"
       ],
       "deep": [
-        "R01700",
         "R01191",
+        "R01700",
         "R02046"
       ],
       "score": {
@@ -129,8 +141,8 @@
       "normal_colors": "RRB",
       "deep_colors": "RRB",
       "normal": [
-        "R00880",
         "R00844",
+        "R00880",
         "R00823"
       ],
       "deep": [
@@ -154,13 +166,13 @@
       "deep_colors": "BBB",
       "normal": [
         "R00823",
-        "R01299",
-        "R01208"
+        "R01208",
+        "R01299"
       ],
       "deep": [
-        "R01425",
+        "R00306",
         "R00521",
-        "R00306"
+        "R01425"
       ],
       "score": {
         "damage": 22.93,
@@ -178,13 +190,13 @@
       "deep_colors": "GGG",
       "normal": [
         "R01101",
-        "R02013",
-        "R01924"
+        "R01924",
+        "R02013"
       ],
       "deep": [
         "R00462",
-        "R02046",
-        "R01257"
+        "R01257",
+        "R02046"
       ],
       "score": {
         "damage": 26.67,
@@ -254,8 +266,8 @@
         "R00880"
       ],
       "deep": [
-        "R01684",
         "R01191",
+        "R01684",
         "R02046"
       ],
       "score": {
@@ -297,14 +309,14 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
+        "R01042",
         "R01101",
-        "R01924",
-        "R01042"
+        "R01924"
       ],
       "deep": [
         "R00462",
-        "R02046",
-        "R01320"
+        "R01320",
+        "R02046"
       ],
       "score": {
         "damage": 13.73,

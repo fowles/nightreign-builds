@@ -8,8 +8,17 @@
       "variant": "default",
       "script": "scripts/wylder_skill.py",
       "args": [],
-      "generated_at": "2026-11-28T22:48:08Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:44:39Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "wylder_skill",
+        "params": {
+          "skill_share": 0.4,
+          "bleed": 15.0,
+          "no_rally": false,
+          "need_bleed": false
+        }
+      }
     }
   ],
   "loadouts": [

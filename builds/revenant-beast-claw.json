@@ -13,8 +13,17 @@
         "--min-focus",
         "3"
       ],
-      "generated_at": "2026-11-28T22:44:04Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:50:19Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "revenant_incant",
+        "params": {
+          "build": "beast",
+          "rally": 0.25,
+          "min_focus": 3,
+          "inventory": false
+        }
+      }
     }
   ],
   "loadouts": [
@@ -78,8 +87,8 @@
         "R01883"
       ],
       "deep": [
-        "R02075",
         "R01257",
+        "R02075",
         "R00249"
       ],
       "score": {
@@ -97,8 +106,8 @@
       "normal_colors": "RRY",
       "deep_colors": "RRY",
       "normal": [
-        "R01915",
         "R01080",
+        "R01915",
         "R00156"
       ],
       "deep": [
@@ -146,8 +155,8 @@
       "deep_colors": "YGW",
       "normal": [
         "R01143",
-        "R01915",
-        "R01041"
+        "R01041",
+        "R01915"
       ],
       "deep": [
         "R00128",
@@ -169,8 +178,8 @@
       "normal_colors": "RRG",
       "deep_colors": "RRG",
       "normal": [
-        "R01915",
         "R01041",
+        "R01915",
         "R01143"
       ],
       "deep": [
@@ -198,8 +207,8 @@
         "R01080"
       ],
       "deep": [
-        "R01686",
         "R00851",
+        "R01686",
         "R02115"
       ],
       "score": {
@@ -223,8 +232,8 @@
       ],
       "deep": [
         "R00454",
-        "R02075",
-        "R01257"
+        "R01257",
+        "R02075"
       ],
       "score": {
         "damage": 23.03,
@@ -265,14 +274,14 @@
       "normal_colors": "BBB",
       "deep_colors": "BBB",
       "normal": [
-        "R00823",
         "R00279",
+        "R00823",
         "R01883"
       ],
       "deep": [
-        "R01950",
         "R00125",
-        "R00688"
+        "R00688",
+        "R01950"
       ],
       "score": {
         "damage": 9.58,

@@ -11,8 +11,15 @@
         "--weapon",
         "curved"
       ],
-      "generated_at": "2026-11-28T22:46:05Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:42:48Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "undertaker_successive",
+        "params": {
+          "weapon": "curved",
+          "no_necklace": false
+        }
+      }
     }
   ],
   "loadouts": [
@@ -48,13 +55,13 @@
       "deep_colors": "BGG",
       "normal": [
         "R02086",
-        "R01931",
-        "R01101"
+        "R01101",
+        "R01931"
       ],
       "deep": [
         "R00669",
-        "R01949",
-        "R01257"
+        "R01257",
+        "R01949"
       ],
       "score": {
         "damage": 42.54,
@@ -71,8 +78,8 @@
       "normal_colors": "GGB",
       "deep_colors": "YRR",
       "normal": [
-        "R01931",
         "R01101",
+        "R01931",
         "R01031"
       ],
       "deep": [
@@ -96,8 +103,8 @@
       "deep_colors": "YRR",
       "normal": [
         "R01931",
-        "R01031",
-        "R00823"
+        "R00823",
+        "R01031"
       ],
       "deep": [
         "R01656",
@@ -119,14 +126,14 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
-        "R01931",
         "R00722",
-        "R01101"
+        "R01101",
+        "R01931"
       ],
       "deep": [
         "R00534",
-        "R01949",
-        "R01257"
+        "R01257",
+        "R01949"
       ],
       "score": {
         "damage": 30.08,

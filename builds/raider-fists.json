@@ -8,8 +8,12 @@
       "variant": "default",
       "script": "scripts/raider_fists.py",
       "args": [],
-      "generated_at": "2026-11-28T22:43:51Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:45:18Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "raider_fists",
+        "params": {}
+      }
     }
   ],
   "loadouts": [
@@ -117,8 +121,8 @@
       "deep_colors": "RGG",
       "normal": [
         "R00813",
-        "R01101",
-        "R00890"
+        "R00890",
+        "R01101"
       ],
       "deep": [
         "R00370",
@@ -140,14 +144,14 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
-        "R02060",
         "R00813",
-        "R01041"
+        "R01041",
+        "R02060"
       ],
       "deep": [
         "R00162",
         "R01860",
-        "R00370"
+        "R02142"
       ],
       "score": {
         "damage": 8.0,
@@ -164,8 +168,8 @@
       "normal_colors": "GGR",
       "deep_colors": "YBB",
       "normal": [
-        "R01101",
         "R00890",
+        "R01101",
         "R00813"
       ],
       "deep": [
@@ -189,8 +193,8 @@
       "deep_colors": "BBB",
       "normal": [
         "R00823",
-        "R01299",
-        "R01119"
+        "R01119",
+        "R01299"
       ],
       "deep": [
         "R00467",
@@ -236,14 +240,14 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
-        "R01101",
         "R00890",
+        "R01101",
         "R01924"
       ],
       "deep": [
-        "R02012",
+        "R00594",
         "R01257",
-        "R00594"
+        "R02012"
       ],
       "score": {
         "damage": 15.76,

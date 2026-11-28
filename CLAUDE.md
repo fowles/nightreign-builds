@@ -23,7 +23,8 @@ This project is for designing **Elden Ring Nightreign** relic loadouts for **Dee
   - `uv run scripts/regen_builds.py [NAME ...]` re-runs every writeup's runs (listed in its `RUNS` table) and rewrites the build files. Run it after the relic DB changes, and add a new build to `RUNS`.
   - Builds saved from the workshop go to `builds/saved/<name>.json` in the same format.
 - **Python: always use `uv run`.** `pyproject.toml` makes the repo a uv project (stdlib-only, no package); the scanner scripts carry their own PEP 723 dependencies. Run scripts as `uv run scripts/<name>.py`, tests as `uv run -m unittest`, ad-hoc code as `uv run python -I -c ...`. Never call `python`/`python3` directly.
-- **Workshop server:** `uv run scripts/serve.py` (http://127.0.0.1:8765) browses build files and writeups, swaps relics with filtered search, and saves loadouts. Code in `scripts/workshop/`; tests: `uv run -m unittest discover -s tests`.
+- **Scoring engine:** every build scores through `scripts/scoring/` (relic parse, effect model, slice damage, eHP sustain, curse and Dormant Power penalties, the ailment model, search, CLI). Each build is a config in `scripts/configs/<name>.py`: a `Config(scoring.Build)` with its tables (coverage, weights per category, stacking, curse penalties, Dormant Powers, vessels) and hooks only where tables can't express the logic (`hook_effects`, `curse_penalty_for`, `dormant_penalty`, `requirements`, `search_opts`). `scripts/<name>.py` is a thin wrapper (`run("<name>")`), so writeup commands keep working. Params become flags (`min_isa` -> `--min-isa`). `uv run -m unittest tests.test_scoring` re-scores every build-file loadout against its stored split (golden test); `uv run scripts/compare_builds.py builds <dir>` compares a regen against the committed files.
+- **Workshop server:** `uv run scripts/serve.py` (http://127.0.0.1:8765) browses build files and writeups, swaps relics with filtered search, live-scores the loadout with its build's config (score change per candidate, broken requirements), and saves loadouts. Code in `scripts/workshop/`; tests: `uv run -m unittest discover -s tests`.
 
 ## Core game rules
 
@@ -108,7 +109,7 @@ Grails usable by every Nightfarer:
    - the coverage table and fight model used, with guesses marked
    - total curses, Dormant Powers carried, and any `unverified_effect` flags
    - the gameplay loop the build creates, and its trade-offs
-6. Keep scripts in `scripts/` so weights can be adjusted and re-run. Give the script `--json` support (`scripts/buildfile.py`) and add its runs to `RUNS` in `scripts/regen_builds.py`.
+6. Write the build as a config in `scripts/configs/<name>.py` (subclass `scoring.Build`, or an existing config when the build is a variant of it) plus a wrapper `scripts/<name>.py` that calls `scoring.cli.run("<name>")`. Add its runs to `RUNS` in `scripts/regen_builds.py`.
 7. Write the result to its own file in `builds/`, not the character file: the writeup `<name>.md` plus the build file `<name>.json` from `regen_builds.py`.
 
 ## Character notes

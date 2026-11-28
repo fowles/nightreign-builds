@@ -13,8 +13,17 @@
         "--min-focus",
         "3"
       ],
-      "generated_at": "2026-11-28T22:44:28Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:50:51Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "revenant_incant",
+        "params": {
+          "build": "lightning",
+          "rally": 0.25,
+          "min_focus": 3,
+          "inventory": false
+        }
+      }
     }
   ],
   "loadouts": [
@@ -26,12 +35,12 @@
       "deep_colors": "GGR",
       "normal": [
         "R00156",
-        "R00823",
-        "R00767"
+        "R00767",
+        "R00823"
       ],
       "deep": [
-        "R02009",
         "R01961",
+        "R02009",
         "R00923"
       ],
       "score": {
@@ -73,13 +82,13 @@
       "normal_colors": "BBY",
       "deep_colors": "BBY",
       "normal": [
-        "R00823",
         "R00767",
+        "R00823",
         "R00156"
       ],
       "deep": [
-        "R01411",
         "R00949",
+        "R01411",
         "R01316"
       ],
       "score": {
@@ -97,8 +106,8 @@
       "normal_colors": "RRG",
       "deep_colors": "RRG",
       "normal": [
-        "R01099",
         "R01041",
+        "R01099",
         "R01291"
       ],
       "deep": [
@@ -122,8 +131,8 @@
       "deep_colors": "YGW",
       "normal": [
         "R01291",
-        "R01099",
-        "R01041"
+        "R01041",
+        "R01099"
       ],
       "deep": [
         "R01059",
@@ -146,13 +155,13 @@
       "deep_colors": "GGG",
       "normal": [
         "R01101",
-        "R01293",
-        "R01291"
+        "R01291",
+        "R01293"
       ],
       "deep": [
         "R00454",
-        "R02009",
-        "R01961"
+        "R01961",
+        "R02009"
       ],
       "score": {
         "damage": 19.96,
@@ -169,14 +178,14 @@
       "normal_colors": "BBB",
       "deep_colors": "BBB",
       "normal": [
+        "R00767",
         "R00823",
-        "R01299",
-        "R00767"
+        "R01299"
       ],
       "deep": [
-        "R01411",
+        "R00131",
         "R00949",
-        "R00131"
+        "R01411"
       ],
       "score": {
         "damage": 15.93,

@@ -11,8 +11,17 @@
         "--build",
         "affinity"
       ],
-      "generated_at": "2026-11-28T22:38:41Z",
-      "relic_scan": "20261128T193306Z"
+      "generated_at": "2026-11-28T23:50:40Z",
+      "relic_scan": "20261128T193306Z",
+      "scorer": {
+        "config": "ironeye",
+        "params": {
+          "build": "affinity",
+          "switch_add": 4,
+          "min_isa": 0,
+          "no_art_poison": false
+        }
+      }
     }
   ],
   "loadouts": [
@@ -76,8 +85,8 @@
         "R00860"
       ],
       "deep": [
-        "R00851",
         "R00243",
+        "R00851",
         "R02075"
       ],
       "score": {
@@ -95,14 +104,14 @@
       "normal_colors": "BBG",
       "deep_colors": "BGG",
       "normal": [
-        "R01299",
         "R00860",
+        "R01299",
         "R00066"
       ],
       "deep": [
         "R01719",
-        "R02075",
-        "R01257"
+        "R01257",
+        "R02075"
       ],
       "score": {
         "damage": 25.46,
@@ -125,8 +134,8 @@
       ],
       "deep": [
         "R00969",
-        "R02158",
-        "R00185"
+        "R00185",
+        "R02158"
       ],
       "score": {
         "damage": 22.98,
@@ -143,14 +152,14 @@
       "normal_colors": "BBB",
       "deep_colors": "BBB",
       "normal": [
-        "R01299",
+        "R00842",
         "R00860",
-        "R00842"
+        "R01299"
       ],
       "deep": [
-        "R01719",
+        "R00449",
         "R00969",
-        "R00449"
+        "R01719"
       ],
       "score": {
         "damage": 12.22,
