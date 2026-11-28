@@ -5,6 +5,7 @@ This project is for designing **Elden Ring Nightreign** relic loadouts for **Dee
 ## Data
 
 - `mfk-relicdb.json` is my full relic inventory, produced by a video-scan pipeline.
+  - `scripts/scan_relics.py` rebuilds it from a recording of the Relic Rites grid (`mfk-relic.mp4`, not in git): `uv run scripts/scan_relics.py mfk-relic.mp4 -o new-relicdb.json`. It reuses `relic_id`s from `--prev` (default `mfk-relicdb.json`) and writes a fresh file; replacing the inventory is a manual step.
   - `relics[]`: each entry has `relic_id`, `status` (only use `active`), and `relic`:
     - `name`, `color` (Red/Blue/Yellow/Green), `kind` (`standard` | `deep`)
     - `effects[]`: `{text, curse}`. `curse` is null or the drawback attached to that specific effect.
