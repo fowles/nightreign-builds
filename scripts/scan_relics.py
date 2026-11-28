@@ -38,7 +38,7 @@ import re
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import cv2
@@ -54,14 +54,16 @@ NAME = (712, 508, 1235, 534)
 BODY = (739, 534, 1235, 662)  # starts right of the slot icons
 ICON = (620, 495, 705, 588)  # big relic icon (color fallback)
 SLOT_ICON_X = (717, 739)  # small per-effect icon left of each effect line
+LINE_MAX_H = 22  # one text line's ink is ~13-16 px tall; lines are ~19.5 px apart
+WORD_GAP = 14  # wider blank columns than this end a line's text (word spaces are ~4-6 px)
+JUNK_CONF = 60  # low-confidence specks at a line's ends below this are dropped (see ocr_line)
 
 CHANGE_THRESHOLD = 0.5  # mean abs diff (0-255) of downscaled panel between frames
 
 SNAP_OK = 92  # confidence (fuzz.ratio) recorded for a text snapped to the vocabulary
 SNAP_MAX_EDITS = 4  # more edits than this is a different text ("Magma Shot" vs "Night Shard")
 SAME_MOMENT_S = 0.3  # max start-time gap for matching a misread relic to the previous DB
-RETRY_CONF = 85
-SAME_PANEL_SCORE = 75  # per-effect similarity for an alternate frame to count as the same relic  # read the second-best frame too if any line is below this
+RETRY_CONF = 85  # read a relic's other frames too if any line's confidence is below this
 
 COLOR_WORDS = {"Burning": "Red", "Drizzly": "Blue", "Luminous": "Yellow", "Tranquil": "Green"}
 SIZE_WORDS = ("Delicate", "Polished", "Grand")
@@ -97,8 +99,9 @@ GRID_X0, GRID_Y0, GRID_DX, GRID_DY = 649, 168, 73, 70  # cell centers
 CURSOR_HALF = 31  # half the cell frame size
 CURSOR_MIN_CONTRAST = 12  # highlighted frame vs median cell frame brightness (~25-40 seen)
 KEEP = (610, 488, 1240, 666)  # stored per candidate frame: big icon + detail panel
-MIN_ALT_RUN = 2  # shorter stable runs are transitions, not worth reading
+SAME_PANEL_DIFF = 1.8  # max panel signature difference for another run's frame to be read
 MAX_ALTERNATES = 3
+RUN_FRAMES = 4  # frames kept from a relic's main run; all but the first read only on doubt
 
 
 @dataclass
@@ -108,8 +111,8 @@ class Segment:
     start_f: int
     end_f: int  # inclusive
     frames: list  # KEEP-sized crops from the longest stable panel run, sharpest first
-    # sharpest frame of each other stable run, sharpest first: read only when the main
-    # frames are unclear (the video can sit blurred, then sharpen without a cursor move)
+    # frames of other stable runs showing the same panel, sharpest first: read only when
+    # the main frames are unclear (the video can sit blurred, then sharpen in place)
     alternates: list = field(default_factory=list)
 
 
@@ -156,7 +159,7 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     segs: list[Segment] = []
     relic_start = 0
-    runs = []  # stable panel runs in the current relic: [length, [(sharpness, crop)]]
+    runs = []  # stable panel runs in the current relic: [length, [(sharpness, crop, sig)]]
     prev_sig, last_cell, i = None, -1, 0
 
     def close_relic(end_i):
@@ -167,11 +170,18 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
         # from the same run.
         best = max(runs, key=lambda r: r[0])
         # sharpest first: a slow cross-fade can stay under CHANGE_THRESHOLD per frame
-        kept = sorted(best[1], key=lambda sf: -sf[0])
-        others = sorted((max(r[1], key=lambda sf: sf[0]) for r in runs
-                         if r is not best and r[0] >= MIN_ALT_RUN), key=lambda sf: -sf[0])
-        segs.append(Segment(relic_start, end_i, [f for _, f in kept[:2]],
-                            [f for _, f in others[:MAX_ALTERNATES]]))
+        # then frames spread over the run: sharpness misjudges some compression blur
+        kept = sorted(best[1], key=lambda fr: -fr[0])[:1]
+        spread = np.linspace(0, len(best[1]) - 1, RUN_FRAMES + 1).round().astype(int)
+        kept += [best[1][j] for j in dict.fromkeys(spread) if best[1][j] is not kept[0]]
+        # Alternates: frames of other runs that show the same panel, e.g. the video sharpening
+        # after a blurred stretch (a different relic's panel differs by 2.8+).
+        main_sig = kept[0][2]
+        others = sorted((fr for r in runs if r is not best for fr in r[1]
+                         if float(np.abs(fr[2] - main_sig).mean()) < SAME_PANEL_DIFF),
+                        key=lambda fr: -fr[0])
+        segs.append(Segment(relic_start, end_i, [fr[1] for fr in kept[:RUN_FRAMES]],
+                            [fr[1] for fr in others[:MAX_ALTERNATES]]))
 
     while True:
         ok, frame = cap.read()
@@ -191,7 +201,7 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
             runs.append([0, []])
         run = runs[-1]
         run[0] += 1
-        run[1].append((sharpness(gray), crop(frame, KEEP).copy()))
+        run[1].append((sharpness(gray), crop(frame, KEEP).copy(), sig))
         if len(run[1]) > 16:  # a sample of the run is enough; bound memory
             run[1] = run[1][::2]
         prev_sig, i = sig, i + 1
@@ -241,39 +251,94 @@ def prep(img_bgr):
     return cv2.copyMakeBorder(v, 24, 24, 24, 24, cv2.BORDER_CONSTANT, value=bg)
 
 
-def text_rows(img_bgr, min_h=5, pad=3, max_gap=0):
+def text_rows(img_bgr, min_h=5, pad=3, max_h=None):
     """Horizontal bands holding text: [(y0, y1)] in crop px.
 
     Found from the row profile of bright pixels; this keeps tesseract from merging or
-    splitting lines on its own, which it does on this layout now and then.
+    splitting lines on its own, which it does on this layout now and then. A band taller
+    than max_h is two lines whose descenders and ascenders touch (blurrier recordings);
+    it is split at its faintest row.
     """
     v = img_bgr.max(axis=2)
     thr, _ = cv2.threshold(v, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    on = (v > max(thr, np.median(v) + 30)).sum(axis=1) >= 1
+    ink = (v > max(thr, np.median(v) + 30)).sum(axis=1)
     runs, y = [], 0
-    while y < len(on):
-        if on[y]:
+    while y < len(ink):
+        if ink[y]:
             y0 = y
-            while y < len(on) and on[y]:
+            while y < len(ink) and ink[y]:
                 y += 1
-            if runs and y0 - runs[-1][1] <= max_gap:
-                runs[-1][1] = y
-            else:
-                runs.append([y0, y])
+            runs.append((y0, y))
         y += 1
-    return [(max(y0 - pad, 0), min(y1 + pad, len(on))) for y0, y1 in runs if y1 - y0 >= min_h]
+
+    def split(y0, y1):
+        if max_h is None or y1 - y0 <= max_h:
+            return [(y0, y1)]
+        margin = max((y1 - y0) // 4, 1)
+        cut = y0 + margin + int(np.argmin(ink[y0 + margin : y1 - margin]))
+        return split(y0, cut) + split(cut + 1, y1)
+
+    rows = [r for y0, y1 in runs for r in split(y0, y1)]
+    return [(max(y0 - pad, 0), min(y1 + pad, len(ink))) for y0, y1 in rows if y1 - y0 >= min_h]
 
 
-def ocr_line(img_bgr):
-    """One text line -> (text, x0, x1, conf) in crop px, or None."""
-    data = pytesseract.image_to_data(
-        prep(img_bgr), config="--psm 7", output_type=pytesseract.Output.DICT
-    )
-    ks = [k for k, w in enumerate(data["text"]) if w.strip()]
-    if not ks:
+def ink_span(img_bgr, max_gap):
+    """Columns [x0, x1) of the text starting at the left: ink runs separated by less than
+    max_gap px. Stray background speckle further right is left out."""
+    v = img_bgr.max(axis=2)
+    thr, _ = cv2.threshold(v, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    xs = np.flatnonzero((v > max(thr, np.median(v) + 30)).any(axis=0))
+    if not len(xs):
         return None
-    x0 = max(min(data["left"][k] for k in ks) - 24, 0) // 3
-    x1 = (max(data["left"][k] + data["width"][k] for k in ks) - 24) // 3
+    end = xs[0]
+    for x in xs[1:]:
+        if x - end > max_gap:
+            break
+        end = x
+    return int(xs[0]), int(end) + 1
+
+
+def ocr_line(img_bgr, max_gap=None, margin=6):
+    """One text line -> (text, x0, x1, conf) in crop px, or None.
+
+    With max_gap, OCR only the ink span (a short word alone in a wide strip often reads
+    as nothing), retrying as a single word if the line reading finds none. Low-confidence
+    junk at either end ("a@a", "PS" from background speckle) is dropped.
+    """
+    off = 0
+    if max_gap is not None:
+        span = ink_span(img_bgr, max_gap)
+        if span is None:
+            return None
+        off = max(span[0] - margin, 0)
+        img_bgr = img_bgr[:, off : span[1] + margin]
+    for psm in (7, 8):
+        data = pytesseract.image_to_data(
+            prep(img_bgr), config=f"--psm {psm}", output_type=pytesseract.Output.DICT
+        )
+        ks = [k for k, w in enumerate(data["text"]) if w.strip()]
+        if ks:
+            break
+    else:
+        return None
+
+    def unsure(k):
+        return float(data["conf"][k]) < JUNK_CONF
+
+    def no_letters(w):
+        return not re.search(r"[A-Za-z]", w)
+
+    # trailing: speckle read as "a@a", "PS", ";" (real line ends are words or "+N")
+    while len(ks) > 1 and unsure(ks[-1]) and (
+            no_letters(data["text"][ks[-1]]) and not re.fullmatch(r"\+\d", data["text"][ks[-1]])
+            or len(data["text"][ks[-1]]) <= 3 and not data["text"][ks[-1]].isalpha()
+            or len(data["text"][ks[-1]]) <= 2):
+        ks.pop()
+    # leading: only symbols; "[Recluse]" and the "is" of "is low" are real
+    while len(ks) > 1 and unsure(ks[0]) and no_letters(data["text"][ks[0]]):
+        ks.pop(0)
+    x0 = off + max(min(data["left"][k] for k in ks) - 24, 0) // 3
+    x1 = off + (max(data["left"][k] + data["width"][k] for k in ks) - 24) // 3
     text = " ".join(data["text"][k] for k in ks)
     conf = float(np.mean([float(data["conf"][k]) for k in ks]))
     return text, x0, x1, conf
@@ -303,8 +368,10 @@ def read_panel(frame) -> RawRelic:
     ix0, _, ix1, _ = scaled((SLOT_ICON_X[0], 0, SLOT_ICON_X[1], 0), w, h)
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     lines = []
-    for y0, y1 in text_rows(body):
-        got = ocr_line(body[y0:y1])
+    line_max = round(LINE_MAX_H * h / REF_H)
+    word_gap = round(WORD_GAP * w / REF_W)
+    for y0, y1 in text_rows(body, max_h=line_max):
+        got = ocr_line(body[y0:y1], max_gap=word_gap)
         if not got:
             continue
         text, x0, x1, conf = got
@@ -333,7 +400,8 @@ def close_enough(raw, text):
     OCR errors are scattered letters ("Accack", "Faich", "Reiiced"); a different effect
     differs in a whole word ("Spears"/"Axes", "Magma Shot"/"Night Shard"). So: few edits
     overall, and no single word changed by more than one letter (two for words of 5+
-    letters). Weapon classes differ by more: Spears/Axes, Bows/Claws, Halberds/Hammers.
+    letters, three for 9+: "Conuntous", "'tncelligence"). Weapon classes differ by more:
+    Spears/Axes, Bows/Claws, Halberds/Hammers.
     When OCR merged or split words ("arstart" for "at start"), compare with spaces removed.
     """
     if raw == text:
@@ -343,7 +411,12 @@ def close_enough(raw, text):
     rw, tw = raw.split(), text.split()
     if len(rw) != len(tw):
         return Levenshtein.distance(raw.replace(" ", ""), text.replace(" ", "")) <= 2
-    return all(Levenshtein.distance(a, b) <= (2 if len(b) >= 5 else 1) for a, b in zip(rw, tw))
+    dists = [Levenshtein.distance(a, b) for a, b in zip(rw, tw)]
+    if all(d <= (3 if len(b) >= 9 else 2 if len(b) >= 5 else 1) for d, b in zip(dists, tw)):
+        return True
+    # one short word two letters off ("14P"/"HP", "tipon"/"upon") in an otherwise exact line
+    # of 4+ words; weapon classes and damage types differ by 3+ (Bow/Axe, Fire/Holy)
+    return len(tw) >= 4 and sorted(dists)[-2:] == [0, 2]
 
 
 def tier(text):
@@ -445,26 +518,44 @@ def color_from_icon(bgr):
     return "Blue"
 
 
-def group_lines(raw: RawRelic):
+def group_lines(raw: RawRelic, vocab: "Vocab"):
     """-> [(effect_text, curse_text | None)] in OCR form.
 
-    An icon line starts an effect; a blue line is its curse; other white lines wrap.
+    A line with a slot icon starts an effect. A line without one either continues the
+    effect (a wrapped line) or is its curse; once a curse has started, it continues the
+    curse. Curses are pale blue, but on some recordings white text reads nearly as blue,
+    so the text decides first:
+      - a line starting in lowercase continues a sentence ("expedition", "is low"),
+      - a known curse is a curse,
+      - a line that completes a known effect continues it,
+      - otherwise the color decides.
     """
-    groups = []  # [effect_lines, curse_lines]
+    def known_effect(t):
+        return vocab.knows(t, vocab.effects) or vocab.knows(t, vocab.unconfirmed)
+
+    groups = []  # [effect_text, curse_text | None]
     for ln in raw.lines:
-        if ln.blue and groups:
-            groups[-1][1].append(ln)
-        elif ln.has_icon or not groups:
-            groups.append([[ln], []])
-        elif groups[-1][1]:
-            groups[-1][1].append(ln)  # wrapped curse
+        t = clean_ocr(ln.text)
+        if ln.has_icon or not groups:
+            groups.append([t, None])
+            continue
+        effect, curse = groups[-1]
+        if curse is not None:
+            groups[-1][1] = f"{curse} {t}"  # wrapped curse
+            continue
+        if t[:1].islower():
+            is_curse = False
+        elif vocab.knows(t, vocab.curses):
+            is_curse = True
+        elif known_effect(f"{effect} {t}"):
+            is_curse = False
         else:
-            groups[-1][0].append(ln)
-
-    def text(lns):
-        return clean_ocr(" ".join(ln.text for ln in lns)) if lns else None
-
-    return [(text(e), text(c)) for e, c in groups]
+            is_curse = ln.blue
+        if is_curse:
+            groups[-1][1] = t
+        else:
+            groups[-1][0] = f"{effect} {t}"
+    return [tuple(g) for g in groups]
 
 
 def learn_vocab(raws, vocab: Vocab, min_count=3):
@@ -476,7 +567,7 @@ def learn_vocab(raws, vocab: Vocab, min_count=3):
     names, effects, curses = defaultdict(int), defaultdict(int), defaultdict(int)
     for raw in raws:
         names[clean_ocr(raw.name)] += 1
-        for e, c in group_lines(raw):
+        for e, c in group_lines(raw, vocab):
             effects[e] += 1
             if c:
                 curses[c] += 1
@@ -504,23 +595,9 @@ def build_relic(raw: RawRelic, vocab: Vocab):
         flags.append(f"{flag}:{raw_text}")
         return raw_text, score
 
-    # a blurred curse line can fail the blue test; a line that is exactly a known curse is one
-    lines = [
-        replace(ln, blue=True)
-        if not ln.blue and not ln.has_icon and vocab.knows(clean_ocr(ln.text), vocab.curses)
-        else ln
-        for ln in raw.lines
-    ]
-    raw = replace(raw, lines=lines)
     name, nscore = resolve(clean_ocr(raw.name), vocab.names, "unverified_name")
     effects, scores = [], []
-    for raw_eff, raw_c in group_lines(raw):
-        if raw_c and not vocab.knows(raw_c, vocab.curses):
-            # a short wrapped word ("enemy") can pass the blue test; keep it with its effect
-            # when that reads better
-            joined = f"{raw_eff} {raw_c}"
-            if vocab.snap(joined, vocab.effects)[1] > vocab.snap(raw_eff, vocab.effects)[1]:
-                raw_eff, raw_c = joined, None
+    for raw_eff, raw_c in group_lines(raw, vocab):
         if not vocab.knows(raw_eff, vocab.effects):
             # two independent readers (previous scan + tesseract) agreeing settles it
             other, _ = vocab.snap(raw_eff, vocab.unconfirmed)
@@ -555,34 +632,33 @@ def build_relic(raw: RawRelic, vocab: Vocab):
     }
 
 
+_WORKER_VOCAB = None
+
+
+def _init_worker(vocab):
+    global _WORKER_VOCAB
+    _WORKER_VOCAB = vocab
+
+
 def _ocr_job(args):
-    """OCR a relic's best frame. When tesseract is unsure, also its second-best frame and
-    the sharpest frame of each other stable run (-> main readings, alternate readings)."""
+    """OCR a relic's best frame. When tesseract is unsure, or the reading has text the
+    vocabulary does not know (a confident misread: "tipon" for "upon"), also read its
+    second-best frame and the sharpest frame of each other stable run
+    (-> main readings, alternate readings)."""
     k, frames, alternates, shape = args
     raws = [read_panel(uncrop(frames[0], shape))]
     alts = []
-    if not raws[0].lines or raws[0].min_conf() < RETRY_CONF:
+    first = raws[0]
+    if (not first.lines or first.min_conf() < RETRY_CONF
+            or build_relic(first, _WORKER_VOCAB)["flags"]):
         raws += [read_panel(uncrop(f, shape)) for f in frames[1:]]
         alts = [read_panel(uncrop(f, shape)) for f in alternates]
     return k, raws, alts
 
 
-def similar_text(a, b):
-    """Loose match for one garbled and one clean read of the same line."""
-    return max(fuzz.ratio(a, b), fuzz.partial_ratio(a, b)) >= SAME_PANEL_SCORE
-
-
-def same_panel(a, b):
-    """Could two readings be the same relic? Guards alternate runs, which can hold the
-    neighbouring relic's panel (it shows a frame or two before the cursor is seen to move)."""
-    return (a["name"] == b["name"] and len(a["effects"]) == len(b["effects"])
-            and all(similar_text(ea["text"], eb["text"])
-                    for ea, eb in zip(a["effects"], b["effects"])))
-
-
 def pick_reading(raws, alts, vocab):
     """Best reading of a relic: fewest flags, then highest confidence. Alternate-run
-    readings count only when they look like the same relic as the main reading."""
+    readings are considered only when the main readings are flagged."""
     def quality(x):
         return (-len(x["flags"]), x["confidence"])
 
@@ -594,7 +670,7 @@ def pick_reading(raws, alts, vocab):
         for r in alts:
             if r.name.strip() and r.lines:
                 x = build_relic(r, vocab)
-                if same_panel(best, x) and quality(x) > quality(best):
+                if quality(x) > quality(best):
                     best = x
     return best
 
@@ -624,8 +700,9 @@ def same_relic(a, b):
     return True
 
 
-def assign_ids(new, prev_db):
-    """Reuse previous relic_ids: exact content first, then fuzzy, then same moment."""
+def assign_ids(new, prev_db, same_video=False):
+    """Reuse previous relic_ids: exact content first, then fuzzy, then (same_video only)
+    same name at the same moment."""
     prev = [r for r in prev_db.get("relics", [])]
     by_key = defaultdict(list)
     for r in sorted(prev, key=lambda r: r["relic"].get("start_s", 0)):
@@ -647,8 +724,9 @@ def assign_ids(new, prev_db):
                     olds[k] = left[x["name"]].pop(j)
                     break
     # last resort, for a misread relic: same name and effect count at the same moment of
-    # the same recording (only matches when the previous DB came from this video)
-    for k, x in enumerate(new):
+    # the same recording. Only valid when the previous DB was scanned from this video:
+    # in another recording the same moment shows a different relic.
+    for k, x in enumerate(new if same_video else ()):
         if olds[k] is None:
             for j, r in enumerate(left.get(x["name"], [])):
                 y = r["relic"]
@@ -676,6 +754,9 @@ def main():
     ap.add_argument("--fixed", type=Path, default=Path(__file__).resolve().parent.parent
                     / "reference" / "fixed-relics.json",
                     help="fixed-relic reference, used as vocabulary (default: %(default)s)")
+    ap.add_argument("--same-video", action="store_true",
+                    help="--prev was scanned from this same video: also match misread relics "
+                         "to it by timestamp")
     ap.add_argument("--min-effects", type=int, default=1,
                     help="drop relics with fewer effects (default: %(default)s, keep all)")
     ap.add_argument("--source", default=None, help="recorded as scans[].source (default: video path)")
@@ -700,7 +781,7 @@ def main():
 
     readings = [None] * len(segs)
     jobs = ((k, sg.frames, sg.alternates, shape) for k, sg in enumerate(segs))
-    with ProcessPoolExecutor(args.jobs) as ex:
+    with ProcessPoolExecutor(args.jobs, initializer=_init_worker, initargs=(vocab,)) as ex:
         for k, raws, alts in ex.map(_ocr_job, jobs, chunksize=8):
             readings[k] = (raws, alts)
     for sg in segs:
@@ -723,7 +804,17 @@ def main():
     relics = [x for x in relics if len(x["effects"]) >= args.min_effects]
 
     scan_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    ids, olds = assign_ids(relics, prev_db)
+    ids, olds = assign_ids(relics, prev_db, args.same_video)
+    # A flagged reading of a relic the previous DB has: its text there is better than a
+    # garbled read ("Staring dimament inflicts poiyan" for "Starting armament inflicts poison").
+    kept_text = 0
+    for old, x in zip(olds, relics):
+        if old and x["flags"] and same_relic(x, old["relic"]):
+            x["name"], x["effects"] = old["relic"]["name"], old["relic"]["effects"]
+            x["flags"] = list(old["relic"].get("flags", []))  # its own doubts, if any
+            kept_text += 1
+    if kept_text:
+        print(f"misread relics given their previous DB text: {kept_text}", file=sys.stderr)
     out = []
     for rid, old, x in zip(ids, olds, relics):
         x = {k: x[k] for k in ("name", "color", "kind", "effects", "nightfarer",
