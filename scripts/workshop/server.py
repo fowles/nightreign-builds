@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-from . import data
+from . import data, scoring_api
 
 STATIC = Path(__file__).resolve().parent / "static"
 
@@ -77,6 +77,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(data.list_builds())
         if path == "/api/nightfarers":
             return self.send_json(data.NIGHTFARERS)
+        if path == "/api/scorers":
+            nf = parse_qs(url.query).get("nightfarer", [None])[0]
+            return self.send_json(scoring_api.scorers(nf))
         m = re.fullmatch(r"/api/vessels/(\w+)", path)
         if m:
             return self.send_json(data.load_vessels(m.group(1).capitalize()))
@@ -90,6 +93,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         url = urlparse(self.path)
+        if url.path in ("/api/score", "/api/score/candidates"):
+            req = self.read_json()
+            if not isinstance(req, dict):
+                return self.error(HTTPStatus.BAD_REQUEST, "expected a JSON object")
+            try:
+                if url.path == "/api/score":
+                    return self.send_json(scoring_api.score(req.get("scorer"), req.get("loadout") or {}))
+                return self.send_json(scoring_api.candidates(
+                    req.get("scorer"), req.get("loadout") or {}, req.get("slot") or {}, req.get("ids") or []))
+            except scoring_api.ScoreError as e:
+                return self.error(HTTPStatus.BAD_REQUEST, str(e))
         if url.path == "/api/saved":
             build = self.read_json()
             if not isinstance(build, dict):

@@ -136,6 +136,77 @@ class ServerTest(unittest.TestCase):
         with urllib.request.urlopen(self.base + path) as r:
             return r.status, r.headers.get("Content-Type"), r.read()
 
+    def post(self, path, obj):
+        req = urllib.request.Request(self.base + path, data=json.dumps(obj).encode(),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req) as r:
+            return json.loads(r.read())
+
+    def build_loadout(self, name, vessel=None):
+        builds = {b["id"]: b for b in json.loads(self.get("/api/builds")[2])}
+        b = builds[f"script:{name}"]
+        lo = next(x for x in b["loadouts"] if vessel is None or x["vessel"] == vessel)
+        return b, lo
+
+    def test_builds_carry_scorer(self):
+        b, lo = self.build_loadout("ironeye-isa")
+        self.assertEqual(lo["scorer"]["config"], "ironeye")
+        self.assertEqual(lo["scorer"]["params"]["build"], "isa")
+
+    def test_score_matches_build_file(self):
+        _, lo = self.build_loadout("raider-charged-sustain")
+        got = self.post("/api/score", {"scorer": lo["scorer"], "loadout": lo})
+        self.assertAlmostEqual(got["total"], lo["score"]["total"], delta=0.01)
+        for k in ("damage", "sustain", "utility", "penalties"):
+            self.assertAlmostEqual(got[k], lo["score"][k], delta=0.01)
+        self.assertTrue(got["rally"])
+        self.assertEqual(got["broken"], [])
+
+    def test_score_handles_empty_and_unknown(self):
+        _, lo = self.build_loadout("raider-charged-sustain")
+        lo = dict(lo, normal=[lo["normal"][0], None, "R99999"])
+        got = self.post("/api/score", {"scorer": lo["scorer"], "loadout": lo})
+        self.assertEqual(got["unknown"], ["R99999"])
+        self.assertIn("total", got)
+
+    def test_score_reports_misfit_and_duplicates(self):
+        _, lo = self.build_loadout("raider-charged-sustain", "Raider's Goblet")  # normal R B Y
+        n = lo["normal"]
+        lo = dict(lo, normal=[n[1], n[1], n[2]])  # a Blue relic in the Red slot, twice
+        got = self.post("/api/score", {"scorer": lo["scorer"], "loadout": lo})
+        self.assertEqual(got["misfit"], [n[1]])
+        self.assertEqual(got["duplicates"], [n[1]])
+
+    def test_score_reports_broken_requirements(self):
+        _, lo = self.build_loadout("undertaker-successive-curved")
+        relics = {r["id"]: r for r in json.loads(self.get("/api/relics")[2])}
+        strip = lambda ids: [None if i and any(e["dormant"] for e in relics[i]["effects"]) else i for i in ids]  # noqa: E731
+        lo = dict(lo, normal=strip(lo["normal"]), deep=strip(lo["deep"]))
+        got = self.post("/api/score", {"scorer": lo["scorer"], "loadout": lo})
+        self.assertIn("Curved Swords Dormant Power", got["broken"])
+
+    def test_candidates_delta(self):
+        _, lo = self.build_loadout("raider-charged-sustain")
+        current = lo["deep"][0]
+        got = self.post("/api/score/candidates", {"scorer": lo["scorer"], "loadout": lo,
+                                                  "slot": {"side": "deep", "i": 0}, "ids": [current, "R00128"]})
+        self.assertAlmostEqual(got["base"], lo["score"]["total"], delta=0.01)
+        self.assertAlmostEqual(got["deltas"][current], 0, delta=1e-9)
+        self.assertIn("R00128", got["deltas"])
+
+    def test_scorers_for_nightfarer(self):
+        got = json.loads(self.get("/api/scorers?nightfarer=Ironeye")[2])
+        builds = sorted(s["scorer"]["params"]["build"] for s in got)
+        self.assertEqual(builds, ["affinity", "isa", "poison"])
+        self.assertTrue(all(s["label"] for s in got))
+
+    def test_two_scorers_interleaved(self):
+        _, raider = self.build_loadout("raider-charged-sustain")
+        _, iron = self.build_loadout("ironeye-poison")
+        first = self.post("/api/score", {"scorer": raider["scorer"], "loadout": raider})["total"]
+        self.post("/api/score", {"scorer": iron["scorer"], "loadout": iron})
+        self.assertEqual(self.post("/api/score", {"scorer": raider["scorer"], "loadout": raider})["total"], first)
+
     def test_relics(self):
         _, ctype, body = self.get("/api/relics")
         relics = json.loads(body)

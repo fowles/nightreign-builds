@@ -192,3 +192,13 @@ body.picking .slots { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr
 #toast.ok { border-color: var(--ok); }
 #toast.warn { border-color: var(--warn); }
 #toast.error { border-color: var(--bad); color: var(--bad); }
+
+/* ---------------------------------------------------------------- live scoring */
+.delta { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.delta.up { color: var(--ok); }
+.delta.down { color: var(--bad); }
+.delta.big { font-size: 18px; font-weight: 700; }
+.cand-side .delta { font-size: 13px; font-weight: 600; }
+.fact.bad { border-color: #6b2f2f; color: var(--bad); }
+.report { font-size: 12px; margin: 0 0 8px; }
+.score.error { color: var(--bad); }

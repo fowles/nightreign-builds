@@ -133,6 +133,8 @@ def _safe_stem(stem):
 
 
 def _read_builds(folder, source):
+    from .scoring_api import loadout_scorer
+
     out = []
     for path in sorted(folder.glob("*.json")):
         b = json.loads(path.read_text())
@@ -140,6 +142,7 @@ def _read_builds(folder, source):
         b["source"] = source
         for i, lo in enumerate(b.get("loadouts", [])):
             lo["id"] = f"{b['id']}#{i}"
+            lo["scorer"] = lo.get("scorer") or loadout_scorer(b, lo)
         out.append(b)
     return out
 
@@ -188,6 +191,10 @@ def save_build(req, overwrite=False):
     err = validate_loadout(lo)
     if err:
         return None, err
+    scorer = req.get("scorer")
+    if scorer is not None and not (isinstance(scorer, dict) and isinstance(scorer.get("config"), str)
+                                   and isinstance(scorer.get("params", {}), dict)):
+        return None, "scorer must be {config, params}"
     slug = slugify(name)
     path = SAVED / f"{slug}.json"
     if path.exists() and not overwrite:
@@ -198,6 +205,7 @@ def save_build(req, overwrite=False):
         "nightfarer": req["nightfarer"],
         "writeup": None,
         "based_on": req.get("based_on"),
+        "scorer": scorer,  # how to score this build (copied from the loadout it came from)
         "notes": req.get("notes") or "",
         "loadouts": [{
             "variant": None,

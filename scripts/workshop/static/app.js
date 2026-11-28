@@ -20,9 +20,12 @@ const S = {
   slot: null, // {side, i} being picked
   picker: {
     q: "", tags: "hide-others", maxCurses: "any", hideDormant: false, hideUnverified: false,
-    hideUsed: true, anyColor: false, sort: "new", limit: PAGE,
+    hideUsed: true, anyColor: false, sort: "score", limit: PAGE,
   },
   relicView: { q: "", color: "", kind: "", tags: "all", maxCurses: "any", sort: "id", limit: PAGE, nightfarer: "" },
+  scorers: new Map(), // nightfarer -> [{label, scorer}]
+  deltas: { key: null, map: null }, // picker: score change per candidate id
+  scoreSeq: 0,
 };
 
 // ------------------------------------------------------------------ utils
@@ -83,6 +86,38 @@ function setBuilds(builds) {
       }
     }
   }
+}
+
+async function scorersFor(nf) {
+  if (!S.scorers.has(nf)) S.scorers.set(nf, await api(`/api/scorers?nightfarer=${encodeURIComponent(nf)}`));
+  return S.scorers.get(nf);
+}
+
+const scorerKey = (sc) => JSON.stringify(sc);
+const loadoutBody = (st, which = st) => ({
+  normal_colors: st.normal_colors, deep_colors: st.deep_colors, normal: which.normal, deep: which.deep,
+});
+
+/** Re-score the editor's loadout (and, once, its original slots); re-render the summary when done. */
+async function rescore(st) {
+  if (!st.scorer) {
+    st.live = null;
+    return;
+  }
+  const seq = ++S.scoreSeq;
+  try {
+    const jobs = [api("/api/score", { method: "POST", body: JSON.stringify({ scorer: st.scorer, loadout: loadoutBody(st) }) })];
+    if (!st.liveBase || st.liveBase.key !== scorerKey(st.scorer)) {
+      jobs.push(api("/api/score", { method: "POST", body: JSON.stringify({ scorer: st.scorer, loadout: loadoutBody(st, st.original) }) }));
+    }
+    const [live, base] = await Promise.all(jobs);
+    if (base) st.liveBase = { key: scorerKey(st.scorer), ...base };
+    if (seq !== S.scoreSeq && S.cur !== st) return;
+    st.live = live;
+  } catch (err) {
+    st.live = { error: err.message };
+  }
+  if (S.cur === st && $("#summary")) $("#summary").innerHTML = summaryHtml(st);
 }
 
 async function vesselsFor(nf) {
@@ -157,6 +192,9 @@ function editorFromLoadout(id) {
     normal: [...lo.normal],
     deep: [...lo.deep],
     score: lo.score,
+    scorer: lo.scorer || build.scorer || null,
+    live: null, // live score of the current slots
+    liveBase: null, // live score of the original slots
     notes: build.notes || "",
     based_on: build.based_on || { build: build.name, loadout: id },
     original: { vessel: lo.vessel, normal: [...lo.normal], deep: [...lo.deep] },
@@ -172,7 +210,8 @@ function blankEditor(nf) {
   const st = {
     loadoutId: id, buildId: null, source: "new", buildName: `New ${nf} build`, variant: null, writeup: null,
     nightfarer: nf, vessel: null, normal_colors: "WWW", deep_colors: "WWW",
-    normal: [null, null, null], deep: [null, null, null], score: null, notes: "", based_on: null,
+    normal: [null, null, null], deep: [null, null, null], score: null, scorer: null, live: null, liveBase: null,
+    notes: "", based_on: null,
     original: { vessel: null, normal: [null, null, null], deep: [null, null, null] }, saveName: "",
   };
   S.drafts.set(id, st);
@@ -282,9 +321,11 @@ function relicHtml(r, ctx = {}) {
 
 async function showEditor(st) {
   S.cur = st;
-  const vessels = st.nightfarer ? await vesselsFor(st.nightfarer) : [];
+  const [vessels, scorers] = st.nightfarer ? await Promise.all([vesselsFor(st.nightfarer), scorersFor(st.nightfarer)]) : [[], []];
+  if (!st.scorer && scorers.length) st.scorer = scorers[0].scorer;
   renderEditor(vessels);
   renderSidebar();
+  rescore(st);
 }
 
 function summaryHtml(st) {
@@ -309,19 +350,46 @@ function summaryHtml(st) {
   curses.forEach((c) => (counts[c] = (counts[c] || 0) + 1));
   const repeated = Object.entries(counts).filter(([, n]) => n > 1);
   const empty = SIDES.reduce((n, s) => n + st[s].filter((x) => !x).length, 0);
-  const dirty = isDirty(st);
-  const sc = st.score;
-  const scoreHtml = sc
-    ? `<div class="score${dirty ? " stale" : ""}" title="${dirty ? "from the script run; edits are not re-scored yet" : "from the script run"}">
-         <span class="total">${fmt(sc.total)}</span>
-         <span>damage ${fmt(sc.damage)}</span><span>sustain ${fmt(sc.sustain)}</span>
-         <span>utility ${fmt(sc.utility)}</span><span>penalties ${fmt(sc.penalties)}</span>
-         ${dirty ? '<span class="muted">(script score, before your edits)</span>' : ""}
-       </div>`
-    : `<div class="score muted">Not scored yet.</div>`;
+  const live = st.live;
+  const base = st.liveBase;
+  const signed = (x) => (x > 0 ? "+" : x < 0 ? "−" : "±") + fmt(Math.abs(x));
+  const part = (k) => {
+    const d = base && live ? live[k] - base[k] : 0;
+    return `<span>${k} ${fmt(live[k])}${Math.abs(d) >= 0.05 ? ` <span class="delta ${d > 0 ? "up" : "down"}">${signed(d)}</span>` : ""}</span>`;
+  };
+  let scoreHtml;
+  if (!st.scorer) {
+    scoreHtml = `<div class="score muted">No scorer for this build: pick one above to score it.</div>`;
+  } else if (!live) {
+    scoreHtml = `<div class="score muted">Scoring…</div>`;
+  } else if (live.error) {
+    scoreHtml = `<div class="score error">Couldn't score: ${esc(live.error)}</div>`;
+  } else {
+    const d = base ? live.total - base.total : 0;
+    const stored = st.score && Math.abs(st.score.total - (base ? base.total : live.total)) >= 0.05
+      ? ` · script file says ${fmt(st.score.total)}` : "";
+    scoreHtml = `
+      <div class="score">
+        <span class="total">${fmt(live.total)}</span>
+        ${Math.abs(d) >= 0.05 ? `<span class="delta big ${d > 0 ? "up" : "down"}" title="vs. the loadout as opened">${signed(d)}</span>` : ""}
+        ${part("damage")}${part("sustain")}${part("utility")}${part("penalties")}
+        <span class="muted" title="${esc(JSON.stringify(st.scorer.params))}">scored as ${esc(st.scorer.config)}${base && Math.abs(d) >= 0.05 ? ` · was ${fmt(base.total)}` : ""}${stored}</span>
+      </div>`;
+  }
+  const checks = live && !live.error ? [
+    ...live.broken.map((b) => `<span class="fact bad" title="a requirement of this build">Breaks: ${esc(b)}</span>`),
+    live.misfit.length ? `<span class="fact bad" title="wrong color or kind for its slot">Won't fit: ${esc(live.misfit.join(", "))}</span>` : "",
+    live.duplicates.length ? `<span class="fact bad">Same relic twice: ${esc(live.duplicates.join(", "))}</span>` : "",
+    live.unknown.length ? `<span class="fact bad" title="not active in the relic DB (sold?)">Not in DB: ${esc(live.unknown.join(", "))}</span>` : "",
+  ].join("") : "";
+  const report = live && !live.error && Object.keys(live.report || {}).length
+    ? `<div class="report muted">${Object.entries(live.report).map(([k, v]) => `${esc(k)}: ${esc(typeof v === "object" ? JSON.stringify(v) : v)}`).join(" · ")}</div>`
+    : "";
   return `
     ${scoreHtml}
+    ${report}
     <div class="facts">
+      ${checks}
       <span class="fact ${rally ? "ok" : "warn"}">${rally ? "Rally ✓" : "No rally"}</span>
       <span class="fact ${curses.length ? "" : "ok"}" title="${esc(curses.join("\n"))}">Curses: ${curses.length}</span>
       ${repeated.length ? `<span class="fact warn" title="same curse more than once">Repeated: ${esc(repeated.map(([c, n]) => `${c} ×${n}`).join(", "))}</span>` : ""}
@@ -341,6 +409,12 @@ function renderEditor(vessels) {
     .map((v) => `<option value="${esc(v.name)}"${v.name === st.vessel ? " selected" : ""}>${esc(v.name)} — ${v.normal.split("").join(" ")} / ${v.deep.split("").join(" ")}${v.unverified ? " (unverified colors)" : ""}</option>`)
     .join("");
   const knownVessel = vessels.some((v) => v.name === st.vessel);
+  const scorers = S.scorers.get(st.nightfarer) || [];
+  const curKey = st.scorer ? scorerKey(st.scorer) : "";
+  const scorerOpts = (scorers.some((s) => scorerKey(s.scorer) === curKey) || !st.scorer ? "" :
+    `<option value="${esc(curKey)}" selected>${esc(st.scorer.config)}</option>`) +
+    (st.scorer ? "" : '<option value="">none</option>') +
+    scorers.map((s) => `<option value="${esc(scorerKey(s.scorer))}"${scorerKey(s.scorer) === curKey ? " selected" : ""}>${esc(s.label)}</option>`).join("");
   const slotCards = (side) =>
     st[side].map((rid, i) => {
       const color = st[side + "_colors"][i];
@@ -374,6 +448,7 @@ function renderEditor(vessels) {
           </div>
         </div>
         <div class="ed-actions">
+          <label>Score as <select id="scorer">${scorerOpts}</select></label>
           <label>Vessel <select id="vessel">${knownVessel ? "" : `<option value="">${esc(st.vessel || "choose a vessel")}</option>`}${vesselOpts}</select></label>
           <input id="save-name" placeholder="Save as…" value="${esc(st.saveName)}">
           <button id="save" class="primary">Save</button>
@@ -381,7 +456,7 @@ function renderEditor(vessels) {
           ${st.source === "saved" ? '<button id="delete" class="danger">Delete</button>' : ""}
         </div>
       </header>
-      ${summaryHtml(st)}
+      <div id="summary">${summaryHtml(st)}</div>
       <h3>Normal slots</h3>
       <div class="slots">${slotCards("normal")}</div>
       <h3>Deep slots</h3>
@@ -398,6 +473,15 @@ function renderEditor(vessels) {
     if (dropped.length) toast(`Didn't fit the new vessel: ${dropped.join(", ")}`, "warn");
     if (S.slot) closePicker();
     showEditor(st);
+  };
+  $("#scorer").onchange = (ev) => {
+    st.scorer = ev.target.value ? JSON.parse(ev.target.value) : null;
+    st.live = null;
+    st.liveBase = null;
+    S.deltas = { key: null, map: null };
+    $("#summary").innerHTML = summaryHtml(st);
+    rescore(st);
+    if (S.slot) renderPicker();
   };
   $("#save-name").oninput = (ev) => (st.saveName = ev.target.value);
   $("#notes").oninput = (ev) => (st.notes = ev.target.value);
@@ -441,6 +525,7 @@ async function saveCurrent() {
     nightfarer: st.nightfarer,
     notes: st.notes,
     based_on: st.based_on,
+    scorer: st.scorer,
     loadout: {
       vessel: st.vessel, normal_colors: st.normal_colors, deep_colors: st.deep_colors,
       normal: st.normal, deep: st.deep,
@@ -576,6 +661,7 @@ function candidates() {
   const used = new Set(loadoutRelics(st, S.slot).map((x) => x.rid));
   const families = familyMap(st, S.slot);
   const terms = parseQuery(p.q);
+  const deltas = S.deltas.key === deltaKey() ? S.deltas.map : null;
   const out = [];
   for (const r of S.relics) {
     if (r.kind !== SIDE_KIND[side]) continue;
@@ -586,16 +672,50 @@ function candidates() {
     if (!matchesQuery(r, terms)) continue;
     const fresh = r.effects.filter((e) => !families.has(e.family) && !(e.tag && e.tag !== st.nightfarer) && !e.dormant).length;
     const curses = r.effects.filter((e) => e.curse).length;
-    out.push({ r, fresh, curses, families });
+    const delta = deltas ? deltas[r.id] : undefined;
+    out.push({ r, fresh, curses, families, delta });
   }
+  const byDelta = (x) => (x.delta === undefined ? -Infinity : x.delta);
   const sorts = {
+    score: (a, b) => byDelta(b) - byDelta(a) || b.fresh - a.fresh || a.r.id.localeCompare(b.r.id),
     new: (a, b) => b.fresh - a.fresh || a.curses - b.curses || a.r.id.localeCompare(b.r.id),
     curses: (a, b) => a.curses - b.curses || b.fresh - a.fresh || a.r.id.localeCompare(b.r.id),
     effects: (a, b) => b.r.effects.length - a.r.effects.length || a.curses - b.curses,
     id: (a, b) => a.r.id.localeCompare(b.r.id),
   };
-  out.sort(sorts[p.sort] || sorts.new);
+  out.sort(sorts[p.sort === "score" && !deltas ? "new" : p.sort] || sorts.new);
   return out;
+}
+
+/** Identifies the loadout state and slot that picker deltas were computed for. */
+function deltaKey() {
+  const st = S.cur;
+  if (!st || !st.scorer || !S.slot) return null;
+  return JSON.stringify([st.scorer, st.normal, st.deep, st.normal_colors, st.deep_colors, S.slot]);
+}
+
+/** Fetch the score change of every relic that fits the open slot, then re-render the picker. */
+async function fetchDeltas() {
+  const key = deltaKey();
+  if (!key || S.deltas.key === key || S.deltas.pending === key) return;
+  const st = S.cur;
+  const { side, i } = S.slot;
+  const color = st[side + "_colors"][i];
+  const ids = S.relics.filter((r) => r.kind === SIDE_KIND[side] && (S.picker.anyColor || fits(color, r))).map((r) => r.id);
+  S.deltas.pending = key;
+  try {
+    const res = await api("/api/score/candidates", {
+      method: "POST",
+      body: JSON.stringify({ scorer: st.scorer, loadout: loadoutBody(st), slot: { side, i }, ids }),
+    });
+    if (deltaKey() !== key) return;
+    S.deltas = { key, map: res.deltas };
+    renderPicker(document.activeElement && document.activeElement.id === "picker-q");
+  } catch (err) {
+    toast(`Couldn't score candidates: ${err.message}`, "error");
+  } finally {
+    if (S.deltas.pending === key) S.deltas.pending = null;
+  }
 }
 
 function filterControls(p, nightfarer, extra = "") {
@@ -641,6 +761,7 @@ function renderPicker(keepFocus = false) {
     <label><input type="checkbox" data-k="hideUsed"${p.hideUsed ? " checked" : ""}> hide relics in loadout</label>
     <label><input type="checkbox" data-k="anyColor"${p.anyColor ? " checked" : ""}> ignore slot color</label>
     <label>Sort <select data-k="sort">
+      ${st.scorer ? `<option value="score"${p.sort === "score" ? " selected" : ""}>score change</option>` : ""}
       <option value="new"${p.sort === "new" ? " selected" : ""}>most new effects</option>
       <option value="curses"${p.sort === "curses" ? " selected" : ""}>fewest curses</option>
       <option value="effects"${p.sort === "effects" ? " selected" : ""}>most effects</option>
@@ -654,10 +775,13 @@ function renderPicker(keepFocus = false) {
       <button id="picker-close" title="close (Esc)">✕</button>
     </header>
     ${filterControls(p, st.nightfarer, extra)}
-    <div class="count">${list.length} match${list.length === 1 ? "" : "es"}. "New effects" counts effects not already in the other five slots.</div>`;
-  const rows = list.slice(0, p.limit).map(({ r, fresh, families }) => `
+    <div class="count">${list.length} match${list.length === 1 ? "" : "es"}.${st.scorer ? ` Score change is the loadout's total if the relic goes here (scored as ${esc(st.scorer.config)}).` : ""} "New" counts effects not already in the other five slots.</div>`;
+  const deltaHtml = (d) => d === undefined
+    ? (st.scorer ? '<span class="delta muted" title="scoring…">…</span>' : "")
+    : `<span class="delta ${d > 0.05 ? "up" : d < -0.05 ? "down" : ""}" title="total score change if used here">${d > 0 ? "+" : d < 0 ? "−" : "±"}${fmt(Math.abs(d))}</span>`;
+  const rows = list.slice(0, p.limit).map(({ r, fresh, families, delta }) => `
     <div class="cand${!fits(color, r) ? " offcolor" : ""}" data-rid="${r.id}">
-      <div class="cand-side"><button class="use">Use</button><span class="fresh" title="new effects">+${fresh}</span></div>
+      <div class="cand-side"><button class="use">Use</button>${deltaHtml(delta)}<span class="fresh" title="effects not already in the other five slots">+${fresh} new</span></div>
       ${relicHtml(r, { nightfarer: st.nightfarer, families, showUsage: true })}
     </div>`).join("");
   const more = list.length > p.limit ? `<button id="more">Show ${Math.min(PAGE, list.length - p.limit)} more</button>` : "";
@@ -671,6 +795,7 @@ function renderPicker(keepFocus = false) {
     if (caret != null) q.setSelectionRange(caret, caret);
   }
   $("#picker-close").onclick = closePicker;
+  fetchDeltas();
   if ($("#more")) $("#more").onclick = () => { p.limit += PAGE; renderPicker(); };
   for (const el of root.querySelectorAll(".cand")) {
     el.querySelector(".use").onclick = () => useRelic(el.dataset.rid);
