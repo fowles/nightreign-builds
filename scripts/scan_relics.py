@@ -38,7 +38,7 @@ import re
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import cv2
@@ -60,7 +60,8 @@ CHANGE_THRESHOLD = 0.5  # mean abs diff (0-255) of downscaled panel between fram
 SNAP_OK = 92  # fuzz.ratio needed to snap OCR text to a vocabulary text with > 1 edit
 SNAP_MAX_EDITS = 4  # more edits than this is a different text ("Magma Shot" vs "Night Shard")
 SAME_MOMENT_S = 0.3  # max start-time gap for matching a misread relic to the previous DB
-RETRY_CONF = 85  # read the second-best frame too if any line is below this
+RETRY_CONF = 85
+SAME_PANEL_SCORE = 75  # per-effect similarity for an alternate frame to count as the same relic  # read the second-best frame too if any line is below this
 
 COLOR_WORDS = {"Burning": "Red", "Drizzly": "Blue", "Luminous": "Yellow", "Tranquil": "Green"}
 SIZE_WORDS = ("Delicate", "Polished", "Grand")
@@ -96,6 +97,8 @@ GRID_X0, GRID_Y0, GRID_DX, GRID_DY = 649, 168, 73, 70  # cell centers
 CURSOR_HALF = 31  # half the cell frame size
 CURSOR_MIN_CONTRAST = 12  # highlighted frame vs median cell frame brightness (~25-40 seen)
 KEEP = (610, 488, 1240, 666)  # stored per candidate frame: big icon + detail panel
+MIN_ALT_RUN = 2  # shorter stable runs are transitions, not worth reading
+MAX_ALTERNATES = 3
 
 
 @dataclass
@@ -104,7 +107,10 @@ class Segment:
 
     start_f: int
     end_f: int  # inclusive
-    frames: list  # KEEP-sized crops from the longest stable panel run, best first
+    frames: list  # KEEP-sized crops from the longest stable panel run, sharpest first
+    # sharpest frame of each other stable run, sharpest first: read only when the main
+    # frames are unclear (the video can sit blurred, then sharpen without a cursor move)
+    alternates: list = field(default_factory=list)
 
 
 def cursor_cell(gray) -> int:
@@ -131,10 +137,10 @@ def cursor_cell(gray) -> int:
     return k if vals[k] - np.median(vals) > CURSOR_MIN_CONTRAST else -1
 
 
-def text_contrast(gray) -> float:
-    """Brightest panel text vs background; lower while panels cross-fade."""
-    v = crop(gray, PANEL)
-    return float(np.percentile(v, 99.5) - np.median(v))
+def sharpness(gray) -> float:
+    """Variance of the Laplacian over the detail panel: drops while the panel cross-fades
+    or the video's compression blurs it (~1190 blurred vs ~1360 sharp on one relic)."""
+    return float(cv2.Laplacian(crop(gray, PANEL), cv2.CV_64F).var())
 
 
 def advanced(prev_cell: int, cell: int) -> bool:
@@ -150,7 +156,7 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     segs: list[Segment] = []
     relic_start = 0
-    runs = []  # stable panel runs in the current relic: [length, [(contrast, crop)]]
+    runs = []  # stable panel runs in the current relic: [length, [(sharpness, crop)]]
     prev_sig, last_cell, i = None, -1, 0
 
     def close_relic(end_i):
@@ -160,9 +166,12 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
         # panel appearing just before the cursor is seen to move, so the retry frame comes
         # from the same run.
         best = max(runs, key=lambda r: r[0])
-        # sharpest text first: a slow cross-fade can stay under CHANGE_THRESHOLD per frame
-        kept = sorted(best[1], key=lambda cf: -cf[0])
-        segs.append(Segment(relic_start, end_i, [f for _, f in kept[:2]]))
+        # sharpest first: a slow cross-fade can stay under CHANGE_THRESHOLD per frame
+        kept = sorted(best[1], key=lambda sf: -sf[0])
+        others = sorted((max(r[1], key=lambda sf: sf[0]) for r in runs
+                         if r is not best and r[0] >= MIN_ALT_RUN), key=lambda sf: -sf[0])
+        segs.append(Segment(relic_start, end_i, [f for _, f in kept[:2]],
+                            [f for _, f in others[:MAX_ALTERNATES]]))
 
     while True:
         ok, frame = cap.read()
@@ -182,7 +191,7 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
             runs.append([0, []])
         run = runs[-1]
         run[0] += 1
-        run[1].append((text_contrast(gray), crop(frame, KEEP).copy()))
+        run[1].append((sharpness(gray), crop(frame, KEEP).copy()))
         if len(run[1]) > 16:  # a sample of the run is enough; bound memory
             run[1] = run[1][::2]
         prev_sig, i = sig, i + 1
@@ -536,20 +545,47 @@ def build_relic(raw: RawRelic, vocab: Vocab):
 
 
 def _ocr_job(args):
-    """OCR a relic's best frame; also its second-best when tesseract is unsure."""
-    k, frames, shape = args
+    """OCR a relic's best frame. When tesseract is unsure, also its second-best frame and
+    the sharpest frame of each other stable run (-> main readings, alternate readings)."""
+    k, frames, alternates, shape = args
     raws = [read_panel(uncrop(frames[0], shape))]
-    if len(frames) > 1 and (not raws[0].lines or raws[0].min_conf() < RETRY_CONF):
-        raws.append(read_panel(uncrop(frames[1], shape)))
-    return k, raws
+    alts = []
+    if not raws[0].lines or raws[0].min_conf() < RETRY_CONF:
+        raws += [read_panel(uncrop(f, shape)) for f in frames[1:]]
+        alts = [read_panel(uncrop(f, shape)) for f in alternates]
+    return k, raws, alts
 
 
-def pick_reading(raws, vocab):
-    """Best of a relic's readings: fewest flags, then highest confidence."""
-    built = [(build_relic(r, vocab), r) for r in raws if r.name.strip() and r.lines]
+def similar_text(a, b):
+    """Loose match for one garbled and one clean read of the same line."""
+    return max(fuzz.ratio(a, b), fuzz.partial_ratio(a, b)) >= SAME_PANEL_SCORE
+
+
+def same_panel(a, b):
+    """Could two readings be the same relic? Guards alternate runs, which can hold the
+    neighbouring relic's panel (it shows a frame or two before the cursor is seen to move)."""
+    return (a["name"] == b["name"] and len(a["effects"]) == len(b["effects"])
+            and all(similar_text(ea["text"], eb["text"])
+                    for ea, eb in zip(a["effects"], b["effects"])))
+
+
+def pick_reading(raws, alts, vocab):
+    """Best reading of a relic: fewest flags, then highest confidence. Alternate-run
+    readings count only when they look like the same relic as the main reading."""
+    def quality(x):
+        return (-len(x["flags"]), x["confidence"])
+
+    built = [build_relic(r, vocab) for r in raws if r.name.strip() and r.lines]
     if not built:
-        return None, None
-    return max(built, key=lambda b: (-len(b[0]["flags"]), b[0]["confidence"]))
+        return None
+    best = max(built, key=quality)
+    if best["flags"]:
+        for r in alts:
+            if r.name.strip() and r.lines:
+                x = build_relic(r, vocab)
+                if same_panel(best, x) and quality(x) > quality(best):
+                    best = x
+    return best
 
 
 # --- 4. DB assembly + id reuse --------------------------------------------------------
@@ -647,20 +683,20 @@ def main():
                         crop(uncrop(sg.frames[0], shape), PANEL))
 
     readings = [None] * len(segs)
-    jobs = ((k, sg.frames, shape) for k, sg in enumerate(segs))
+    jobs = ((k, sg.frames, sg.alternates, shape) for k, sg in enumerate(segs))
     with ProcessPoolExecutor(args.jobs) as ex:
-        for k, raws in ex.map(_ocr_job, jobs, chunksize=8):
-            readings[k] = raws
+        for k, raws, alts in ex.map(_ocr_job, jobs, chunksize=8):
+            readings[k] = (raws, alts)
     for sg in segs:
-        sg.frames = None
-    learned = learn_vocab([r[0] for r in readings], vocab)
+        sg.frames = sg.alternates = None
+    learned = learn_vocab([raws[0] for raws, _ in readings], vocab)
     for attr, texts in learned.items():
         for t in texts:
             print(f"learned {attr[:-1]}: {t}", file=sys.stderr)
 
     relics = []
-    for sg, raws in zip(segs, readings):
-        x, _ = pick_reading(raws, vocab)
+    for sg, (raws, alts) in zip(segs, readings):
+        x = pick_reading(raws, alts, vocab)
         if x is None:
             print(f"warning: unreadable panel at {sg.start_f / fps:.2f}s", file=sys.stderr)
             continue
