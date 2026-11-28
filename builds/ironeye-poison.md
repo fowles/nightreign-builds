@@ -1,13 +1,13 @@
 # Ironeye: Poison Mark
 
-> Generated 2026-11-01 with `python3 -I scripts/ironeye.py --build poison`. Character reference: [characters/ironeye.md](../characters/ironeye.md).
+> Generated 2026-11-01 with `python3 -I scripts/ironeye.py --build poison`; re-run 2026-11-28 on the new relic DB. New relic R02156 (Improved Bow Attack Power) lifts the Chalice to a 52.5 tie for first with only 3 curses, so it replaces the Scadutree Grail as the pick. Character reference: [characters/ironeye.md](../characters/ironeye.md).
 
 **Goal:** keep the boss poisoned so that every Marking triggers `[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies`. Marking adds 70 poison buildup. On an already-poisoned target it also deals 250 + 0.25% of max HP (wiki.gg). The charged Single Shot, with `[Ironeye] Art Charge Activation Adds Poison Effect`, is the build's second poison source.
 
 **Requirements (enforced by the search):**
 - `[Ironeye] +1 additional Character Skill use` (your rule for every Ironeye build)
 - the deep heavy-poison Marking effect
-- `[Ironeye] Art Charge Activation Adds Poison Effect` (your call: the build is built around the poisoned Single Shot). `Starting armament inflicts poison` is optional. Drop the Art requirement with `--no-art-poison`.
+- `[Ironeye] Art Charge Activation Adds Poison Effect` (your call: the build is built around the poisoned Single Shot). `Starting armament inflicts poison` is optional. Drop the Art requirement with `--no-art-poison`: the best loadouts then trade the Art poison for R00823 Dark Night of the Fathom and score higher (Forgotten Goblet 59.6 with 5 curses, three of them `Taking Damage` buildups; Ironeye's Goblet 57.0 with 4), at ~25% poison uptime.
 
 Rally (`Partial HP Restoration upon Post-Damage Attacks`) does nothing on a ranged bow build, so it weighs 0. **Arrows count as thrusting counterattacks** when they land during an enemy's attack (confirmed by you), so `HP Restoration upon Thrusting Counterattack` and `[Ironeye] Boosts thrusting counterattacks after executing Art` are now scored (see Model inputs).
 
@@ -17,42 +17,41 @@ Best loadout per vessel (top 4):
 
 | Vessel | Total | Damage | Sustain | Utility | Penalties | Curses |
 |---|---|---|---|---|---|---|
-| Forgotten Ironeye's Goblet | 51.2 | 40.9 | 12.8 | 9.5 | −12.0 | 7 |
-| Ironeye's Chalice | 51.0 | 32.0 | 15.5 | 14.0 | −10.5 | 5 |
-| Scadutree Grail | 49.6 | 29.1 | 15.5 | 9.5 | −4.5 | 3 |
-| Ironeye's Goblet | 48.8 | 37.0 | 11.8 | 9.5 | −9.5 | 5 |
+| Ironeye's Chalice | 52.5 | 28.5 | 16.0 | 12.5 | −4.5 | 3 |
+| Ironeye's Urn | 52.5 | 34.9 | 18.1 | 9.5 | −10.0 | 6 |
+| Forgotten Ironeye's Goblet | 51.5 | 34.0 | 18.1 | 9.5 | −10.0 | 6 |
+| Scadutree Grail | 49.8 | 25.7 | 13.6 | 12.5 | −2.0 | 1 |
 
-The top three are within 1.6 points. **I'd play the Scadutree Grail:** 3 curses against 7, only one of them builds up status on you, and it costs 3000 Murk instead of 4 Sovereign Sigils. The Forgotten Goblet carries two poison-buildup curses and a Blood Loss one on a build that already sits in poison clouds. The Chalice (51.0) carries `Taking Damage Causes Madness Buildup` and `Reduced Flask HP Restoration`.
+The top three are within 1.0 point. **I'd play the Ironeye's Chalice:** it ties for the top score with 3 curses against 6, and none of its curses builds up status on you. The Urn and the Forgotten Goblet both run R00914, with `Taking Damage Causes Poison Buildup` and `Poison Buildup When Below Max HP` on a build that already sits in poison clouds. The Scadutree Grail is the low-curse fallback if the Chalice's slot colors don't check out in game. The previous file's Forgotten Goblet pick (51.2, R01283) is now #3 on its vessel.
 
 None of the top loadouts carries `Starting armament inflicts poison` alongside the Art poison: the extra slot and the −15% on the starting bow cost more than the uptime it adds in the model. Poison uptime is therefore ~36% (Marking + Art) rather than the ~66% the old weapon-poison loadouts had.
 
 Utility, poise and the Marking-burst size are hand-weighted. The poison model is all guesses (see Model inputs).
 
-## Best: Forgotten Ironeye's Goblet (Normal Y B R / Deep Y G W)
+## Best: Ironeye's Chalice (Normal R G W / Deep R R G)
 
-**Score 51.2:** damage 40.9, sustain 12.8, utility 9.5, penalties −12.0. Unlock: 4 Sovereign Sigils.
+**Score 52.5:** damage 28.5, sustain 16.0, utility 12.5, penalties −4.5. Unlock: Ironeye Remembrance quest **(unverified)**. Its slot colors are from wiki.gg; check them in game.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
-| Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
-| Normal B | **R00941** Grand Drizzly Scene | **[Ironeye] Art Charge Activation Adds Poison Effect**; Fire Grease in possession at start of expedition *(out of focus)*; Strength +1 *(out of focus)* |
-| Normal R | **R00826** Grand Burning Scene | **[Ironeye] +1 additional Character Skill use**; Attack power increased for each evergaol prisoner defeated; Endurance +1 *(stamina: worth 0)* |
-| Deep Y | **R00914** Deep Grand Luminous Scene | HP Restoration upon Thrusting Counterattack +1 *(curse: Taking Damage Causes Poison Buildup)*; Attack power up when facing poison-afflicted enemy +1 *(curse: Poison Buildup When Below Max HP)*; Physical Attack Up +3 *(curse: Reduced Damage Negation for Flask Usages)* |
+| Normal R | **R01041** Grand Burning Scene | [Duchess] Defeating enemies while Art is active ups attack power *(wasted on Ironeye)*; Attack power increased for each Night Invader defeated; HP Restoration upon Thrusting Counterattack |
+| Normal G | **R00066** Polished Tranquil Scene | **[Ironeye] +1 additional Character Skill use**; Dexterity +3 |
+| Normal W | **R01911** Grand Burning Scene (Red) | **[Ironeye] Art Charge Activation Adds Poison Effect**; **Attack power up when facing poison-afflicted enemy**; Ultimate Art Auto Charge +3 |
+| Deep R | **R00281** Deep Polished Burning Scene | **[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies**; Slowly restore HP for self and nearby allies when HP is low |
+| Deep R | **R02156** Deep Grand Burning Scene | Improved Bow Attack Power; HP restored when using medicinal boluses, etc.; Defeating enemies fills more of the Art gauge |
 | Deep G | **R01257** Deep Grand Tranquil Scene | Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)* |
-| Deep W | **R01283** Deep Grand Drizzly Scene (Blue) | **[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies**; Physical Attack Up +3 *(curse: Taking Damage Causes Blood Loss Buildup)*; Improved Affinity Damage Negation |
 
-- **Poison engine:** Art poison plus Marking, ~36% uptime (guess). About 15 Markings a fight. Poison ticks and Marking bursts add ~20% of your damage, plus +16% vs poisoned × uptime.
-- **Damage stack:** Physical Attack Up +3 / +4 / +3 multiply (+37%), plus Night Invader and the evergaol stacks.
-- **Curses: 7.**
-  - Lower Attack When Below Max HP (−3), Reduced Damage Negation for Flask Usages (−2.5).
-  - Taking Damage Causes Poison Buildup (−2) and Taking Damage Causes Blood Loss Buildup (−2): mild at range, no Death or Sleep.
-  - Poison Buildup When Below Max HP (−1), Reduced Rune Acquisition (−1), Reduced Strength and Intelligence (near-free).
-  - No Ultimate Art Charging Impaired.
+- **Poison engine:** Art poison plus Marking, ~36% uptime (guess). About 15 Markings a fight. Poison ticks and Marking bursts add ~20% of your damage, plus +10% vs poisoned (R01911, base tier) × uptime.
+- **Damage stack:** Physical Attack Up +4 and Improved Bow Attack Power multiply, plus Night Invader and Dexterity +3. No evergaol stacks: R00066 carries the +1 skill use instead of R00826.
+- **Sustain:** the thrusting-counter heal (base tier), the low-HP team regen, max HP, affinity negation, and a small bolus heal.
+- **Utility:** Ultimate Art Auto Charge +3 and Art gauge on kills, both weighted ×1.5 on this build.
+- **Curses: 3.** Lower Attack When Below Max HP (−3), Reduced Rune Acquisition (−1), Reduced Strength and Intelligence (near-free). No `Taking Damage` buildup, no Ultimate Art Charging Impaired.
 - **Dormant Powers:** none. **`unverified_effect` flags:** none.
+- **Near-tie on the vessel:** 52.2 swaps R02156 for R02188 (Defeating enemies fills more of the Art gauge +1 *(curse: Taking Damage Causes Poison Buildup)*; Increased Maximum Stamina *(curse: Rot Buildup When Below Max HP)*; Improved Physical Damage Negation +2 *(curse: Repeated Evasions Lower Damage Negation)*), adding three curses for less score. Not worth it.
 
-## Alternative (recommended): Scadutree Grail (Normal R R R / Deep R R R)
+## Alternative: Scadutree Grail (Normal R R R / Deep R R R)
 
-**Score 49.6:** damage 29.1, sustain 15.5, utility 9.5, penalties −4.5. Unlock: 3000 Murk.
+**Score 49.8:** damage 25.7, sustain 13.6, utility 12.5, penalties −2.0. Unlock: 3000 Murk.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -60,13 +59,14 @@ Utility, poise and the Marking-burst size are hand-weighted. The poison model is
 | Normal R | **R01911** Grand Burning Scene | **[Ironeye] Art Charge Activation Adds Poison Effect**; **Attack power up when facing poison-afflicted enemy**; Ultimate Art Auto Charge +3 |
 | Normal R | **R00826** Grand Burning Scene | **[Ironeye] +1 additional Character Skill use**; Attack power increased for each evergaol prisoner defeated; Endurance +1 *(stamina: worth 0)* |
 | Deep R | **R00281** Deep Polished Burning Scene | **[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies**; Slowly restore HP for self and nearby allies when HP is low |
+| Deep R | **R02156** Deep Grand Burning Scene | Improved Bow Attack Power; HP restored when using medicinal boluses, etc.; Defeating enemies fills more of the Art gauge |
 | Deep R | **R00851** Deep Grand Burning Scene | [Revenant] Increased Max FP upon Ability Activation *(wasted on Ironeye)*; Increased Maximum HP *(curse: Near Death Reduces Max HP)*; Physical Attack Up +2 |
-| Deep R | **R00243** Deep Polished Burning Scene | Physical Attack Up +3 *(curse: Reduced Faith and Strength)*; Improved Affinity Damage Negation +1 *(curse: Taking Damage Causes Poison Buildup)* |
 
 - **Poison engine:** the same ~36% uptime (Art plus Marking), with +10% vs poisoned (R01911, base tier).
-- **Curses: 3.** Near Death Reduces Max HP (−2), Taking Damage Causes Poison Buildup (−2, mild at range), Reduced Faith and Strength (near-free).
+- **Curses: 1.** Near Death Reduces Max HP (−2).
 - **Dormant Powers:** none. **`unverified_effect` flags:** none.
-- **Ironeye's Chalice (51.0)** is the higher-scoring middle option: it keeps R01041, R01911 and R00281, adds **R00066** (+1 skill use; Dexterity +3), **R00136** (Critical hits fill more of the Art gauge +1 *(curse: Taking Damage Causes Madness Buildup)*; Physical Attack Up +3 *(curse: Reduced Flask HP Restoration)*) and **R01257** (above). Its slot colors are from wiki.gg; check them in game.
+- The previous Scadutree pick (49.6) had R00243 (Physical Attack Up +3 *(curse: Reduced Faith and Strength)*; Improved Affinity Damage Negation +1 *(curse: Taking Damage Causes Poison Buildup)*) in place of R02156: more damage, two more curses.
+- **Ironeye's Urn (52.5)** ties the Chalice on the starter vessel: R00156 (Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3), R00066 (above), R00911 (**[Ironeye] Art Charge Activation Adds Poison Effect**; Holy Grease in possession at start of expedition; Character Skill Cooldown Reduction +2), R00914 (HP Restoration upon Thrusting Counterattack +1 *(curse: Taking Damage Causes Poison Buildup)*; Attack power up when facing poison-afflicted enemy +1 *(curse: Poison Buildup When Below Max HP)*; Physical Attack Up +3 *(curse: Reduced Damage Negation for Flask Usages)*), **R02108** (**[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies**; Slowly restore HP for self and nearby allies when HP is low; Improved Damage Negation at Low HP) and R01257 (above). 6 curses, including a `Taking Damage` poison buildup. The Forgotten Goblet's best (51.5) is the same deep side with R00156, R00941 (**[Ironeye] Art Charge Activation Adds Poison Effect**; Fire Grease in possession at start of expedition; Strength +1) and R00826 on the normal side.
 
 ## Gameplay loop
 

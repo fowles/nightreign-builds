@@ -1,6 +1,6 @@
 # Ironeye: Initial Standard Attack Stack
 
-> Generated 2026-11-01 with `python3 -I scripts/ironeye.py --build isa --min-isa 4`. Character reference: [characters/ironeye.md](../characters/ironeye.md).
+> Generated 2026-11-01 with `python3 -I scripts/ironeye.py --build isa --min-isa 4`; re-run 2026-11-28 on the new relic DB. New ISA relics R01937 and R02091 put the Sealed Ironeye's Urn on top at 40.0, 0.1 ahead of the Ironeye's Goblet, and give curse-free swaps; the copies table's 0- and 2-copy rows rise to 50.8 / 47.7. Character reference: [characters/ironeye.md](../characters/ironeye.md).
 
 **Goal:** stack `Improved Initial Standard Attack` (ISA: "damage of first light attack in a chain +15%", wiki.gg) and play a tap-fire bow, so most of your arrows open a fresh chain. **ISA copies stack** (confirmed by you) and multiply like other attack buffs: 4 copies = ×1.75 on chain-opening arrows.
 
@@ -14,61 +14,82 @@ Rally does nothing on a ranged bow build, so it weighs 0. **Arrows count as thru
 
 ## How many copies?
 
-Best vessel at each ISA floor (Ironeye's Goblet, except at 3 where the Forgotten Goblet edges it 44.5 to 44.1 with 7.5 penalty points; the two tie at 4 and 5):
+Best vessel at each ISA floor:
 
-| ISA floor | Total | Damage | Sustain | Curses |
-|---|---|---|---|---|
-| none (0 ISA picked) | 47.7 | 28.9 | 20.3 | 5 |
-| 2 | 45.7 | 23.8 | 20.5 | 3 |
-| 3 | 44.1 | 22.2 | 17.9 | 1 |
-| **4** | **39.9** | **29.9** | **6.0** | **1** |
-| 5 | 30.9 | 23.6 | 8.3 | 1 |
-| 6 | — | — | — | impossible: the mandatory +1 skill relic has no ISA |
+| ISA floor | Vessel | Total | Damage | Sustain | Curses |
+|---|---|---|---|---|---|
+| none (0 ISA picked) | Forgotten Ironeye's Goblet | 50.8 | 29.9 | 21.9 | 6 |
+| 2 | Forgotten Ironeye's Goblet | 47.7 | 23.8 | 21.9 | 2 |
+| 3 | Ironeye's Goblet | 44.1 | 22.2 | 17.9 | 1 |
+| **4** | **Sealed Ironeye's Urn** | **40.0** | **26.7** | **9.3** | **1** |
+| 5 | Ironeye's Goblet (Forgotten Goblet ties) | 30.9 | 23.6 | 8.3 | 1 |
+| 6 | — | — | — | — | impossible: the mandatory +1 skill relic has no ISA |
 
-**Why the model doesn't stack ISA by itself:** one ISA copy is +15% on the ~45% of your damage that opens a chain, about +6.75% overall. `Physical Attack Up +3/+4` (+10.5/12%) covers every physical hit. None of your deep ISA relics also carries Physical Attack Up, so every ISA copy displaces a bigger physical buff. ISA catches up only if nearly every arrow opens a chain. At a 90% first-shot share (checked in the script before this update), the 4-ISA Goblet scored 45.8 against 47.0 for the best unconstrained loadout.
+At 3 copies the Forgotten Goblet edges the Ironeye's Goblet 44.5 to 44.1, with 4 curses against 1. At 4 copies the Ironeye's Goblet and the Forgotten Goblet both score 39.9. The 0- and 2-copy Forgotten Goblet rows carry new R02075's `Taking Damage Causes Rot Buildup`; the 0-copy row also carries R02158's `Taking Damage Causes Poison Buildup` and `Reduced Dexterity and Faith`.
 
-**4 copies holds the most damage of any row** (29.9) with one near-free curse; its only sustain is the thrusting-counter heal. Three copies plus R00823 is the balanced version (below).
+**Why the model doesn't stack ISA by itself:** one ISA copy is +15% on the ~45% of your damage that opens a chain, about +6.75% overall. `Physical Attack Up +3/+4` (+10.5/12%) covers every physical hit. None of your deep ISA relics also carries Physical Attack Up, so every ISA copy displaces a bigger physical buff. ISA catches up only if nearly every arrow opens a chain. At a 90% first-shot share (checked in the script before the 2026-11-01 update), the 4-ISA Goblet scored 45.8 against 47.0 for the best unconstrained loadout.
 
-## Best: Ironeye's Goblet (Normal R B Y / Deep R B Y), 4 ISA
+**4 copies on the Ironeye's Goblet matches the unconstrained loadout's damage** (29.9) with one curse; its only sustain is the thrusting-counter heal. The Sealed Urn trades 3.2 of that damage for flask healing and poise and comes out 0.1 ahead. Three copies plus R00823 is the balanced version (below).
 
-**Score 39.9:** damage 29.9, sustain 6.0, utility 7.0, penalties −3.0. Unlock: Small Jar Bazaar, 1200 Murk.
+## Best: Sealed Ironeye's Urn (Normal G G Y / Deep B B R), 4 ISA
+
+**Score 40.0:** damage 26.7, sustain 9.3, utility 7.0, penalties −3.0. Unlock: 4 Sovereign Sigils.
+
+| Slot | Relic | Effects (curse attached) |
+|---|---|---|
+| Normal G | **R01916** Grand Tranquil Scene | Improved Stance-Breaking when Two-Handing *(out of focus)*; **Improved Initial Standard Attack**; Poise +3 *(hand-weighted)* |
+| Normal G | **R00066** Polished Tranquil Scene | **[Ironeye] +1 additional Character Skill use**; Dexterity +3 |
+| Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
+| Deep B | **R01171** Deep Grand Drizzly Scene | HP Restoration upon Thrusting Counterattack +1 *(curse: Reduced Intelligence and Dexterity)*; **Improved Initial Standard Attack**; Improved Frost Resistance *(hand-weighted 0)* |
+| Deep B | **R02091** Deep Grand Drizzly Scene | [Duchess] Use Character Skill for Brief Invulnerability *(wasted on Ironeye)*; Improved Flask HP Restoration; **Improved Initial Standard Attack** |
+| Deep R | **R01937** Deep Polished Burning Scene | **Improved Initial Standard Attack**; Improved Giants' Flame Incantations *(out of focus)* |
+
+- **ISA copies: 4** → chain-opening arrows ×1.75.
+- **Damage:** ISA, Night Invader and Dexterity +3. No evergaol stacks: R00066 carries the +1 skill use instead of R00826.
+- **Sustain:** the thrusting-counter heal, flask HP restoration and Poise +3.
+- **Curses: 1.** Reduced Intelligence and Dexterity (−3): Dex is Ironeye's A stat, so this one costs real damage. R00237 Deep Polished Drizzly Scene (**Improved Initial Standard Attack**; Holy Damage Negation Up) in place of R01171 is curse-free at 37.4; it gives up the counter heal.
+- **Dormant Powers:** none. **`unverified_effect` flags:** none.
+- R01233 (below) in place of R01937 ties at 40.0.
+
+### Tie: Ironeye's Goblet (Normal R B Y / Deep R B Y), 4 ISA
+
+**Score 39.9:** damage 29.9, sustain 6.0, utility 7.0, penalties −3.0. Unlock: Small Jar Bazaar, 1200 Murk. More damage, less sustain; the Forgotten Goblet scores the same with R00568 Deep Polished Tranquil Scene (Speckled Hardtear in possession at start of expedition; **Improved Initial Standard Attack**) in place of R01937.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
 | Normal R | **R00826** Grand Burning Scene | **[Ironeye] +1 additional Character Skill use**; Attack power increased for each evergaol prisoner defeated; Endurance +1 *(stamina: worth 0)* |
 | Normal B | **R00499** Polished Drizzly Scene | **Improved Initial Standard Attack**; Dexterity +3 |
 | Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
-| Deep R | **R01233** Deep Grand Burning Scene | [Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies *(out of focus)*; HP Recovery From Successful Guarding *(out of focus)*; **Improved Initial Standard Attack** |
+| Deep R | **R01937** Deep Polished Burning Scene | **Improved Initial Standard Attack**; Improved Giants' Flame Incantations *(out of focus)* |
 | Deep B | **R01171** Deep Grand Drizzly Scene | HP Restoration upon Thrusting Counterattack +1 *(curse: Reduced Intelligence and Dexterity)*; **Improved Initial Standard Attack**; Improved Frost Resistance *(hand-weighted 0)* |
 | Deep Y | **R00577** Deep Polished Luminous Scene | [Executor] Slowly Restore HP upon Ability Activation *(wasted on Ironeye)*; **Improved Initial Standard Attack** |
 
-- **ISA copies: 4** → chain-opening arrows ×1.75.
-- **Curses: 1.** Reduced Intelligence and Dexterity (−3): Dex is Ironeye's A stat, so this one costs real damage. R00237 (ISA; Holy Damage Negation Up) is the curse-free swap at 37.3: it gives up the counter heal.
-- **Dormant Powers:** none. **`unverified_effect` flags:** none.
-- **Sustain:** the thrusting-counter heal only.
+- **ISA copies: 4.** **Curses: 1** (Reduced Intelligence and Dexterity, −3). **Dormant Powers:** none. **`unverified_effect` flags:** none.
+- **Sustain:** the thrusting-counter heal only. R02091 (above) in place of R01171 is curse-free at 38.2.
+- New R01937 replaces the previous pick R01233 Deep Grand Burning Scene ([Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies *(out of focus)*; HP Recovery From Successful Guarding *(out of focus)*; **Improved Initial Standard Attack**) at the same score: neither has anything else in focus.
 
 ## Alternative: Ironeye's Goblet with 3 ISA + R00823
 
-**Score 44.1:** damage 22.2, sustain 17.9, utility 7.0, penalties −3.0. Same vessel and deep side. Swap R00499 for:
+**Score 44.1:** damage 22.2, sustain 17.9, utility 7.0, penalties −3.0. Same vessel and deep side as the 4-ISA Goblet. Swap R00499 for:
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
 | Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
 
-- **ISA copies: 3** (×1.52). **Curses: 1** (Reduced Intelligence and Dexterity, on R01171). With R00237 in place of R01171 it's curse-free at 41.1. **Dormant Powers:** none. **`unverified_effect` flags:** none.
-- **Forgotten Ironeye's Goblet** (Normal Y B R / Deep Y G W) ties the 4-copy row and scores 44.5 at 3 copies, with more curses.
+- **ISA copies: 3** (×1.52). **Curses: 1** (Reduced Intelligence and Dexterity, on R01171). With R02091 in place of R01171 it's curse-free at 42.0. **Dormant Powers:** none. **`unverified_effect` flags:** none.
+- **Forgotten Ironeye's Goblet** (Normal Y B R / Deep Y G W) scores 44.5 at 3 copies (R00156, R00499, R00826 / R00577, R01257, R01171), with 4 curses: R01257's Lower Attack When Below Max HP, Reduced Rune Acquisition and Reduced Strength and Intelligence, plus R01171's. R01257: Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)*.
 
 ## Gameplay loop
 
 1. Fire single light shots with a short pause between them, so each arrow opens a new chain and gets the ×1.75.
 2. Mark through the target for the team's +10% weak point, then pop it with tap shots.
-3. Night Invader and the evergaol stacks scale everything. Single Shot is your burst and revive.
+3. Night Invader (and, on the Goblet, the evergaol stacks) scale everything. Single Shot is your burst and revive.
 4. You trade sustained DPS (the faster four-shot chain) for burst per arrow.
 
 ## Trade-offs and unknowns
 
 - The 60% first-in-chain share is a playstyle guess. Bow DPS lost to pausing isn't modeled.
-- R01233 carries the heavy-poison Marking, which does nothing here without a poison source.
+- Several ISA relics carry out-of-focus effects (Giants' Flame Incantations on R01937, two-handed stance-breaking on R01916, the heavy-poison Marking on R01233), so the ISA copies cost more slot value than their score shows.
 
 ## Model inputs
 

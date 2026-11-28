@@ -1,6 +1,6 @@
 # Raider: The Night of Dregs (self-rot loop)
 
-> Run 2026-11-18 with `scripts/raider_dregs.py` (weights, coverage, fight model and ailment model at the top of the script). The base weights are the same as [raider-charged-sustain.md](raider-charged-sustain.md); this file covers only what Dregs changes.
+> Run 2026-11-18 with `scripts/raider_dregs.py` (weights, coverage, fight model and ailment model at the top of the script); re-run 2026-11-28 on the new relic DB. Changes: the best and the Raider's Goblet picks are unchanged, but R00246 is gone, so the rally +2 sustain variant now uses the new R01949 (80.4 → 80.7), and the Urn rows moved up. The base weights are the same as [raider-charged-sustain.md](raider-charged-sustain.md); this file covers only what Dregs changes.
 >
 > **No Crossed Legs.** Night of the Demon (R00809) and Dark Night of the Demon (R00771) carry `Gesture "Crossed Legs" Builds Up Madness`, the usual way to keep the Dregs ramp going. Both are excluded from the search. Raider feeds his own status bar with a buildup curse instead, which he triggers just by being hurt.
 >
@@ -28,7 +28,7 @@ The search picked this curse in every vessel's best loadout. It adds 2 rot every
 
 Model result: 875 rot buildup per fight / 300 resistance = **2.9 self-procs**. That costs 0.87 bars, Dregs heals 0.81 bars (self-procs plus enemy rot), and the ramp averages **+20%** damage.
 
-**Without the engine** (`--no-engine`), Dregs just fills a slot. Its ramp drops to ~+4.8% from enemy-applied buildup alone, and the best loadout scores 78.5, the same as the [charged-sustain](raider-charged-sustain.md) build. The rot loop is worth **+4.1 points**, almost all of it damage (12 → 34).
+**Without the engine** (`--no-engine`), Dregs just fills a slot. Its ramp drops to ~+4.8% from enemy-applied buildup alone, and the best loadout scores 78.0 (Forgotten Goblet), the same as the [charged-sustain](raider-charged-sustain.md) build. The other vessels score Raider's Goblet 77.0, Raider's Chalice 73.2, Raider's Urn 71.7. The rot loop is worth **+4.6 points** on the Forgotten Goblet, almost all of it damage (12 → 34).
 
 | Ailment model input | Value | Note |
 |---|---|---|
@@ -56,9 +56,9 @@ Best loadout per vessel with a Red or White normal slot (all carry rally and the
 | Forgotten Raider's Goblet | 82.6 | 34.1 | 69.0 | 5.0 | −25.5 |
 | Raider's Goblet | 81.6 | 43.0 | 55.2 | 5.0 | −21.7 |
 | Raider's Chalice | 79.2 | 38.6 | 66.7 | 5.0 | −31.1 |
-| Raider's Urn | 74.7 | 45.0 | 50.3 | 8.0 | −28.6 |
+| Raider's Urn | 76.2 | 54.4 | 50.4 | 0.0 | −28.6 |
+| Sealed Raider's Urn | 73.3 | 49.5 | 41.0 | 0.0 | −17.2 |
 | Scadutree Grail | 72.0 | 30.2 | 62.4 | 0.0 | −20.6 |
-| Sealed Raider's Urn | 71.4 | 40.6 | 40.6 | 8.0 | −17.8 |
 
 The penalties look large because they include the 0.87 bars that rot procs cost each fight. The Dregs regen that pays most of it back is counted in sustain.
 
@@ -84,28 +84,33 @@ Utility, poise and flat curse penalties are still hand-weighted.
 - **Damage:** Night Invader +20%, Physical Attack Up +4 and +3 (multiply), and the Dregs ramp at ~+20%.
 - **Sustain:** rally +1, max HP, Continuous HP Recovery, low-HP regen, Dregs rot regen, physical and lightning negation, low-HP negation, and the Retaliate debuff.
 
-**Near-tie (82.1, more damage):** swap the deep side for **R00288** Deep Polished Burning Scene (Physical Attack Up +3 *(curse: Reduced Dexterity and Faith)*; Improved Magic Damage Negation +2 *(curse: Rot Buildup When Below Max HP)*), **R01065** Deep Grand Tranquil Scene (Defeating enemies fills more of the Art gauge +1 *(curse: Repeated Evasions Lower Damage Negation)*; Greenspill Crystal Tear in possession at start of expedition *(**unverified_effect**)*; Physical Attack Up +4 *(curse: **Ultimate Art Charging Impaired**)*), and **R00128** in W (see the alternative below). Damage goes to 43.0, but it carries `Ultimate Art Charging Impaired` and an unverified flag. I'd skip it.
+**Tie (82.6, more damage):** swap the deep side for **R00288** Deep Polished Burning Scene (Physical Attack Up +3 *(curse: Reduced Dexterity and Faith)*; Improved Magic Damage Negation +2 *(curse: Rot Buildup When Below Max HP)*), **R01065** Deep Grand Tranquil Scene (Defeating enemies fills more of the Art gauge +1 *(curse: Repeated Evasions Lower Damage Negation)*; Greenspill Crystal Tear in possession at start of expedition; Physical Attack Up +4 *(curse: **Ultimate Art Charging Impaired**)*), and **R00128** in W (see the alternative below). Score split: damage 43.0, sustain 55.2, utility 8.0, penalties −23.7; 6 curses; rally +2. It was a near-tie at 82.1 before. The new scan cleared R01065's `unverified_effect` flag, which removed that penalty. It still carries `Ultimate Art Charging Impaired`, so I'd skip it. It is also the top result of the `--min-rally 2` run. Swapping R01065 for **R02003** Deep Grand Tranquil Scene (Critical hits fill more of the Art gauge +1 *(curse: Reduced Rune Acquisition)*; Spark Aromatic in possession at start of expedition; Physical Attack Up +4 *(curse: Reduced Damage Negation for Flask Usages)*) drops that curse for 82.1, but it still has 6 curses.
 
 ## Sustain variant: Forgotten Raider's Goblet with rally +2
 
-**Score 80.4:** damage 26.2, sustain **71.2**, utility 5.0, penalties −22.0. This is the best rally +2 loadout by sustain (`--min-rally 2`), and the highest sustain of any Dregs loadout. It is 2.2 points behind the best pick on total, all of it damage.
+**Score 80.7:** damage 26.2, sustain **71.6**, utility 5.0, penalties −22.1. This is a one-relic swap from the best pick: R01949 replaces R00531 in the deep G slot. It's the best rally +2 loadout (`--min-rally 2`) that keeps the best pick's `Below Max HP` engine, has no `Ultimate Art Charging Impaired`, and carries 4 curses or fewer. It is 1.9 points behind the best pick on total, all of it damage.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
 | Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
 | Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
 | Normal R | **R00844** The Night of Dregs | Status Ailment Gauges Slowly Increase Attack Power; Attacks Inflict Rot when Damage is Taken; Rot in Vicinity Causes Continuous HP Recovery |
-| Deep R | **R00162** Deep Polished Burning Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation)*; Max HP increased for each great enemy defeated at a Great Church. |
-| Deep G | **R00246** Deep Polished Tranquil Scene | Improved Damage Negation at Low HP; Improved Affinity Damage Negation |
+| Deep R | **R01860** Deep Grand Burning Scene | [Raider] Hit With Character Skill to Reduce Enemy Attack Power; Opaline Bubbletear in possession at start of expedition *(scored 0)*; Improved Damage Negation at Low HP |
+| Deep G | **R01949** Deep Polished Tranquil Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation)*; Physical attack power increases after using grease items *(needs grease, scored 0)* |
 | Deep W | **R01209** Deep Grand Luminous Scene (Yellow) | Physical Attack Up +3 *(curse: Reduced Vigor and Arcane)*; Improved Lightning Damage Negation +2 *(curse: Reduced Dexterity and Faith)*; Improved Physical Damage Negation +1 *(curse: **Rot Buildup When Below Max HP**, the engine)* |
 
 - **Curses: 4, all mild.** Rot Buildup When Below Max HP (the engine). Repeated Evasions Lower Damage Negation: only chained dodges trigger it. Reduced Dexterity and Faith: near-free. Reduced Vigor and Arcane: ~5% max HP. No duplicates, and **no Strength loss**, unlike R00531 in the best pick.
 - **Dormant Powers:** none.
 - **`unverified_effect` flags:** none.
-- **Rally:** R00162 (+2).
-- **Sustain:** rally +2, max HP, Great Church max HP, Continuous HP Recovery, low-HP regen, Dregs rot regen, and negation for physical, affinity, lightning and low HP.
-- **Gives up:** one `Physical Attack Up` (+3 only, so damage 34 → 26) and the Retaliate debuff (R01860).
-- **Next best rally +2 loadouts:** Forgotten Goblet with R00288 / R01089 / R00128 (80.4, damage 34.1, sustain 60.7), and Raider's Chalice with R00128 (79.2, sustain 66.7, but 6 curses including Near Death Reduces Max HP).
+- **Rally:** R01949 (+2).
+- **Sustain:** rally +2, max HP, Continuous HP Recovery, low-HP regen, Dregs rot regen, negation for physical, lightning and low HP, and the Retaliate debuff (R01860).
+- **Gives up:** `Physical Attack Up +4` (damage 34 → 26). The grease buff only works if you carry and use grease, and isn't scored.
+- **More sustain, different engine:** **R02075** Deep Grand Tranquil Scene ([Scholar] Improved Endurance and Dexterity, Reduced Intelligence and Arcane *(wasted on Raider)*; Flask Also Heals Allies; Physical Attack Up +3 *(curse: **Taking Damage Causes Rot Buildup**)*) swaps the engine for the per-hit rot curse. Two loadouts use it:
+  - R01860 / R02075 / **R00162** Deep Polished Burning Scene (Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation)*; Max HP increased for each great enemy defeated at a Great Church.) scores 80.2: damage 24.0, sustain 74.5, penalties −23.3, only 2 curses.
+  - R01860 / R02075 / **R00128** scores 81.4: damage 31.7, sustain 71.8, penalties −27.1, 3 curses.
+
+  In both, the model has rot building on every hit instead of below 85% HP: 4.4 self-procs a fight instead of 2.9, a +16% ramp instead of +20%, and 1.32 bars of proc cost against 1.12 bars of Dregs regen. That leans harder on the least-certain part of the loop (what a self rot proc costs), so I'd stay on the `Below Max HP` engine. CLAUDE.md treats `Taking Damage` buildup curses as near-disqualifying only for guard-heavy builds, and this Raider tanks hits rather than blocking.
+- **Not recommended:** stacking both rot curses (R00162 / R02075 / R01209) shows the highest sustain, 83.3, but it scores 78.5 overall with −43.0 penalties. Most of that sustain is Dregs regen paying back its own extra procs.
 
 ## Alternative: Raider's Goblet (Normal R B Y / Deep R B Y), damage-leaning
 

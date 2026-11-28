@@ -1,6 +1,6 @@
 # Ironeye: Weapon-Switch Affinity
 
-> Generated 2026-11-01 with `python3 -I scripts/ironeye.py --build affinity`. Character reference: [characters/ironeye.md](../characters/ironeye.md).
+> Generated 2026-11-01 with `python3 -I scripts/ironeye.py --build affinity`; re-run 2026-11-28 on the new relic DB. New relic R02075 (Physical Attack Up +3; Flask Also Heals Allies) lifts the Forgotten Goblet from 41.6 to 44.3–45.0, at the cost of a `Taking Damage Causes Rot Buildup` curse. Character reference: [characters/ironeye.md](../characters/ironeye.md).
 
 **Goal:** build around **R00860 Night of the Lord** (Blue, standard, Heolstor reward). It's the only relic you own with `Switching Weapons Adds an Affinity Attack`. Swap between two bows often. Each swap adds random-element damage and +10% attack for 10 s.
 
@@ -20,37 +20,57 @@ The switch supplies the affinity, so no elemental starting armament is required.
 
 ## Key finding: affinity buffs aren't worth slots
 
-If the switch affinity is really +12 flat, it adds ~4% to an arrow (assuming ~300 AR, a guess). At 60% swap uptime, that's ~2.4% of your damage. `Improved Affinity Attack Power +2` (+10%) on that slice is worth ~0.1 points. Even if the switch affinity were 5× bigger (`--switch-add 20`), each copy would be worth ~0.5 points. So the search never takes one (you own 40), and the rankings don't change:
+If the switch affinity is really +12 flat, it adds ~4% to an arrow (assuming ~300 AR, a guess). At 60% swap uptime, that's ~2.4% of your damage. `Improved Affinity Attack Power +2` (+10%) on that slice is worth ~0.1 points. Even if the switch affinity were 5× bigger (`--switch-add 20`), each copy would be worth ~0.5 points. So the search never takes one (you own 34), and the rankings don't change:
+
+Top score per vessel:
 
 | `--switch-add` | Forgotten Goblet | Ironeye's Goblet | Decrepit Goblet |
 |---|---|---|---|
-| 4% (default) | 41.6 | 39.7 | 36.0 |
-| 10% | 43.8 | 41.8 | 38.0 |
-| 20% | 47.3 | 45.4 | 41.3 |
+| 4% (default) | 45.0 | 39.7 | 38.4 |
+| 10% | 47.1 | 41.8 | 40.5 |
+| 20% | 50.6 | 45.4 | 43.8 |
 
-Night of the Lord itself earns ~2.4 points from the +10% switch boost, plus a little from the added affinity. The rest of the build is Physical Attack Up plus sustain. **This is the weakest of the three Ironeye builds in the model** (poison 49.6–51.2, ISA 39.9–44.1).
+Night of the Lord itself earns ~2.4 points from the +10% switch boost, plus a little from the added affinity. The rest of the build is Physical Attack Up plus sustain. It now edges the ISA build (40.0 at 4 copies, 44.1–44.5 at 3) but stays well behind poison (49.8–52.5) in the model.
 
 If the in-game number is much bigger than +12, or turns out to be a percentage, re-run with `--switch-add`.
 
 ## Best: Forgotten Ironeye's Goblet (Normal Y B R / Deep Y G W)
 
-**Score 41.6:** damage 26.1, sustain 18.5, utility 7.0, penalties −10.0. Unlock: 4 Sovereign Sigils.
+**Score 44.3:** damage 26.1, sustain 15.7, utility 10.0, penalties −7.5. Unlock: 4 Sovereign Sigils. This is the #2 loadout on the vessel, 0.7 behind the top score (45.0, below), with 5 curses instead of 7 and one `Taking Damage` buildup instead of two.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
 | Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
 | Normal B | **R00860** Night of the Lord | **Switching Weapons Adds an Affinity Attack**; **Boosts Attack Power of Added Affinity Attacks**; **Switching Weapons Boosts Attack Power** |
 | Normal R | **R00826** Grand Burning Scene | **[Ironeye] +1 additional Character Skill use**; Attack power increased for each evergaol prisoner defeated; Endurance +1 *(stamina: worth 0)* |
-| Deep Y | **R00185** Deep Polished Luminous Scene | Max HP increased for each great enemy defeated at a Great Church.; Physical Attack Up +3 *(curse: Reduced Damage Negation for Flask Usages)* |
-| Deep G | **R01257** Deep Grand Tranquil Scene | Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)* |
-| Deep W | **R01191** Deep Grand Luminous Scene (Yellow) | HP Restoration upon Thrusting Counterattack +1 *(curse: Reduced Faith and Strength)*; Attack power up when facing scarlet rot-afflicted enemy *(out of focus)*; Improved Physical Damage Negation +2 *(curse: All Resistances Down)* |
+| Deep Y | **R01826** Deep Grand Luminous Scene | [Raider] Hit With Character Skill to Reduce Enemy Attack Power *(wasted on Ironeye)*; Critical hits fill more of the Art gauge +1 *(curse: Rot Buildup When Below Max HP)*; HP Restoration upon Thrusting Counterattack |
+| Deep G | **R02075** Deep Grand Tranquil Scene | [Scholar] Improved Endurance and Dexterity, Reduced Intelligence and Arcane *(wasted on Ironeye)*; Flask Also Heals Allies; Physical Attack Up +3 *(curse: Taking Damage Causes Rot Buildup)* |
+| Deep W | **R01257** Deep Grand Tranquil Scene (Green) | Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)* |
 
 - **Damage stack:** Physical Attack Up +3 / +4 multiply (+24%), plus Night Invader, the evergaol stacks and the +10% switch boost.
-- **Sustain:** the thrusting-counter heal (arrows count, confirmed by you), max HP, physical and affinity negation.
-- **Curses: 6.**
-  - Lower Attack When Below Max HP (−3), Reduced Damage Negation for Flask Usages (−2.5), All Resistances Down (−2.5), Reduced Rune Acquisition (−1).
-  - Near-free: Reduced Strength and Intelligence, Reduced Faith and Strength (Str C, Fai D).
+- **Sustain:** the thrusting-counter heal (base tier; arrows count, confirmed by you), max HP, affinity negation, and `Flask Also Heals Allies` for the team. No physical negation, unlike the previous version.
+- **Utility:** Ultimate Art Auto Charge +3 and crit Art gauge +1 (hand-weighted).
+- **Curses: 5.**
+  - Lower Attack When Below Max HP (−3), Taking Damage Causes Rot Buildup (−2), Rot Buildup When Below Max HP (−1), Reduced Rune Acquisition (−1).
+  - Near-free: Reduced Strength and Intelligence (Str C, Int D).
+  - `Taking Damage Causes Rot Buildup` is the one on-hit buildup curse. CLAUDE.md's near-disqualifying rule is for guard-heavy builds; on a ranged Ironeye it's mild (characters/ironeye.md), and it isn't Death or Sleep. Both rot curses fill the same bar, so expect rot procs on long fights.
 - **Dormant Powers:** none. **`unverified_effect` flags:** none.
+- **Lower-curse versions on the same vessel** (`--max-curses N`): 42.8 with 4 curses (R01975 Deep Polished Luminous Scene: HP Restoration upon Thrusting Counterattack; Magic Damage Negation Up, in place of R01826), 41.5 with 3 and 40.7 with 2. All of them keep R02075 and its `Taking Damage Causes Rot Buildup`. The previous version of this file (R00185 / R01257 / R01191, 41.6, 6 curses) is still available and carries no on-hit buildup.
+
+### Top score: Forgotten Ironeye's Goblet, 45.0 (not recommended)
+
+**Score 45.0:** damage 33.2, sustain 16.8, utility 7.0, penalties −12.0. Same normal side and R02075 / R01257. Deep Y becomes:
+
+| Slot | Relic | Effects (curse attached) |
+|---|---|---|
+| Deep Y | **R02158** Deep Grand Luminous Scene | HP Restoration upon Thrusting Counterattack +1 *(curse: Reduced Dexterity and Faith)*; Attack power up when facing frostbite-afflicted enemy +1 *(out of focus; curse: Repeated Evasions Lower Damage Negation)*; Physical Attack Up +4 *(curse: Taking Damage Causes Poison Buildup)* |
+| Deep G | **R02075** Deep Grand Tranquil Scene | [Scholar] Improved Endurance and Dexterity, Reduced Intelligence and Arcane *(wasted on Ironeye)*; Flask Also Heals Allies; Physical Attack Up +3 *(curse: Taking Damage Causes Rot Buildup)* |
+| Deep W | **R01257** Deep Grand Tranquil Scene (Green) | Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)* |
+
+- **Damage stack:** Physical Attack Up +4 / +3 / +4 multiply (+39%).
+- **Curses: 7.** Reduced Dexterity and Faith (−3, costly: Dex is Ironeye's A stat), Lower Attack When Below Max HP (−3), Taking Damage Causes Poison Buildup (−2), Taking Damage Causes Rot Buildup (−2), Reduced Rune Acquisition (−1), Repeated Evasions Lower Damage Negation (−0.5, fine: only on chained dodges), Reduced Strength and Intelligence (near-free).
+- **Dormant Powers:** none. **`unverified_effect` flags:** none.
+- **Why not:** not disqualifying for a ranged build, but it buys 0.7 points with two extra curses, a second on-hit buildup (poison and rot both fill from every hit taken) and a Dex curse. That's inside the model's noise, so take the 44.3.
 
 ## Alternative: Ironeye's Goblet (Normal R B Y / Deep R B Y)
 
@@ -67,7 +87,7 @@ If the in-game number is much bigger than +12, or turns out to be a percentage, 
 
 - **Curses: 3.** All Resistances Down (−2.5), Near Death Reduces Max HP (−2), Reduced Faith and Strength (near-free).
 - **Dormant Powers:** none. **`unverified_effect` flags:** none.
-- A sustain-leaning version: only one Physical Attack Up. Ironeye's Chalice (37.1) and Decrepit Ironeye's Goblet (36.0) follow; the Decrepit deep colors are **unverified** between sources.
+- A sustain-leaning version: only one Physical Attack Up, and no `Taking Damage` curse. Ironeye's Chalice (39.2) and Decrepit Ironeye's Goblet (38.4) follow; both of their top loadouts carry R02075's `Taking Damage Causes Rot Buildup`, and the Chalice's also R00243's `Taking Damage Causes Poison Buildup`. The Decrepit deep colors are **unverified** between sources.
 
 ## Gameplay loop
 

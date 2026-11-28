@@ -1,6 +1,6 @@
 # Wylder: Skill Use (Earring + both Wills)
 
-> Run 2026-11-02 with `scripts/wylder_skill.py`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights, curse, Dormant Power and vessel tables at the top of the script. Rules from CLAUDE.md:
+> Run 2026-11-02 with `scripts/wylder_skill.py`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights, curse, Dormant Power and vessel tables at the top of the script. Re-checked 2026-11-28 on the new relic DB: the Sealed Urn best is unchanged; the starter-Urn alternative swaps R01453 for the new R02047 (flask boost), 60.0 → 60.7. Rules from CLAUDE.md:
 > - Attack buffs stack and multiply. Narrow buffs cover only their share of damage.
 > - **Self-sustain is one effective-HP product:** eHP = (1 + max HP) × (1 + heals ÷ budget) ÷ damage taken.
 > - Damage and sustain share one scale: 0.4 points per 1% of total damage or of effective HP.
@@ -52,7 +52,7 @@ Best loadout per eligible vessel (exhaustive: 8.5M and 10.1M deep triples):
 | Vessel | Total | Damage | Sustain | Utility | Penalties | Curses |
 |---|---|---|---|---|---|---|
 | Sealed Wylder's Urn | 67.0 | 40.4 | 36.9 | 6.5 | −16.8 | 6 |
-| Wylder's Urn | 60.0 | 20.7 | 36.3 | 6.5 | −3.5 | 2 |
+| Wylder's Urn | 60.7 | 20.7 | 37.0 | 6.5 | −3.5 | 2 |
 
 Sealed Urn's lead comes from its yellow deep slots: R00128 and R00292 each pair a key effect (rally, Blood Loss) with `Physical Attack Up +4`.
 
@@ -95,7 +95,7 @@ It trails the best loadout by 5.4: it gives up 12.4 damage and 9.9 sustain, for 
 
 ## Alternative: Wylder's Urn (Normal R R B / Deep R R B), starter vessel
 
-**Score 60.0:** damage 20.7, sustain 36.3, utility 6.5, penalties −3.5. About half the damage bonus of the best loadout, but a cleaner curse list.
+**Score 60.7:** damage 20.7, sustain 37.0, utility 6.5, penalties −3.5. About half the damage bonus of the best loadout, but a cleaner curse list.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -104,13 +104,13 @@ It trails the best loadout by 5.4: it gives up 12.4 damage and 9.9 sustain, for 
 | Normal B | **R00805** The Will of the Balancers | Improved Melee Attack Power; Improved Skill Attack Power; Continuous FP Recovery |
 | Deep R | **R00162** Deep Polished Burning Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation)*; Max HP increased for each great enemy defeated at a Great Church. |
 | Deep R | **R00851** Deep Grand Burning Scene | [Revenant] Increased Max FP upon Ability Activation *(wasted on Wylder)*; Increased Maximum HP *(curse: Near Death Reduces Max HP)*; Physical Attack Up +2 |
-| Deep B | **R01453** Deep Grand Drizzly Scene | [Wylder] Character Skill inflicts Blood Loss; Magic Damage Negation Up; Improved Poison Resistance *(off-focus, 0)* |
+| Deep B | **R02047** Deep Grand Drizzly Scene | [Wylder] Character Skill inflicts Blood Loss; FP Restoration upon Straight Sword Attacks *(off-focus, 0)*; Improved Flask HP Restoration |
 
 - **Curses: 2.** `Repeated Evasions Lower Damage Negation` only triggers on chained dodges. It may also be what enables the Will of Balance's nullify effect **(unverified)**. `Near Death Reduces Max HP` scores −3.
 - **Dormant Powers:** none.
 - **`unverified_effect` flags:** none.
 - **Rally:** R00162 (+2).
-- **Exact tie (60.0):** R01757 (Blood Loss; Lightning Damage Negation Up; Improved Blood Loss Resistance) can replace R01453.
+- **Near-ties (60.0):** the previous pick R01453 (Blood Loss; Magic Damage Negation Up; Improved Poison Resistance) or R01757 (Blood Loss; Lightning Damage Negation Up; Improved Blood Loss Resistance) in place of R02047. Both lose the flask boost.
 
 **Loop:** the same as the best loadout, with weapon skills hitting noticeably softer.
 
@@ -122,10 +122,10 @@ Sealed Urn stays on top in every run. Its three deep relics stay the same in all
 
 | Change | Sealed Urn | Wylder's Urn | What changes |
 |---|---|---|---|
-| Default | 67.0 | 60.0 | |
-| Weapon-skill share 0.2 | 62.4 | 56.5 | Same relics |
-| Weapon-skill share 0.6 | 71.6 | 63.5 | Same relics |
-| Blood Loss +8% | 62.1 | 56.3 | Same relics |
+| Default | 67.0 | 60.7 | |
+| Weapon-skill share 0.2 | 62.4 | 57.3 | Same relics |
+| Weapon-skill share 0.6 | 71.6 | 64.2 | Same relics |
+| Blood Loss +8% | 62.1 | 57.0 | Same relics |
 | Blood Loss +0% | 57.9 | 56.3 | Blood Loss drops out: Sealed takes R00185, Urn takes R00449 |
 
 ## Unknowns

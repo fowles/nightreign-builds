@@ -1,6 +1,6 @@
 # Duchess: Twinblade + Restage
 
-> Run 2026-11-17 with `scripts/duchess_twinblade.py`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights, curse, Dormant Power and vessel tables at the top of the script. Every vessel was searched with the six-slot cross search (top 80 relics per slot, best 2000 triples per side).
+> Run 2026-11-17 with `scripts/duchess_twinblade.py`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights, curse, Dormant Power and vessel tables at the top of the script. Every vessel was searched with the six-slot cross search (top 80 relics per slot, best 2000 triples per side). Re-checked 2026-11-28 on the new relic DB: both loadouts are unchanged; only the Decrepit Goblet row in the results table moved (71.6 → 71.5, new relic R02003).
 >
 > **Build as I read it:** Duchess starts with her dagger and switches to the first twinblade that drops, two-handing it for long multi-hit chains. Restage replays the last 3 s of hits at 50%, so a fast twinblade combo feeds it well. Dodging, plus the deep `Brief Invulnerability` on Restage, covers her low HP. The deep/standard `[Duchess] Improved Vigor and Strength, Reduced Mind` swap (Str +24) fixes her Str D for Str/Dex twinblades.
 >
@@ -36,7 +36,7 @@ Best rally-carrying loadout per vessel:
 | Duchess' Chalice | 74.3 | 8.0 | 56.0 | 9.8 | +0.5 | no |
 | Duchess' Chalice (swap required) | 74.1 | 18.2 | 52.4 | 4.5 | −1.0 | yes |
 | Forgotten Duchess' Goblet | 73.1 | 16.4 | 58.7 | 9.5 | −11.5 | no |
-| Decrepit Duchess' Goblet | 71.6 | 15.8 | 52.0 | 5.3 | −1.5 | no |
+| Decrepit Duchess' Goblet | 71.5 | 21.7 | 48.0 | 6.8 | −5.0 | no |
 | Sealed Duchess' Urn | 70.9 | 25.6 | 51.5 | 0.8 | −7.0 | yes |
 | Duchess' Urn | 70.6 | 13.4 | 56.4 | 0.8 | 0.0 | yes |
 | Duchess' Goblet | 69.8 | 22.5 | 53.7 | 9.5 | −15.9 | no |

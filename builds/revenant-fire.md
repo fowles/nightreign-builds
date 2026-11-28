@@ -1,6 +1,6 @@
 # Revenant: Fire Incantations
 
-> Run 2026-11-02 with `python3 -I scripts/revenant_incant.py --build {dragonfire,oflame} --min-focus 3`. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
+> Run 2026-11-02 with `python3 -I scripts/revenant_incant.py --build {dragonfire,oflame} --min-focus 3`; re-run 2026-11-28 on the new relic DB. R00242 and R00350 are gone, so the Dragonfire Urn and the Sealed Urn loadouts drop out: the Chalice is now the Dragonfire best, and O, Flame! rises to 40.4 with the new R02165. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
 >
 > **Requirements:** the matching spell relic, plus at least 3 copies of `Fire Attack Power Up` or the spell's school buff.
 >
@@ -8,7 +8,7 @@
 
 **Goal:** a spell relic puts a fire spell on the starting Finger Seal, so you have it from the first minute. wiki.gg says it changes the *secondary* incantation slot and only works on Revenant's initial Finger Seal.
 
-**Which spell:** Dragonfire scores a little higher, at 39.5 with no curses against 38.2 with 2 curses for O, Flame!. You own more O, Flame! relics (6 against 3), so it fits more vessels. Only one spell relic fits the slot, so a loadout with both takes a penalty.
+**Which spell:** O, Flame! now scores higher, at 40.4 with 3 curses (38.6 with 1) against 37.8 with 1 curse for Dragonfire. You also own more O, Flame! relics (6 against 2), so it fits more vessels. Only one spell relic fits the slot, so a loadout with both takes a penalty.
 
 | Model input | Dragonfire | O, Flame! | Note |
 |---|---|---|---|
@@ -19,28 +19,9 @@
 | Rally | 25% of the melee anchor | same | Guess. Spell triggers **unverified** |
 | Incoming mix / HP budget / ally factor | physical 0.6, elements 0.1 each / 3.0 / 0.5 × 2 | same | Guess |
 
-## Best: Dragonfire on Revenant's Urn (Normal B B Y / Deep B B Y)
+## Best Dragonfire: Revenant's Chalice (Normal B G W / Deep B Y G)
 
-**Score 39.5:** damage 14.6, sustain 18.8, utility 6.0, penalties 0.0. This is the starter vessel.
-
-| Slot | Relic | Effects (curse attached) |
-|---|---|---|
-| Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
-| Normal B | **R00797** Grand Drizzly Scene | [Scholar] Continuous damage inflicted on targets threaded by Ultimate Art *(wasted on Revenant)*; Partial HP Restoration upon Post-Damage Attacks; **Changes compatible armament's incantation to Dragonfire at start of expedition** |
-| Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
-| Deep B | **R00546** Deep Polished Drizzly Scene | Improved Damage Negation at Low HP; Improved Dragon Communion Incantations |
-| Deep B | **R00242** Deep Polished Drizzly Scene | Improved Dragon Communion Incantations; Fire Damage Negation Up |
-| Deep Y | **R01288** Deep Grand Luminous Scene | FP Restoration upon Halberd Attacks *(scored 0)*; Crimsonspill Crystal Tear in possession at start of expedition *(scored 0)*; Fire Attack Power Up +2 |
-
-- **Curses: 0.**
-- **Dormant Powers:** none.
-- **`unverified_effect` flags:** none.
-- **Rally:** R00797 (base).
-- **FP gap:** it has no FP effects at all. Expect to run dry first.
-
-## Alternative: Dragonfire on Revenant's Chalice (Normal B G W / Deep B Y G)
-
-**Score 37.8:** damage 18.6, sustain 6.1, utility 14.0, penalties −1.0. More damage and FP, far less sustain. Unlocks through Revenant Remembrance 2.
+**Score 37.8:** damage 18.6, sustain 6.1, utility 14.0, penalties −1.0. Lots of damage and FP, little sustain. Unlocks through Revenant Remembrance 2.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -56,9 +37,28 @@
 - **`unverified_effect` flags:** none.
 - **Rally:** R00797 (base).
 
+## Dragonfire alternative: Revenant's Urn (Normal B B Y / Deep B B Y)
+
+**Score 33.0:** damage 9.8, sustain 18.3, utility 6.0, penalties −1.0. The starter vessel, with three times the Chalice's sustain. The Sealed Revenant's Urn (34.7) and Soot-Covered Revenant's Urn (33.5) score a little higher, but the Sealed Urn carries 4 curses, including `Taking Damage Causes Rot Buildup` on R02165, and neither is a starter vessel.
+
+| Slot | Relic | Effects (curse attached) |
+|---|---|---|
+| Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
+| Normal B | **R00797** Grand Drizzly Scene | [Scholar] Continuous damage inflicted on targets threaded by Ultimate Art *(wasted on Revenant)*; Partial HP Restoration upon Post-Damage Attacks; **Changes compatible armament's incantation to Dragonfire at start of expedition** |
+| Normal Y | **R00808** Grand Luminous Scene | [Revenant] Power up while fighting alongside family; Starlight Shards in possession at start of expedition; Fire Attack Power Up |
+| Deep B | **R00546** Deep Polished Drizzly Scene | Improved Damage Negation at Low HP; Improved Dragon Communion Incantations |
+| Deep B | **R01969** Deep Polished Drizzly Scene | [Wylder] Character Skill inflicts Blood Loss *(wasted on Revenant)*; Fire Attack Power Up +3 *(curse: Repeated Evasions Lower Damage Negation)* |
+| Deep Y | **R00475** Deep Polished Luminous Scene | [Revenant] Increased Max FP upon Ability Activation; Defeating enemies fills more of the Art gauge |
+
+- **Curses: 1.** Repeated Evasions Lower Damage Negation only affects chained dodges.
+- **Dormant Powers:** none.
+- **`unverified_effect` flags:** none.
+- **Rally:** R00797 (base).
+- **No Night Invader buff:** R00808 holds the only yellow normal slot because the Urn needs its `Fire Attack Power Up` to reach 3 focus buffs. Swapping in R00156 scores 42.2 (hand-scored) but leaves only 2 focus buffs, so it falls outside this build's rule. If you'll accept that, it's the better loadout.
+
 ## O, Flame! on Decrepit Revenant's Goblet (Normal R R Y / Deep R R Y)
 
-**Score 38.2:** damage 15.3, sustain 11.0, utility 13.9, penalties −2.0. Costs 4 Sovereign Sigils. **Its normal slot colors are unverified:** wiki.gg says R R Y, and Fextralife's text says R R G. Check in game.
+**Score 40.4:** damage 14.8, sustain 15.8, utility 13.8, penalties −4.0. The highest-scoring fire loadout. Costs 4 Sovereign Sigils. **Its normal slot colors are unverified:** wiki.gg says R R Y, and Fextralife's text says R R G. Check in game.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -66,31 +66,32 @@
 | Normal R | **R00873** Grand Burning Scene | Improved Attack Power with 3+ Axes Equipped *(scored 0)*; Partial HP Restoration upon Post-Damage Attacks; **Changes compatible armament's incantation to O, Flame! at start of expedition** |
 | Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
 | Deep R | **R01263** Deep Grand Burning Scene | Max stamina increased for each great enemy defeated at a Great Encampment *(scored 0)*; Improved Giants' Flame Incantations; Improved Physical Damage Negation +1 *(curse: Reduced Strength and Intelligence)* |
-| Deep R | **R01250** Deep Grand Burning Scene | HP Restoration upon Spear Attacks *(scored 0)*; Improved Gravity Sorcery *(scored 0)*; Fire Attack Power Up +4 *(curse: Rot Buildup When Below Max HP)* |
+| Deep R | **R02165** Deep Grand Burning Scene | Fire Attack Power Up +3 *(curse: Reduced Intelligence and Dexterity)*; Improved Death Blight Resistance +1; Increased Maximum HP *(curse: Taking Damage Causes Rot Buildup)* |
 | Deep Y | **R00475** Deep Polished Luminous Scene | [Revenant] Increased Max FP upon Ability Activation; Defeating enemies fills more of the Art gauge |
 
-- **Curses: 2.** Reduced Strength and Intelligence is near-free. Rot Buildup When Below Max HP matters more here, because `Expend own HP` halves your HP on every Art.
+- **Curses: 3.** Reduced Strength and Intelligence and Reduced Intelligence and Dexterity are near-free on a Faith caster. **Taking Damage Causes Rot Buildup** is the real cost: every hit you take builds rot, and `Expend own HP` already halves your HP on every Art. At range it's survivable, but this is the curse type CLAUDE.md warns about.
 - **Dormant Powers:** none.
 - **`unverified_effect` flags:** none.
 - **Rally:** R00873 (base).
+- **Near tie without the on-hit curse (38.6):** swap R02165 for **R01937** Deep Polished Burning Scene (Improved Initial Standard Attack; Improved Giants' Flame Incantations). Damage 14.3, sustain 11.0, utility 13.8, penalties −0.5, and only 1 curse (Reduced Strength and Intelligence). Take this if rot buildup worries you. The previous pick (R01250 in that slot, 38.2) still works too.
 
-## O, Flame! alternative: Sealed Revenant's Urn (Normal Y B B / Deep G G R)
+## O, Flame! alternative: Soot-Covered Revenant's Urn (Normal R Y Y / Deep R Y Y)
 
-**Score 36.3:** damage 19.0, sustain 14.8, utility 6.0, penalties −3.5. Two `Fire Attack Power Up +4` make this the hardest-hitting O, Flame! loadout. Costs 4 Sovereign Sigils.
+**Score 36.7:** damage 17.6, sustain 8.0, utility 12.6, penalties −1.5. The second-best O, Flame! vessel: more damage than the Goblet from two Giants' Flame buffs, much less sustain.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
+| Normal R | **R00873** Grand Burning Scene | Improved Attack Power with 3+ Axes Equipped *(scored 0)*; Partial HP Restoration upon Post-Damage Attacks; **Changes compatible armament's incantation to O, Flame! at start of expedition** |
 | Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
-| Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
-| Normal B | **R00350** Polished Drizzly Scene | **Changes compatible armament's incantation to O, Flame! at start of expedition**; Faith +2 |
-| Deep G | **R01312** Deep Grand Tranquil Scene | Arcane increased for each great enemy defeated at a Ruin *(scored 0)*; Fire Attack Power Up +4 *(curse: Repeated Evasions Lower Damage Negation)*; Improved Sleep Resistance |
-| Deep G | **R00309** Deep Polished Tranquil Scene | Fire Attack Power Up +4 *(curse: Near Death Reduces Max HP)*; Improved Death Blight Resistance |
+| Normal Y | **R00808** Grand Luminous Scene | [Revenant] Power up while fighting alongside family; Starlight Shards in possession at start of expedition; Fire Attack Power Up |
 | Deep R | **R01263** Deep Grand Burning Scene | Max stamina increased for each great enemy defeated at a Great Encampment *(scored 0)*; Improved Giants' Flame Incantations; Improved Physical Damage Negation +1 *(curse: Reduced Strength and Intelligence)* |
+| Deep Y | **R00475** Deep Polished Luminous Scene | [Revenant] Increased Max FP upon Ability Activation; Defeating enemies fills more of the Art gauge |
+| Deep Y | **R00552** Deep Polished Luminous Scene | Madness in Vicinity Improves Attack Power +1 *(curse: Reduced Rune Acquisition)*; Improved Giants' Flame Incantations |
 
-- **Curses: 3.** Repeated Evasions Lower Damage Negation, Near Death Reduces Max HP and Reduced Strength and Intelligence (near-free).
+- **Curses: 2.** Reduced Strength and Intelligence (near-free) and Reduced Rune Acquisition.
 - **Dormant Powers:** none.
 - **`unverified_effect` flags:** none.
-- **Rally:** none. It's only worth 25% of the melee anchor on a caster, but you'll feel the loss if you lean on claws.
+- **Rally:** R00873 (base).
 
 ## Playing it
 

@@ -1,6 +1,6 @@
 # Raider: Fists (Dormant Power Helps Discover Fists)
 
-> Run 2026-11-01 with `scripts/raider_fists.py`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights and Dormant Power tables at the top of the script. Rules from CLAUDE.md:
+> Run 2026-11-01 with `scripts/raider_fists.py`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights and Dormant Power tables at the top of the script. Re-checked 2026-11-28 on the new relic DB: both loadouts are unchanged. Rules from CLAUDE.md:
 > - Attack buffs stack and multiply. Weapon-class buffs each cover only their class's share of damage.
 > - **Self-sustain is one effective-HP product:** eHP = (1 + max HP) × (1 + heals ÷ budget) ÷ damage taken.
 > - Damage and sustain share one scale: 0.4 points per 1% of total damage or of effective HP.
@@ -70,7 +70,7 @@ Utility (Art gauge, cooldowns), poise, stance-breaking and flat curse penalties 
 - **Dormant Powers:** one, **Fists** (R00594).
 - **`unverified_effect` flags:** none.
 - **Rally:** R00162 (+2).
-- **Fists Dormant Power swaps:** the Deep G slot is the only green Fists option you own. Swapping R00162 into Deep R and a red Fists relic into Deep W (R00253 grease buff / R00370 Reduced FP Consumption) drops R01860's Retaliate debuff, so it scores lower.
+- **Fists Dormant Power swaps:** the Deep G slot is the only green Fists option you own. Swapping R00162 into Deep R and a red Fists relic into Deep W (R00370 Reduced FP Consumption; R00253 is no longer owned as of the 2026-11-28 DB) drops R01860's Retaliate debuff, so it scores lower.
 - **Near-ties (within 0.6):** swap R00783 for **R00312** Polished Burning Scene (Taking attacks improves attack power; Vigor +3) or **R01314** Grand Burning Scene (Attack power increased for each evergaol prisoner defeated; Changes compatible armament's skill to Determination at start of expedition; Vigor +3), both 70.9. R00312 fits the theme best: fists keep you in the hits that keep it active.
 - **High-damage variant (71.3, 7 curses):** R00156 / R01119 / R01915 + R01287 / R01257 / R00128. It carries the standard-slot Fists Dormant Power (R01119, with Character Skill Cooldown Reduction +3) and three `Physical Attack Up` (+3, +4, +4), for damage 26.5. It brings `Lower Attack When Below Max HP` (bad for Raider) and `Reduced Vigor and Arcane`. Not recommended.
 

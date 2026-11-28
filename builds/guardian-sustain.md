@@ -1,6 +1,6 @@
 # Guardian: Sustain / Guard Counter / Art Regen
 
-> Re-run 2026-10-31 with `scripts/guardian_sustain.py` (weights, coverage and fight model at the top of the script). Rules from CLAUDE.md:
+> Re-run 2026-10-31 with `scripts/guardian_sustain.py` (weights, coverage and fight model at the top of the script). Re-checked 2026-11-28 on the new relic DB: both loadouts are unchanged; only the damage near-tie moved (R01386 is gone). Rules from CLAUDE.md:
 > - Attack buffs stack and multiply.
 > - **Self-sustain is one effective-HP product:** eHP = (1 + max HP) × (1 + heals ÷ budget) ÷ damage taken.
 > - Damage and sustain share one scale: 0.4 points per 1% of total damage or of effective HP.
@@ -67,7 +67,7 @@ Utility (Art gauge, cooldowns), poise, aggro and flat curse penalties are still 
 - **Trade-offs:**
   - Low damage (15.0) for a lot of sustain (74.9), with almost no curse cost.
   - **Near-tie (108.7, 2 near-free curses):** swap R00437 for **R00162** Deep Polished Burning Scene (Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation)*; Max HP increased for each great enemy defeated at a Great Church.) and R01755 for **R01318** Deep Grand Drizzly Scene (Successful guarding fills more of the Art gauge; Improved Frenzied Flame Incantations *(out of focus)*; Improved Affinity Damage Negation +1 *(curse: Reduced Dexterity and Faith)*). That trades the team negation for affinity negation and Great Church max HP.
-  - **Damage near-tie (108.7, 4 curses):** R00162 deep R plus **R01386** Deep Grand Drizzly Scene (Successful guarding fills more of the Art gauge +1 *(curse: Reduced Strength and Intelligence)*; Physical Attack Up +3 *(curse: Near Death Reduces Max HP)*; Improved Affinity Damage Negation +1 *(curse: Reduced Flask HP Restoration)*) in deep B. Damage 20.0, but it carries two real curses (Near Death Reduces Max HP, Reduced Flask HP Restoration).
+  - **Damage near-tie (108.3, 3 curses):** keep R00437 in deep R, put **R00306** Deep Polished Drizzly Scene (HP Recovery From Successful Guarding; Physical Attack Up +3 *(curse: All Resistances Down)*) in deep B and **R01201** Deep Grand Luminous Scene ([Guardian] Character Skill Boosts Damage Negation of Nearby Allies; Improved Flail Attack Power *(off-focus, scored 0)*; Improved Physical Damage Negation +1 *(curse: Near Death Reduces Max HP)*) in deep Y. Damage 20.0, but it carries two real curses (All Resistances Down, Near Death Reduces Max HP). (The previous damage near-tie used R01386, which is no longer in the inventory as of the 2026-11-28 DB.)
 
 ## Alternative: Forgotten Guardian's Goblet (Normal G B B / Deep R B W)
 

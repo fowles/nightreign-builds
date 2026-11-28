@@ -1,6 +1,6 @@
 # Guardian: Guard Tank (low-curse)
 
-> Re-run 2026-10-31 with `scripts/guardian_sustain.py --max-curses N`. It uses the same weights, coverage and fight model as [guardian-sustain.md](guardian-sustain.md), including the multiplicative self-sustain product: eHP = (1 + max HP) × (1 + heals ÷ budget) ÷ damage taken. The only difference is a cap on total curses per loadout. Character reference: [characters/guardian.md](../characters/guardian.md).
+> Re-run 2026-11-28 on the new relic DB with `scripts/guardian_sustain.py --max-curses N` (N = 0 and 1). It uses the same weights, coverage and fight model as [guardian-sustain.md](guardian-sustain.md), including the multiplicative self-sustain product: eHP = (1 + max HP) × (1 + heals ÷ budget) ÷ damage taken. The only difference is a cap on total curses per loadout. Character reference: [characters/guardian.md](../characters/guardian.md). Versus the previous version: the zero-curse Chalice and cap 1 are unchanged; R00394 is no longer owned, so the old zero-curse alternative (Forgotten Guardian's Goblet, 90.7) is gone and the Guardian's Urn (92.1) takes its place.
 >
 > **Search fix (this run):** triples are now shortlisted with and without rally separately. Before, rally-less triples (notably anything with **R00823** Dark Night of the Fathom) fell off the shortlist. Every row below went up. The uncapped best is now the Chalice at 109.4 with **one near-free curse** (Reduced Faith and Strength), so caps 1 and 2 reproduce the sustain build exactly. This file's remaining job is the **zero-curse** loadout.
 >
@@ -20,7 +20,7 @@ Best two vessels per curse cap:
 | Cap | Vessel | Total | Damage | Sustain | Utility | Penalties |
 |---|---|---|---|---|---|---|
 | 0 | Guardian's Chalice | 97.3 | 17.9 | 61.4 | 18.0 | 0.0 |
-| 0 | Forgotten Guardian's Goblet | 90.7 | 8.0 | 69.2 | 13.5 | 0.0 |
+| 0 | Guardian's Urn | 92.1 | 23.6 | 50.5 | 18.0 | 0.0 |
 | 1 | Guardian's Chalice | 109.4 | 15.0 | 74.9 | 21.0 | −1.5 |
 | 1 | Forgotten Guardian's Goblet | 101.9 | 16.5 | 74.9 | 12.0 | −1.5 |
 | 2 | *(same as cap 1)* | | | | | |
@@ -53,22 +53,24 @@ Utility (Art gauge, cooldowns), poise, aggro and flat curse penalties are still 
 - **Trade-offs:** 12.1 points below the 1-curse sustain build, almost all from base rally instead of +2.
 - **Runner-up (96.7):** swap R00318 for **R01755** Deep Grand Drizzly Scene ([Guardian] Character Skill Boosts Damage Negation of Nearby Allies; Defeating enemies fills more of the Art gauge; Improved Sleep Resistance +1 *(status resistance, scored 0)*). That trades Art charge on block for +12% negation for allies.
 
-## Alternative: Forgotten Guardian's Goblet, 0 curses (Normal G B B / Deep R B W)
+## Alternative: Guardian's Urn, 0 curses (Normal R Y Y / Deep R Y Y)
 
-**Score 90.7:** damage 8.0, sustain 69.2, utility 13.5, penalties 0.0.
+**Score 92.1:** damage 23.6, sustain 50.5, utility 18.0, penalties 0.0. Starter vessel, no unlock needed.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
-| Normal G | **R00788** Grand Tranquil Scene | [Guardian] Creates whirlwind when charging halberd attacks; Partial HP Restoration upon Post-Damage Attacks; Character Skill Cooldown Reduction +2 |
-| Normal B | **R01922** Witch's Brooch | [Guardian] Slowly restores nearby allies' HP while Art is active; [Guardian] Successful guards send out shockwaves while ability is active; Vigor +3 |
-| Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
-| Deep R | **R00394** Deep Polished Burning Scene | Successful guarding fills more of the Art gauge; Improved Affinity Damage Negation |
-| Deep B | **R01755** Deep Grand Drizzly Scene | [Guardian] Character Skill Boosts Damage Negation of Nearby Allies; Defeating enemies fills more of the Art gauge; Improved Sleep Resistance +1 *(status resistance, scored 0)* |
-| Deep W | **R00211** Deep Polished Luminous Scene (Yellow) | HP Recovery From Successful Guarding; HP Restoration upon Thrusting Counterattack |
+| Normal R | **R01908** Grand Burning Scene | [Guardian] Successful guards send out shockwaves while ability is active; Successful guarding fills more of the Art gauge; Endurance +3 *(stamina: worth 0)* |
+| Normal Y | **R00901** Grand Luminous Scene | [Guardian] Slowly restores nearby allies' HP while Art is active; Improved Attack Power with 3+ Reapers Equipped *(does nothing with a halberd)*; Partial HP Restoration upon Post-Damage Attacks |
+| Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
+| Deep R | **R01176** Deep Grand Burning Scene | [Guardian] Character Skill Boosts Damage Negation of Nearby Allies; Max HP Up with 3+ Medium Shields Equipped *(does nothing with a greatshield)*; Improved Guard Counters |
+| Deep Y | **R00211** Deep Polished Luminous Scene | HP Recovery From Successful Guarding; HP Restoration upon Thrusting Counterattack |
+| Deep Y | **R01966** Deep Polished Luminous Scene | Draw enemy attention while guarding *(aggro, hand-weighted)*; Improved Guard Counters |
 
 - **Curses: 0.** **Dormant Powers:** none. **`unverified_effect` flags:** none.
-- **Loop:** sustain-first. Heal on block, base rally (on a normal relic here), continuous and low-HP regen, Fathom's +10% max HP, affinity negation, and team negation from the whirlwind. Damage is low (8.0): no Night Invader and no Physical Attack Up.
-- **Trade-offs:** 6.6 points below the zero-curse Chalice, and it needs 4 Sovereign Sigils to unlock. Use it only if you don't have the Chalice.
+- **Rally:** yes, base tier on R00901 (a normal relic here).
+- **Loop:** guard-counter first. Each block heals, charges the Art gauge and (in Steel Guard) sends out a shockwave. Two copies of `Improved Guard Counters` stack and multiply on the counter, and Night Invader scales everything. The Guardian's two team effects are both here: ally regen during the Art and ally negation from the whirlwind. Base rally and thrust-counter healing cover the rest.
+- **Trade-offs:** 5.2 points below the zero-curse Chalice. It has more damage (23.6 vs 17.9) but no Dark Night of the Fathom, so no max HP and no passive regen (sustain 50.5 vs 61.4). Two filler effects are dead weight on this kit (3+ Reapers, 3+ Medium Shields). Use it only if you don't have the Chalice.
+- **Forgotten Guardian's Goblet (90.4)** is now third. The old 90.7 loadout used R00394, which you no longer own. The new one keeps R01922, R00823, R01755 and R00211 and adds **R00764** Grand Tranquil Scene (Successful guarding fills more of the Art gauge; Raised stamina recovery for nearby allies, but not for self *(stamina: worth 0)*; Physical Attack Up +1) in the green normal slot and **R00249** (from the Chalice loadout) in the red deep slot.
 
 ## Assumptions and unknowns
 
