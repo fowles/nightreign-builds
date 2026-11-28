@@ -9,6 +9,7 @@ This project is for designing **Elden Ring Nightreign** relic loadouts for **Dee
   - `reference/fixed-relics.json` lists every fixed-effect relic (remembrance, Nightlord, Small Jar Bazaar, Collector Signboard), compiled from eldenring.wiki.gg and cross-checked with Fextralife. The scanner uses it as vocabulary. `python -I scripts/check_fixed_relics.py <db>` checks a DB against it and exits 1 on a mismatch.
   - `scripts/audit_scan.py` re-reads a scan's `--debug-dir` crops a second way and lists every relic the two readings don't both confirm, with its crop, to check by eye.
   - The original Gemini scan had `FP` for `HP Restoration upon <weapon> Attacks` on 26 relics. Both versions exist in the game: HP has a red slot icon, FP a blue one, and the scanner checks the icon.
+  - `next_relic_id`: the number the next new relic gets (`R` + 5 digits). It's a high-water mark and never goes down. When pruning sold relics, delete their entries and leave this alone, so a sold relic's `relic_id` is never reused.
   - `relics[]`: each entry has `relic_id`, `status` (only use `active`), and `relic`:
     - `name`, `color` (Red/Blue/Yellow/Green), `kind` (`standard` | `deep`)
     - `effects[]`: `{text, curse}`. `curse` is null or the drawback attached to that specific effect.

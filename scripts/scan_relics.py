@@ -18,7 +18,9 @@ shows the selected relic's name and effects (each curse in blue under its effect
      `unverified_curse:`, `unverified_name:`, `unverified_color:`),
   4. writes a fresh DB in the mfk-relicdb.json schema, reusing the previous DB's relic_ids
      for relics with the same content (then near-same content, then same name at the same
-     moment of the same recording); other relics get ids after the previous maximum.
+     moment of the same recording); other relics get new ids from the previous DB's
+     `next_relic_id`, a high-water mark that never goes down, so the id of a relic that
+     was sold and deleted from the DB is never handed to another relic.
 
 Layout coordinates are for a 1280x714 recording; other sizes are scaled proportionally.
 Run with --debug-dir to see the panel crop read for every relic.
@@ -879,7 +881,7 @@ def same_relic(a, b):
 
 def assign_ids(new, prev_db, same_video=False):
     """Reuse previous relic_ids: exact content first, then fuzzy, then (same_video only)
-    same name at the same moment."""
+    same name at the same moment. Returns (ids, olds, next_relic_id)."""
     prev = [r for r in prev_db.get("relics", [])]
     by_key = defaultdict(list)
     for r in sorted(prev, key=lambda r: r["relic"].get("start_s", 0)):
@@ -911,15 +913,17 @@ def assign_ids(new, prev_db, same_video=False):
                         and abs(y.get("start_s", -9) - x["start_s"]) <= SAME_MOMENT_S):
                     olds[k] = left[x["name"]].pop(j)
                     break
+    # Deleted relics leave no trace in prev, so new ids start from the stored high-water
+    # mark, or past the highest id present if that is higher (a DB from before the mark).
     nums = [int(r["relic_id"][1:]) for r in prev if r["relic_id"][1:].isdigit()]
-    nxt = max(nums, default=0) + 1
+    nxt = max(prev_db.get("next_relic_id", 1), max(nums, default=0) + 1)
     for k in range(len(new)):
         if olds[k]:
             ids[k] = olds[k]["relic_id"]
         else:
             ids[k] = f"R{nxt:05d}"
             nxt += 1
-    return ids, olds
+    return ids, olds, nxt
 
 
 def main():
@@ -993,7 +997,7 @@ def main():
     relics = [x for x in relics if len(x["effects"]) >= args.min_effects]
 
     scan_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    ids, olds = assign_ids(relics, prev_db, args.same_video)
+    ids, olds, next_relic_id = assign_ids(relics, prev_db, args.same_video)
     # A flagged reading of a relic the previous DB has: its text there is better than a
     # garbled read ("Staring dimament inflicts poiyan" for "Starting armament inflicts poison").
     words = vocab.words()
@@ -1035,6 +1039,7 @@ def main():
     reused = sum(1 for o in olds if o)
     db = {
         "version": 1,
+        "next_relic_id": next_relic_id,
         "relics": out,
         "scans": [{
             "scan_id": scan_id,
