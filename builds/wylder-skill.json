@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "name": "wylder-skill",
+  "nightfarer": "Wylder",
+  "writeup": "wylder-skill.md",
+  "runs": [
+    {
+      "variant": "default",
+      "script": "scripts/wylder_skill.py",
+      "args": [],
+      "generated_at": "2026-11-28T22:48:08Z",
+      "relic_scan": "20261128T193306Z"
+    }
+  ],
+  "loadouts": [
+    {
+      "variant": "default",
+      "vessel": "Sealed Wylder's Urn",
+      "rank": 1,
+      "normal_colors": "BRR",
+      "deep_colors": "GYY",
+      "normal": [
+        "R00805",
+        "R01921",
+        "R00926"
+      ],
+      "deep": [
+        "R01257",
+        "R00128",
+        "R00292"
+      ],
+      "score": {
+        "damage": 40.44,
+        "sustain": 36.93,
+        "utility": 6.5,
+        "penalties": -16.85,
+        "total": 67.03
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Wylder's Urn",
+      "rank": 1,
+      "normal_colors": "RRB",
+      "deep_colors": "RRB",
+      "normal": [
+        "R01921",
+        "R00926",
+        "R00805"
+      ],
+      "deep": [
+        "R00162",
+        "R00851",
+        "R02047"
+      ],
+      "score": {
+        "damage": 20.69,
+        "sustain": 37.05,
+        "utility": 6.5,
+        "penalties": -3.5,
+        "total": 60.74
+      }
+    }
+  ]
+}

@@ -1,0 +1,873 @@
+// Nightreign Build Workshop: browse build files, swap relics, save loadouts.
+"use strict";
+
+const RALLY = "Partial HP Restoration upon Post-Damage Attacks";
+const COLOR_NAMES = { R: "Red", G: "Green", B: "Blue", Y: "Yellow", W: "White" };
+const SIDES = ["normal", "deep"];
+const SIDE_KIND = { normal: "standard", deep: "deep" };
+const PAGE = 120;
+
+const S = {
+  relics: [],
+  byId: new Map(),
+  builds: [],
+  loadouts: new Map(), // loadout id -> {build, lo}
+  usage: new Map(), // relic id -> [loadout ids]
+  vessels: new Map(), // nightfarer -> [vessel]
+  nightfarers: [],
+  drafts: new Map(), // loadout id -> editor state
+  cur: null, // editor state
+  slot: null, // {side, i} being picked
+  picker: {
+    q: "", tags: "hide-others", maxCurses: "any", hideDormant: false, hideUnverified: false,
+    hideUsed: true, anyColor: false, sort: "new", limit: PAGE,
+  },
+  relicView: { q: "", color: "", kind: "", tags: "all", maxCurses: "any", sort: "id", limit: PAGE, nightfarer: "" },
+};
+
+// ------------------------------------------------------------------ utils
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    ...opts,
+    headers: opts.body ? { "Content-Type": "application/json" } : undefined,
+  });
+  const ctype = res.headers.get("Content-Type") || "";
+  const body = ctype.includes("json") ? await res.json() : await res.text();
+  if (!res.ok) {
+    const err = new Error(body && body.error ? body.error : res.statusText);
+    err.status = res.status;
+    throw err;
+  }
+  return body;
+}
+
+function toast(msg, kind = "") {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.className = kind;
+  t.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (t.hidden = true), 3500);
+}
+
+const fits = (slotColor, relic) => slotColor === "W" || relic.color === slotColor;
+const fmt = (x) => (x == null ? "—" : (Math.round(x * 10) / 10).toFixed(1));
+
+// ------------------------------------------------------------------ loading
+
+async function loadAll() {
+  const [relics, builds, nightfarers] = await Promise.all([
+    api("/api/relics"), api("/api/builds"), api("/api/nightfarers"),
+  ]);
+  S.relics = relics;
+  S.byId = new Map(relics.map((r) => [r.id, r]));
+  S.nightfarers = nightfarers;
+  setBuilds(builds);
+}
+
+function setBuilds(builds) {
+  S.builds = builds;
+  S.loadouts = new Map();
+  S.usage = new Map();
+  for (const b of builds) {
+    for (const lo of b.loadouts) {
+      S.loadouts.set(lo.id, { build: b, lo });
+      for (const rid of [...lo.normal, ...lo.deep]) {
+        if (!rid) continue;
+        if (!S.usage.has(rid)) S.usage.set(rid, []);
+        S.usage.get(rid).push(lo.id);
+      }
+    }
+  }
+}
+
+async function vesselsFor(nf) {
+  if (!S.vessels.has(nf)) S.vessels.set(nf, await api(`/api/vessels/${encodeURIComponent(nf)}`));
+  return S.vessels.get(nf);
+}
+
+// ------------------------------------------------------------------ sidebar
+
+function loadoutLabel(lo) {
+  const total = lo.score ? fmt(lo.score.total) : "";
+  return `${esc(lo.vessel || "No vessel")}${total ? ` <span class="num">${total}</span>` : ""}`;
+}
+
+function renderSidebar() {
+  const f = $("#build-filter").value.trim().toLowerCase();
+  const groups = new Map();
+  for (const b of S.builds) {
+    const key = b.source === "saved" ? "Saved" : b.nightfarer || "Other";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(b);
+  }
+  const order = ["Saved", ...S.nightfarers, "Other"];
+  const active = S.cur && S.cur.loadoutId;
+  let html = "";
+  for (const key of order) {
+    const bs = (groups.get(key) || []).filter((b) => {
+      if (!f) return true;
+      const hay = [b.name, b.nightfarer, ...b.loadouts.map((l) => `${l.vessel} ${l.variant}`)].join(" ").toLowerCase();
+      return hay.includes(f);
+    });
+    if (!bs.length) continue;
+    html += `<section><h2>${esc(key)}</h2>`;
+    for (const b of bs) {
+      const open = f || b.loadouts.some((l) => l.id === active);
+      html += `<details${open ? " open" : ""}><summary>${esc(b.name)}${b.source === "saved" ? ` <span class="muted">${esc(b.nightfarer)}</span>` : ""}</summary><ul>`;
+      let variant;
+      for (const lo of b.loadouts) {
+        if (lo.variant !== variant && b.loadouts.some((l) => l.variant !== b.loadouts[0].variant)) {
+          html += `<li class="variant">${esc(lo.variant ?? "")}</li>`;
+        }
+        variant = lo.variant;
+        const dirty = S.drafts.has(lo.id) && isDirty(S.drafts.get(lo.id));
+        html += `<li><a href="#/l/${encodeURIComponent(lo.id)}" class="${lo.id === active ? "active" : ""}">${loadoutLabel(lo)}${dirty ? ' <span class="dirty" title="unsaved changes">●</span>' : ""}</a></li>`;
+      }
+      if (b.writeup) html += `<li><a class="writeup-link" href="#/writeup/${esc(b.writeup.replace(/\.md$/, ""))}">Writeup</a></li>`;
+      html += "</ul></details>";
+    }
+    html += "</section>";
+  }
+  $("#build-list").innerHTML = html || '<p class="muted">No builds match.</p>';
+}
+
+// ------------------------------------------------------------------ editor state
+
+function editorFromLoadout(id) {
+  if (S.drafts.has(id)) return S.drafts.get(id);
+  const hit = S.loadouts.get(id);
+  if (!hit) return null;
+  const { build, lo } = hit;
+  const st = {
+    loadoutId: id,
+    buildId: build.id,
+    source: build.source,
+    buildName: build.name,
+    variant: lo.variant,
+    writeup: build.writeup,
+    nightfarer: build.nightfarer,
+    vessel: lo.vessel,
+    normal_colors: lo.normal_colors,
+    deep_colors: lo.deep_colors,
+    normal: [...lo.normal],
+    deep: [...lo.deep],
+    score: lo.score,
+    notes: build.notes || "",
+    based_on: build.based_on || { build: build.name, loadout: id },
+    original: { vessel: lo.vessel, normal: [...lo.normal], deep: [...lo.deep] },
+    saveName: build.source === "saved" ? build.name : "",
+  };
+  S.drafts.set(id, st);
+  return st;
+}
+
+function blankEditor(nf) {
+  const id = `new:${nf}`;
+  if (S.drafts.has(id)) return S.drafts.get(id);
+  const st = {
+    loadoutId: id, buildId: null, source: "new", buildName: `New ${nf} build`, variant: null, writeup: null,
+    nightfarer: nf, vessel: null, normal_colors: "WWW", deep_colors: "WWW",
+    normal: [null, null, null], deep: [null, null, null], score: null, notes: "", based_on: null,
+    original: { vessel: null, normal: [null, null, null], deep: [null, null, null] }, saveName: "",
+  };
+  S.drafts.set(id, st);
+  return st;
+}
+
+function isDirty(st) {
+  return st.vessel !== st.original.vessel ||
+    SIDES.some((s) => st[s].some((rid, i) => rid !== st.original[s][i]));
+}
+
+function changedSlot(st, side, i) {
+  return st[side][i] !== st.original[side][i];
+}
+
+function loadoutRelics(st, except) {
+  const out = [];
+  for (const side of SIDES) {
+    st[side].forEach((rid, i) => {
+      if (rid && !(except && except.side === side && except.i === i)) out.push({ side, i, relic: S.byId.get(rid) || null, rid });
+    });
+  }
+  return out;
+}
+
+/** family -> [slot labels] for every relic in the loadout, optionally skipping one slot. */
+function familyMap(st, except) {
+  const m = new Map();
+  for (const { side, i, relic } of loadoutRelics(st, except)) {
+    if (!relic) continue;
+    for (const e of relic.effects) {
+      if (!m.has(e.family)) m.set(e.family, []);
+      m.get(e.family).push(slotLabel(st, side, i));
+    }
+  }
+  return m;
+}
+
+function slotLabel(st, side, i) {
+  return `${side === "normal" ? "Normal" : "Deep"} ${st[side + "_colors"][i]}`;
+}
+
+/** Re-seat relics after a vessel change: keep each relic in a slot that still fits it. */
+function reseat(st, normalColors, deepColors) {
+  const dropped = [];
+  const next = { normal_colors: normalColors, deep_colors: deepColors };
+  for (const side of SIDES) {
+    const colors = next[side + "_colors"];
+    const slots = [null, null, null];
+    const relics = st[side].filter(Boolean).map((rid) => S.byId.get(rid) || { id: rid, color: "?" });
+    // Exact color first, then white slots.
+    for (const pass of ["exact", "white"]) {
+      for (const r of [...relics]) {
+        const i = [0, 1, 2].find((k) => !slots[k] && (pass === "exact" ? colors[k] === r.color : colors[k] === "W"));
+        if (i !== undefined) {
+          slots[i] = r.id;
+          relics.splice(relics.indexOf(r), 1);
+        }
+      }
+    }
+    dropped.push(...relics.map((r) => r.id));
+    next[side] = slots;
+  }
+  Object.assign(st, next);
+  return dropped;
+}
+
+// ------------------------------------------------------------------ relic rendering
+
+function effectHtml(e, ctx, slotLabelSelf) {
+  const cls = ["effect"];
+  const badges = [];
+  if (e.tag && ctx.nightfarer && e.tag !== ctx.nightfarer) {
+    cls.push("wasted");
+    badges.push(`<span class="badge wasted" title="tagged for ${esc(e.tag)}; wasted on ${esc(ctx.nightfarer)}">${esc(e.tag)} only</span>`);
+  }
+  if (e.dormant) badges.push(`<span class="badge dormant" title="changes weapon drops">Dormant</span>`);
+  if (ctx.unverified && ctx.unverified.includes(e.text)) badges.push(`<span class="badge unverified" title="scanner wasn't sure of this text">unverified</span>`);
+  if (e.family === RALLY) badges.push(`<span class="badge rally">rally</span>`);
+  const dupes = ctx.families && ctx.families.get(e.family);
+  if (dupes && dupes.length) {
+    badges.push(`<span class="badge dup" title="also on ${esc(dupes.join(", "))}">also ${esc(dupes.join(", "))}</span>`);
+  }
+  const curse = e.curse ? `<div class="curse" title="curse attached to this effect">⚠ ${esc(e.curse)}</div>` : "";
+  return `<li class="${cls.join(" ")}"><span class="etext" data-family="${esc(e.family)}" title="find relics with this effect">${esc(e.text)}</span>${badges.join("")}${curse}</li>`;
+}
+
+function relicHtml(r, ctx = {}) {
+  if (!r) return `<div class="relic missing">Relic not in the DB</div>`;
+  const curses = r.effects.filter((e) => e.curse).length;
+  const used = S.usage.get(r.id) || [];
+  return `
+    <div class="relic">
+      <div class="relic-head">
+        <span class="chip c-${r.color}" title="${COLOR_NAMES[r.color]}"></span>
+        <span class="rid" data-rid="${r.id}">${r.id}</span>
+        <span class="rname">${esc(r.name)}</span>
+        ${r.kind === "deep" ? '<span class="badge kind">deep</span>' : ""}
+        ${curses ? `<span class="badge cursecount">${curses} curse${curses > 1 ? "s" : ""}</span>` : ""}
+        ${ctx.showUsage && used.length ? `<span class="badge usage" title="${esc(used.join(", "))}">in ${used.length} loadout${used.length > 1 ? "s" : ""}</span>` : ""}
+      </div>
+      <ul class="effects">${r.effects.map((e) => effectHtml(e, { ...ctx, unverified: r.unverified })).join("")}</ul>
+    </div>`;
+}
+
+// ------------------------------------------------------------------ editor view
+
+async function showEditor(st) {
+  S.cur = st;
+  const vessels = st.nightfarer ? await vesselsFor(st.nightfarer) : [];
+  renderEditor(vessels);
+  renderSidebar();
+}
+
+function summaryHtml(st) {
+  const items = loadoutRelics(st);
+  const relics = items.map((x) => x.relic).filter(Boolean);
+  const curses = [];
+  const dormant = [];
+  const unverified = [];
+  const wasted = [];
+  let rally = false;
+  for (const { side, i, relic } of items) {
+    if (!relic) continue;
+    for (const e of relic.effects) {
+      if (e.curse) curses.push(e.curse);
+      if (e.dormant) dormant.push(e.dormant);
+      if (e.family === RALLY) rally = true;
+      if (e.tag && e.tag !== st.nightfarer) wasted.push(e.text);
+    }
+    for (const u of relic.unverified) unverified.push(`${relic.id}: ${u}`);
+  }
+  const counts = {};
+  curses.forEach((c) => (counts[c] = (counts[c] || 0) + 1));
+  const repeated = Object.entries(counts).filter(([, n]) => n > 1);
+  const empty = SIDES.reduce((n, s) => n + st[s].filter((x) => !x).length, 0);
+  const dirty = isDirty(st);
+  const sc = st.score;
+  const scoreHtml = sc
+    ? `<div class="score${dirty ? " stale" : ""}" title="${dirty ? "from the script run; edits are not re-scored yet" : "from the script run"}">
+         <span class="total">${fmt(sc.total)}</span>
+         <span>damage ${fmt(sc.damage)}</span><span>sustain ${fmt(sc.sustain)}</span>
+         <span>utility ${fmt(sc.utility)}</span><span>penalties ${fmt(sc.penalties)}</span>
+         ${dirty ? '<span class="muted">(script score, before your edits)</span>' : ""}
+       </div>`
+    : `<div class="score muted">Not scored yet.</div>`;
+  return `
+    ${scoreHtml}
+    <div class="facts">
+      <span class="fact ${rally ? "ok" : "warn"}">${rally ? "Rally ✓" : "No rally"}</span>
+      <span class="fact ${curses.length ? "" : "ok"}" title="${esc(curses.join("\n"))}">Curses: ${curses.length}</span>
+      ${repeated.length ? `<span class="fact warn" title="same curse more than once">Repeated: ${esc(repeated.map(([c, n]) => `${c} ×${n}`).join(", "))}</span>` : ""}
+      <span class="fact ${dormant.length ? "warn" : "ok"}">Dormant: ${dormant.length ? esc(dormant.join(", ")) : "none"}</span>
+      ${dormant.length > 1 ? '<span class="fact warn">Several Dormant Powers dilute each other</span>' : ""}
+      <span class="fact ${unverified.length ? "warn" : "ok"}" title="${esc(unverified.join("\n"))}">Unverified: ${unverified.length}</span>
+      ${wasted.length ? `<span class="fact" title="${esc(wasted.join("\n"))}">Wasted tags: ${wasted.length}</span>` : ""}
+      ${empty ? `<span class="fact warn">Empty slots: ${empty}</span>` : ""}
+      <span class="fact">${relics.length} relics</span>
+    </div>`;
+}
+
+function renderEditor(vessels) {
+  const st = S.cur;
+  const dirty = isDirty(st);
+  const vesselOpts = vessels
+    .map((v) => `<option value="${esc(v.name)}"${v.name === st.vessel ? " selected" : ""}>${esc(v.name)} — ${v.normal.split("").join(" ")} / ${v.deep.split("").join(" ")}${v.unverified ? " (unverified colors)" : ""}</option>`)
+    .join("");
+  const knownVessel = vessels.some((v) => v.name === st.vessel);
+  const slotCards = (side) =>
+    st[side].map((rid, i) => {
+      const color = st[side + "_colors"][i];
+      const picking = S.slot && S.slot.side === side && S.slot.i === i;
+      const relic = rid ? S.byId.get(rid) : null;
+      const families = familyMap(st, { side, i });
+      const orig = st.original[side][i];
+      return `
+        <div class="slot${picking ? " picking" : ""}${changedSlot(st, side, i) ? " changed" : ""}" data-side="${side}" data-i="${i}">
+          <div class="slot-head">
+            <span class="chip c-${color}"></span><span>${slotLabel(st, side, i)}</span>
+            <span class="spacer"></span>
+            ${changedSlot(st, side, i) ? `<button class="link revert-slot" title="put back ${esc(orig || "empty")}">undo</button>` : ""}
+            ${rid ? '<button class="link clear-slot" title="empty this slot">clear</button>' : ""}
+            <button class="pick">${rid ? "Swap" : "Choose"}</button>
+          </div>
+          ${rid ? relicHtml(relic, { nightfarer: st.nightfarer, families }) : '<div class="empty">Empty slot</div>'}
+          ${changedSlot(st, side, i) && orig ? `<div class="was">was ${esc(orig)} ${esc(S.byId.get(orig)?.name || "")}</div>` : ""}
+        </div>`;
+    }).join("");
+
+  $("#main").innerHTML = `
+    <div class="editor">
+      <header class="ed-head">
+        <div>
+          <h2>${esc(st.buildName)}${st.variant ? ` <span class="variant-tag">${esc(st.variant)}</span>` : ""}</h2>
+          <div class="muted">
+            ${esc(st.nightfarer || "")}
+            ${st.writeup ? ` · <a href="#/writeup/${esc(st.writeup.replace(/\.md$/, ""))}">writeup</a>` : ""}
+            ${st.source === "saved" && st.based_on ? ` · based on ${esc(st.based_on.build || "")}` : ""}
+          </div>
+        </div>
+        <div class="ed-actions">
+          <label>Vessel <select id="vessel">${knownVessel ? "" : `<option value="">${esc(st.vessel || "choose a vessel")}</option>`}${vesselOpts}</select></label>
+          <input id="save-name" placeholder="Save as…" value="${esc(st.saveName)}">
+          <button id="save" class="primary">Save</button>
+          ${dirty ? '<button id="revert">Revert all</button>' : ""}
+          ${st.source === "saved" ? '<button id="delete" class="danger">Delete</button>' : ""}
+        </div>
+      </header>
+      ${summaryHtml(st)}
+      <h3>Normal slots</h3>
+      <div class="slots">${slotCards("normal")}</div>
+      <h3>Deep slots</h3>
+      <div class="slots">${slotCards("deep")}</div>
+      <h3>Notes</h3>
+      <textarea id="notes" rows="3" placeholder="Notes saved with the build">${esc(st.notes)}</textarea>
+    </div>`;
+
+  $("#vessel").onchange = async (ev) => {
+    const v = vessels.find((x) => x.name === ev.target.value);
+    if (!v) return;
+    const dropped = reseat(st, v.normal, v.deep);
+    st.vessel = v.name;
+    if (dropped.length) toast(`Didn't fit the new vessel: ${dropped.join(", ")}`, "warn");
+    if (S.slot) closePicker();
+    showEditor(st);
+  };
+  $("#save-name").oninput = (ev) => (st.saveName = ev.target.value);
+  $("#notes").oninput = (ev) => (st.notes = ev.target.value);
+  $("#save").onclick = () => saveCurrent();
+  if ($("#revert")) $("#revert").onclick = () => {
+    st.vessel = st.original.vessel;
+    const v = vessels.find((x) => x.name === st.vessel);
+    if (v) { st.normal_colors = v.normal; st.deep_colors = v.deep; }
+    SIDES.forEach((s) => (st[s] = [...st.original[s]]));
+    showEditor(st);
+    if (S.slot) renderPicker();
+  };
+  if ($("#delete")) $("#delete").onclick = () => deleteCurrent();
+
+  for (const el of document.querySelectorAll(".slot")) {
+    const side = el.dataset.side;
+    const i = +el.dataset.i;
+    el.querySelector(".pick").onclick = () => openPicker(side, i);
+    const clear = el.querySelector(".clear-slot");
+    if (clear) clear.onclick = () => { st[side][i] = null; showEditor(st); if (S.slot) renderPicker(); };
+    const rev = el.querySelector(".revert-slot");
+    if (rev) rev.onclick = () => { st[side][i] = st.original[side][i]; showEditor(st); if (S.slot) renderPicker(); };
+    for (const t of el.querySelectorAll(".etext")) {
+      t.onclick = () => {
+        openPicker(side, i, `e:"${t.dataset.family}"`);
+      };
+    }
+  }
+}
+
+async function saveCurrent() {
+  const st = S.cur;
+  const name = (st.saveName || "").trim();
+  if (!name) {
+    toast("Give the build a name first.", "warn");
+    $("#save-name").focus();
+    return;
+  }
+  const body = {
+    name,
+    nightfarer: st.nightfarer,
+    notes: st.notes,
+    based_on: st.based_on,
+    loadout: {
+      vessel: st.vessel, normal_colors: st.normal_colors, deep_colors: st.deep_colors,
+      normal: st.normal, deep: st.deep,
+    },
+  };
+  const post = (overwrite) => api(`/api/saved${overwrite ? "?overwrite=1" : ""}`, { method: "POST", body: JSON.stringify(body) });
+  let res;
+  try {
+    res = await post(false);
+  } catch (err) {
+    if (err.status !== 409) return toast(err.message, "error");
+    if (!confirm(`${err.message}. Overwrite it?`)) return;
+    try { res = await post(true); } catch (err2) { return toast(err2.message, "error"); }
+  }
+  S.drafts.delete(st.loadoutId);
+  const newId = `${res.id}#0`;
+  S.drafts.delete(newId);
+  setBuilds(await api("/api/builds"));
+  toast(`Saved as ${res.id.replace(/^saved:/, "")}`, "ok");
+  if (location.hash === `#/l/${encodeURIComponent(newId)}`) route();
+  else location.hash = `#/l/${encodeURIComponent(newId)}`;
+}
+
+async function deleteCurrent() {
+  const st = S.cur;
+  const slug = st.buildId.replace(/^saved:/, "");
+  if (!confirm(`Delete the saved build "${st.buildName}" (builds/saved/${slug}.json)? This can't be undone.`)) return;
+  try {
+    await api(`/api/saved/${encodeURIComponent(slug)}`, { method: "DELETE" });
+  } catch (err) {
+    return toast(err.message, "error");
+  }
+  S.drafts.delete(st.loadoutId);
+  setBuilds(await api("/api/builds"));
+  toast("Deleted.", "ok");
+  location.hash = "#/";
+}
+
+// ------------------------------------------------------------------ query language
+//
+// Words must all match (case-insensitive) somewhere on the relic. "quoted phrases"
+// match as a unit, and a leading - excludes. Field prefixes narrow the match:
+//   e: effect text   c: curse   n: name   tag: character tag   dormant: Dormant weapon
+//   id: relic id     color: R/G/B/Y     has: curse | dormant | unverified | tag | rally
+
+function parseQuery(q) {
+  const out = [];
+  const re = /(-?)(?:(\w+):)?("([^"]*)"?|\S+)/g;
+  let m;
+  while ((m = re.exec(q))) {
+    const term = (m[4] !== undefined ? m[4] : m[3]).toLowerCase();
+    if (!term && !m[2]) continue;
+    out.push({ neg: m[1] === "-", field: (m[2] || "").toLowerCase(), term });
+  }
+  return out;
+}
+
+const FIELD = { e: "effect", effect: "effect", c: "curse", curse: "curse", n: "name", name: "name" };
+
+function termMatches(r, { field, term }) {
+  const f = FIELD[field] || field;
+  switch (f) {
+    case "effect": return r.effects.some((e) => e.text.toLowerCase().includes(term));
+    case "curse": return r.effects.some((e) => e.curse && e.curse.toLowerCase().includes(term));
+    case "name": return r.name.toLowerCase().includes(term);
+    case "tag": return r.effects.some((e) => e.tag && e.tag.toLowerCase().includes(term));
+    case "dormant": return r.effects.some((e) => e.dormant && (term === "any" || e.dormant.toLowerCase().includes(term)));
+    case "id": return r.id.toLowerCase().includes(term);
+    case "color": return r.color.toLowerCase() === term[0];
+    case "has":
+      if (term.startsWith("curse")) return r.effects.some((e) => e.curse);
+      if (term.startsWith("dormant")) return r.effects.some((e) => e.dormant);
+      if (term.startsWith("unverified")) return r.unverified.length > 0;
+      if (term.startsWith("tag")) return r.effects.some((e) => e.tag);
+      if (term.startsWith("rally")) return r.effects.some((e) => e.family === RALLY);
+      return false;
+    default: {
+      if (!field && term === "rally") return r.effects.some((e) => e.family === RALLY);
+      const hay = haystack(r);
+      return hay.includes(field ? `${field}:${term}` : term);
+    }
+  }
+}
+
+const HAY = new WeakMap();
+function haystack(r) {
+  if (!HAY.has(r)) {
+    HAY.set(r, [r.id, r.name, ...r.effects.flatMap((e) => [e.text, e.curse || ""])].join(" | ").toLowerCase());
+  }
+  return HAY.get(r);
+}
+
+function matchesQuery(r, terms) {
+  return terms.every((t) => termMatches(r, t) !== t.neg);
+}
+
+function passesCommon(r, opts, nightfarer) {
+  const tags = r.effects.filter((e) => e.tag).map((e) => e.tag);
+  if (opts.tags === "hide-others" && nightfarer && tags.some((t) => t !== nightfarer)) return false;
+  if (opts.tags === "only-mine" && !(nightfarer && tags.includes(nightfarer))) return false;
+  if (opts.tags === "untagged" && tags.length) return false;
+  if (opts.maxCurses !== "any" && r.effects.filter((e) => e.curse).length > +opts.maxCurses) return false;
+  if (opts.hideDormant && r.effects.some((e) => e.dormant)) return false;
+  if (opts.hideUnverified && r.unverified.length) return false;
+  return true;
+}
+
+// ------------------------------------------------------------------ picker
+
+function openPicker(side, i, query) {
+  S.slot = { side, i };
+  S.picker.limit = PAGE;
+  if (query !== undefined) S.picker.q = query;
+  $("#picker").hidden = false;
+  document.body.classList.add("picking");
+  renderEditor(S.vessels.get(S.cur.nightfarer) || []);
+  renderPicker();
+  $("#picker-q").focus();
+}
+
+function closePicker() {
+  S.slot = null;
+  $("#picker").hidden = true;
+  document.body.classList.remove("picking");
+  if (S.cur) renderEditor(S.vessels.get(S.cur.nightfarer) || []);
+}
+
+function candidates() {
+  const st = S.cur;
+  const { side, i } = S.slot;
+  const p = S.picker;
+  const color = st[side + "_colors"][i];
+  const used = new Set(loadoutRelics(st, S.slot).map((x) => x.rid));
+  const families = familyMap(st, S.slot);
+  const terms = parseQuery(p.q);
+  const out = [];
+  for (const r of S.relics) {
+    if (r.kind !== SIDE_KIND[side]) continue;
+    if (!p.anyColor && !fits(color, r)) continue;
+    if (p.hideUsed && used.has(r.id)) continue;
+    if (r.id === st[side][i]) continue;
+    if (!passesCommon(r, p, st.nightfarer)) continue;
+    if (!matchesQuery(r, terms)) continue;
+    const fresh = r.effects.filter((e) => !families.has(e.family) && !(e.tag && e.tag !== st.nightfarer) && !e.dormant).length;
+    const curses = r.effects.filter((e) => e.curse).length;
+    out.push({ r, fresh, curses, families });
+  }
+  const sorts = {
+    new: (a, b) => b.fresh - a.fresh || a.curses - b.curses || a.r.id.localeCompare(b.r.id),
+    curses: (a, b) => a.curses - b.curses || b.fresh - a.fresh || a.r.id.localeCompare(b.r.id),
+    effects: (a, b) => b.r.effects.length - a.r.effects.length || a.curses - b.curses,
+    id: (a, b) => a.r.id.localeCompare(b.r.id),
+  };
+  out.sort(sorts[p.sort] || sorts.new);
+  return out;
+}
+
+function filterControls(p, nightfarer, extra = "") {
+  const opt = (v, label, cur) => `<option value="${v}"${String(cur) === String(v) ? " selected" : ""}>${label}</option>`;
+  return `
+    <input id="picker-q" type="search" value="${esc(p.q)}" placeholder='Search: words, "phrases", -exclude, e: c: tag: has:curse' autocomplete="off">
+    <div class="controls">
+      ${extra}
+      <label>Tags <select data-k="tags">
+        ${opt("all", "show all", p.tags)}
+        ${nightfarer ? opt("hide-others", "hide other characters'", p.tags) : ""}
+        ${nightfarer ? opt("only-mine", `only ${esc(nightfarer)}`, p.tags) : ""}
+        ${opt("untagged", "untagged only", p.tags)}
+      </select></label>
+      <label>Max curses <select data-k="maxCurses">
+        ${["any", 0, 1, 2, 3].map((v) => opt(v, v, p.maxCurses)).join("")}
+      </select></label>
+      <label><input type="checkbox" data-k="hideDormant"${p.hideDormant ? " checked" : ""}> hide Dormant</label>
+      <label><input type="checkbox" data-k="hideUnverified"${p.hideUnverified ? " checked" : ""}> hide unverified</label>
+    </div>`;
+}
+
+function bindControls(root, state, rerender) {
+  const q = $("#picker-q", root);
+  q.oninput = () => { state.q = q.value; state.limit = PAGE; rerender(true); };
+  for (const el of root.querySelectorAll("[data-k]")) {
+    el.onchange = () => {
+      state[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value;
+      state.limit = PAGE;
+      rerender(false);
+    };
+  }
+}
+
+function renderPicker(keepFocus = false) {
+  const st = S.cur;
+  if (!S.slot || !st) return;
+  const { side, i } = S.slot;
+  const p = S.picker;
+  const list = candidates();
+  const color = st[side + "_colors"][i];
+  const extra = `
+    <label><input type="checkbox" data-k="hideUsed"${p.hideUsed ? " checked" : ""}> hide relics in loadout</label>
+    <label><input type="checkbox" data-k="anyColor"${p.anyColor ? " checked" : ""}> ignore slot color</label>
+    <label>Sort <select data-k="sort">
+      <option value="new"${p.sort === "new" ? " selected" : ""}>most new effects</option>
+      <option value="curses"${p.sort === "curses" ? " selected" : ""}>fewest curses</option>
+      <option value="effects"${p.sort === "effects" ? " selected" : ""}>most effects</option>
+      <option value="id"${p.sort === "id" ? " selected" : ""}>relic id</option>
+    </select></label>`;
+  const head = `
+    <header>
+      <h2><span class="chip c-${color}"></span> ${slotLabel(st, side, i)}</h2>
+      <span class="muted">${SIDE_KIND[side]} relics${color === "W" || p.anyColor ? ", any color" : `, ${COLOR_NAMES[color]}`}</span>
+      <span class="spacer"></span>
+      <button id="picker-close" title="close (Esc)">✕</button>
+    </header>
+    ${filterControls(p, st.nightfarer, extra)}
+    <div class="count">${list.length} match${list.length === 1 ? "" : "es"}. "New effects" counts effects not already in the other five slots.</div>`;
+  const rows = list.slice(0, p.limit).map(({ r, fresh, families }) => `
+    <div class="cand${!fits(color, r) ? " offcolor" : ""}" data-rid="${r.id}">
+      <div class="cand-side"><button class="use">Use</button><span class="fresh" title="new effects">+${fresh}</span></div>
+      ${relicHtml(r, { nightfarer: st.nightfarer, families, showUsage: true })}
+    </div>`).join("");
+  const more = list.length > p.limit ? `<button id="more">Show ${Math.min(PAGE, list.length - p.limit)} more</button>` : "";
+  const root = $("#picker");
+  const caret = keepFocus ? $("#picker-q")?.selectionStart : null;
+  root.innerHTML = `${head}<div class="cands">${rows}${more}</div>`;
+  bindControls(root, p, (focus) => renderPicker(focus));
+  if (keepFocus) {
+    const q = $("#picker-q");
+    q.focus();
+    if (caret != null) q.setSelectionRange(caret, caret);
+  }
+  $("#picker-close").onclick = closePicker;
+  if ($("#more")) $("#more").onclick = () => { p.limit += PAGE; renderPicker(); };
+  for (const el of root.querySelectorAll(".cand")) {
+    el.querySelector(".use").onclick = () => useRelic(el.dataset.rid);
+    for (const t of el.querySelectorAll(".etext")) {
+      t.onclick = () => { p.q = `e:"${t.dataset.family}"`; p.limit = PAGE; renderPicker(true); };
+    }
+  }
+}
+
+function useRelic(rid) {
+  const st = S.cur;
+  const { side, i } = S.slot;
+  const r = S.byId.get(rid);
+  const color = st[side + "_colors"][i];
+  if (!fits(color, r) && !confirm(`${rid} is ${COLOR_NAMES[r.color]}, but this slot is ${COLOR_NAMES[color]}. It won't fit in the game. Use it anyway?`)) return;
+  // If the relic sits in another slot, swap the two.
+  const j = st[side].indexOf(rid);
+  if (j >= 0 && j !== i) st[side][j] = st[side][i];
+  st[side][i] = rid;
+  showEditor(st);
+  renderPicker();
+}
+
+// ------------------------------------------------------------------ relics browser
+
+function renderRelics(keepFocus = false) {
+  S.cur = null;
+  S.slot = null;
+  $("#picker").hidden = true;
+  document.body.classList.remove("picking");
+  const v = S.relicView;
+  const terms = parseQuery(v.q);
+  const list = S.relics.filter((r) =>
+    (!v.color || r.color === v.color) && (!v.kind || r.kind === v.kind) &&
+    passesCommon(r, v, v.nightfarer) && matchesQuery(r, terms));
+  const sorts = {
+    id: (a, b) => a.id.localeCompare(b.id),
+    curses: (a, b) => a.effects.filter((e) => e.curse).length - b.effects.filter((e) => e.curse).length || a.id.localeCompare(b.id),
+    used: (a, b) => (S.usage.get(b.id)?.length || 0) - (S.usage.get(a.id)?.length || 0) || a.id.localeCompare(b.id),
+  };
+  list.sort(sorts[v.sort]);
+  const opt = (val, label, cur) => `<option value="${val}"${cur === val ? " selected" : ""}>${label}</option>`;
+  const extra = `
+    <label>Color <select data-k="color">${opt("", "any", v.color)}${"RGBY".split("").map((c) => opt(c, COLOR_NAMES[c], v.color)).join("")}</select></label>
+    <label>Kind <select data-k="kind">${opt("", "any", v.kind)}${opt("standard", "standard (normal)", v.kind)}${opt("deep", "deep", v.kind)}</select></label>
+    <label>For <select data-k="nightfarer">${opt("", "anyone", v.nightfarer)}${S.nightfarers.map((n) => opt(n, n, v.nightfarer)).join("")}</select></label>
+    <label>Sort <select data-k="sort">${opt("id", "relic id", v.sort)}${opt("curses", "fewest curses", v.sort)}${opt("used", "most used in builds", v.sort)}</select></label>`;
+  const rows = list.slice(0, v.limit).map((r) => {
+    const used = S.usage.get(r.id) || [];
+    const links = used.map((id) => {
+      const hit = S.loadouts.get(id);
+      return `<a href="#/l/${encodeURIComponent(id)}">${esc(hit.build.name)} · ${esc(hit.lo.vessel || "")}</a>`;
+    }).join("");
+    return `<div class="relic-row">${relicHtml(r, { nightfarer: v.nightfarer || null })}${used.length ? `<div class="used-in">Used in: ${links}</div>` : ""}</div>`;
+  }).join("");
+  const caret = keepFocus ? $("#picker-q")?.selectionStart : null;
+  $("#main").innerHTML = `
+    <div class="relics-view">
+      <h2>Relics <span class="muted">${S.relics.length} active</span></h2>
+      <div class="filters">${filterControls(v, v.nightfarer || null, extra)}</div>
+      <div class="count">${list.length} match${list.length === 1 ? "" : "es"}</div>
+      <div class="relic-list">${rows}</div>
+      ${list.length > v.limit ? '<button id="more">Show more</button>' : ""}
+    </div>`;
+  bindControls($("#main"), v, (focus) => renderRelics(focus));
+  if (keepFocus) {
+    const q = $("#picker-q");
+    q.focus();
+    if (caret != null) q.setSelectionRange(caret, caret);
+  }
+  if ($("#more")) $("#more").onclick = () => { v.limit += PAGE; renderRelics(); };
+  for (const t of document.querySelectorAll(".relics-view .etext")) {
+    t.onclick = () => { v.q = `e:"${t.dataset.family}"`; v.limit = PAGE; renderRelics(true); };
+  }
+  renderSidebar();
+}
+
+// ------------------------------------------------------------------ writeup
+
+async function renderWriteup(stem) {
+  S.cur = null;
+  closePickerQuiet();
+  let text;
+  try {
+    text = await api(`/api/md/${encodeURIComponent(stem)}`);
+  } catch (err) {
+    $("#main").innerHTML = `<p class="error">${esc(err.message)}</p>`;
+    return;
+  }
+  const build = S.builds.find((b) => b.source === "script" && b.writeup === `${stem}.md`);
+  const links = build
+    ? build.loadouts.map((lo) => `<a href="#/l/${encodeURIComponent(lo.id)}">${lo.variant ? esc(lo.variant) + " · " : ""}${loadoutLabel(lo)}</a>`).join("")
+    : "";
+  $("#main").innerHTML = `
+    ${links ? `<nav class="writeup-loadouts"><span class="muted">Open a loadout:</span>${links}</nav>` : ""}
+    <article class="writeup">${Markdown.render(text)}</article>`;
+  renderSidebar();
+}
+
+function closePickerQuiet() {
+  S.slot = null;
+  $("#picker").hidden = true;
+  document.body.classList.remove("picking");
+}
+
+// ------------------------------------------------------------------ relic popover
+
+function showPopover(rid, anchor) {
+  const r = S.byId.get(rid);
+  let pop = $("#popover");
+  if (!pop) {
+    pop = document.createElement("div");
+    pop.id = "popover";
+    document.body.appendChild(pop);
+  }
+  pop.innerHTML = r ? relicHtml(r, { nightfarer: S.cur?.nightfarer || null, showUsage: true }) : `<div class="relic missing">${esc(rid)} is not in the relic DB (sold?)</div>`;
+  const rect = anchor.getBoundingClientRect();
+  pop.style.left = `${Math.min(rect.left, window.innerWidth - 440)}px`;
+  pop.style.top = `${rect.bottom + 6}px`;
+  pop.hidden = false;
+  const below = window.innerHeight - rect.bottom;
+  if (pop.offsetHeight > below - 12) pop.style.top = `${Math.max(8, rect.top - pop.offsetHeight - 6)}px`;
+}
+
+function hidePopover() {
+  const pop = $("#popover");
+  if (pop) pop.hidden = true;
+}
+
+document.addEventListener("mouseover", (ev) => {
+  const t = ev.target.closest(".writeup .rid, .used-in .rid, .was");
+  if (t && t.dataset.rid) showPopover(t.dataset.rid, t);
+});
+document.addEventListener("mouseout", (ev) => {
+  if (ev.target.closest && ev.target.closest(".writeup .rid")) hidePopover();
+});
+
+// ------------------------------------------------------------------ routing
+
+async function route() {
+  hidePopover();
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  if (h === "relics") return renderRelics();
+  if (h.startsWith("writeup/")) return renderWriteup(h.slice(8));
+  if (h.startsWith("l/")) {
+    const st = editorFromLoadout(h.slice(2));
+    if (st) {
+      if (S.slot && S.cur !== st) closePickerQuiet();
+      return showEditor(st);
+    }
+    $("#main").innerHTML = `<p class="error">No loadout ${esc(h.slice(2))}.</p>`;
+    return;
+  }
+  if (h.startsWith("new/")) {
+    closePickerQuiet();
+    return showEditor(blankEditor(h.slice(4)));
+  }
+  S.cur = null;
+  closePickerQuiet();
+  $("#main").innerHTML = `
+    <div class="home">
+      <h2>Nightreign Build Workshop</h2>
+      <p>Pick a loadout on the left to see its six relics. <strong>Swap</strong> a slot to search your inventory for a replacement, then <strong>Save</strong> under a new name. Saved builds go to <code>builds/saved/</code>.</p>
+      <p>Build files come from the scoring scripts (<code>python3 -I scripts/regen_builds.py</code>). Every relic is looked up live in <code>mfk-relicdb.json</code>.</p>
+      <p><a href="#/relics">Browse all relics</a></p>
+    </div>`;
+  renderSidebar();
+}
+
+function newBuildDialog() {
+  const nf = prompt(`New build for which Nightfarer?\n${S.nightfarers.join(", ")}`, S.cur?.nightfarer || "");
+  if (!nf) return;
+  const match = S.nightfarers.find((n) => n.toLowerCase() === nf.trim().toLowerCase());
+  if (!match) return toast(`Unknown Nightfarer: ${nf}`, "error");
+  location.hash = `#/new/${match}`;
+}
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && S.slot) closePicker();
+});
+
+window.addEventListener("beforeunload", (ev) => {
+  if ([...S.drafts.values()].some(isDirty)) {
+    ev.preventDefault();
+    ev.returnValue = "";
+  }
+});
+
+(async function init() {
+  $("#build-filter").oninput = renderSidebar;
+  $("#new-build").onclick = newBuildDialog;
+  window.addEventListener("hashchange", route);
+  try {
+    await loadAll();
+  } catch (err) {
+    $("#main").innerHTML = `<p class="error">Couldn't load data: ${esc(err.message)}</p>`;
+    return;
+  }
+  route();
+})();

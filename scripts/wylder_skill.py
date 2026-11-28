@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
+import buildfile  # noqa: E402
 import raider_charged as rc  # noqa: E402
 
 BASE_IDS = ("R01921", "R00926", "R00805")  # Earring, Will of Balance, Will of the Balancers
@@ -202,12 +203,14 @@ def main():
     ap.add_argument("--skill-share", type=float, default=0.4, help="share of damage from weapon skills")
     ap.add_argument("--no-rally", action="store_true", help="exclude every rally relic")
     ap.add_argument("--need-bleed", action="store_true", help="require [Wylder] Character Skill inflicts Blood Loss")
+    buildfile.add_args(ap)
     args = ap.parse_args()
     tune(args.skill_share, args.bleed)
     relics = rc.load()
     by_id = {r.id: r for r in relics}
     base = [by_id[i] for i in BASE_IDS]
     summary = []
+    out = buildfile.Collector(args, "Wylder")
     for name, (normal, deep) in rc.VESSELS.items():
         if args.vessel and args.vessel != name:
             continue
@@ -217,6 +220,7 @@ def main():
             continue
         res, count = search(seated, relics, deep, args.per_slot, args.top, args.max_curses, args.no_rally, args.need_bleed)
         best = seated + res[0][1]
+        out.add(name, normal, deep, [(t, seated, combo) for t, combo in res], rc.breakdown)
         summary.append((res[0][0], name, rc.breakdown(best), any(rc.RALLY in r.fams for r in best)))
         print(f"=== {name}  normal {normal} / deep {deep}  ({count} deep triples scored)")
         for total, combo in res[: args.top]:
@@ -226,6 +230,7 @@ def main():
     for s, name, parts, has_rally in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:30}  {rc.format_parts(parts)}" + ("" if has_rally else "  NO RALLY"))
 
+    out.write()
 
 if __name__ == "__main__":
     main()

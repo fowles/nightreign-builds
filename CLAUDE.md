@@ -17,6 +17,12 @@ This project is for designing **Elden Ring Nightreign** relic loadouts for **Dee
     - `flags`: `unverified_effect:<text>` means the scanner wasn't sure of that effect text. Call these out, and prefer unflagged alternatives when they're close in value.
   - `scans[]`: scan history. Newer scans may add relics or mark them missing.
 - Don't read the whole file into context (~1.5 MB). Query it with scripts (Python `-I`, `json` module).
+- **Build files** (`builds/<name>.json`) are the source of truth for loadouts. The scoring scripts write them, and the markdown writeups explain them.
+  - Format: see `scripts/buildfile.py`. A file holds relic ids only, never relic text; the relic DB is the only source of what a relic is.
+  - Every scoring script takes `--json PATH` (best loadout per vessel; `--json-top N` for more) and `--json-variant LABEL` (replaces just that variant, so one file can hold several runs).
+  - `python3 -I scripts/regen_builds.py [NAME ...]` re-runs every writeup's runs (listed in its `RUNS` table) and rewrites the build files. Run it after the relic DB changes, and add a new build to `RUNS`.
+  - Builds saved from the workshop go to `builds/saved/<name>.json` in the same format.
+- **Workshop server:** `python3 -I scripts/serve.py` (http://127.0.0.1:8765) browses build files and writeups, swaps relics with filtered search, and saves loadouts. Code in `scripts/workshop/`; tests: `python3 -I -m unittest discover -s tests`.
 
 ## Core game rules
 
@@ -101,8 +107,8 @@ Grails usable by every Nightfarer:
    - the coverage table and fight model used, with guesses marked
    - total curses, Dormant Powers carried, and any `unverified_effect` flags
    - the gameplay loop the build creates, and its trade-offs
-6. Keep scripts in `scripts/` so weights can be adjusted and re-run.
-7. Write the result to its own file in `builds/`, not the character file.
+6. Keep scripts in `scripts/` so weights can be adjusted and re-run. Give the script `--json` support (`scripts/buildfile.py`) and add its runs to `RUNS` in `scripts/regen_builds.py`.
+7. Write the result to its own file in `builds/`, not the character file: the writeup `<name>.md` plus the build file `<name>.json` from `regen_builds.py`.
 
 ## Character notes
 

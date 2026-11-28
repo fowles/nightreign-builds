@@ -1,0 +1,286 @@
+{
+  "format": 1,
+  "name": "ironeye-isa",
+  "nightfarer": "Ironeye",
+  "writeup": "ironeye-isa.md",
+  "runs": [
+    {
+      "variant": "4 ISA",
+      "script": "scripts/ironeye.py",
+      "args": [
+        "--build",
+        "isa",
+        "--min-isa",
+        "4"
+      ],
+      "generated_at": "2026-11-28T22:38:33Z",
+      "relic_scan": "20261128T193306Z"
+    }
+  ],
+  "loadouts": [
+    {
+      "variant": "4 ISA",
+      "vessel": "Sealed Ironeye's Urn",
+      "rank": 1,
+      "normal_colors": "GGY",
+      "deep_colors": "BBR",
+      "normal": [
+        "R01916",
+        "R00066",
+        "R00156"
+      ],
+      "deep": [
+        "R01171",
+        "R02091",
+        "R01937"
+      ],
+      "score": {
+        "damage": 26.68,
+        "sustain": 9.33,
+        "utility": 7.0,
+        "penalties": -3.0,
+        "total": 40.01
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Ironeye's Goblet",
+      "rank": 1,
+      "normal_colors": "RBY",
+      "deep_colors": "RBY",
+      "normal": [
+        "R00826",
+        "R00499",
+        "R00156"
+      ],
+      "deep": [
+        "R01937",
+        "R01171",
+        "R00577"
+      ],
+      "score": {
+        "damage": 29.89,
+        "sustain": 6.0,
+        "utility": 7.0,
+        "penalties": -3.0,
+        "total": 39.89
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Forgotten Ironeye's Goblet",
+      "rank": 1,
+      "normal_colors": "YBR",
+      "deep_colors": "YGW",
+      "normal": [
+        "R00156",
+        "R00499",
+        "R00826"
+      ],
+      "deep": [
+        "R00577",
+        "R00568",
+        "R01171"
+      ],
+      "score": {
+        "damage": 29.89,
+        "sustain": 6.0,
+        "utility": 7.0,
+        "penalties": -3.0,
+        "total": 39.89
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Ironeye's Chalice",
+      "rank": 1,
+      "normal_colors": "RGW",
+      "deep_colors": "RRG",
+      "normal": [
+        "R01041",
+        "R00066",
+        "R01116"
+      ],
+      "deep": [
+        "R01937",
+        "R01233",
+        "R00568"
+      ],
+      "score": {
+        "damage": 26.68,
+        "sustain": 5.0,
+        "utility": 6.0,
+        "penalties": 0.0,
+        "total": 37.68
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Soot-Covered Ironeye's Urn",
+      "rank": 1,
+      "normal_colors": "BYY",
+      "deep_colors": "BYY",
+      "normal": [
+        "R00842",
+        "R00156",
+        "R02067"
+      ],
+      "deep": [
+        "R01171",
+        "R00577",
+        "R02068"
+      ],
+      "score": {
+        "damage": 24.18,
+        "sustain": 9.3,
+        "utility": 7.0,
+        "penalties": -3.0,
+        "total": 37.48
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R01299",
+        "R00499",
+        "R00842"
+      ],
+      "deep": [
+        "R01171",
+        "R02091",
+        "R00237"
+      ],
+      "score": {
+        "damage": 26.68,
+        "sustain": 10.48,
+        "utility": 2.0,
+        "penalties": -3.0,
+        "total": 36.16
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Ironeye's Urn",
+      "rank": 1,
+      "normal_colors": "YGG",
+      "deep_colors": "YGG",
+      "normal": [
+        "R00156",
+        "R01916",
+        "R00066"
+      ],
+      "deep": [
+        "R00577",
+        "R00568",
+        "R00470"
+      ],
+      "score": {
+        "damage": 26.68,
+        "sustain": 2.0,
+        "utility": 7.0,
+        "penalties": -0.5,
+        "total": 35.18
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Decrepit Ironeye's Goblet",
+      "rank": 1,
+      "normal_colors": "BBG",
+      "deep_colors": "BGG",
+      "normal": [
+        "R01299",
+        "R00842",
+        "R01916"
+      ],
+      "deep": [
+        "R01171",
+        "R00568",
+        "R00470"
+      ],
+      "score": {
+        "damage": 24.18,
+        "sustain": 10.61,
+        "utility": 2.0,
+        "penalties": -3.5,
+        "total": 33.29
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Sacred Erdtree Grail",
+      "rank": 1,
+      "normal_colors": "YYY",
+      "deep_colors": "YYY",
+      "normal": [
+        "R00156",
+        "R02067",
+        "R00492"
+      ],
+      "deep": [
+        "R00577",
+        "R02068",
+        "R01324"
+      ],
+      "score": {
+        "damage": 24.18,
+        "sustain": 2.0,
+        "utility": 7.0,
+        "penalties": 0.0,
+        "total": 33.18
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R01116",
+        "R00826",
+        "R00763"
+      ],
+      "deep": [
+        "R01215",
+        "R01937",
+        "R01233"
+      ],
+      "score": {
+        "damage": 22.89,
+        "sustain": 7.7,
+        "utility": 6.0,
+        "penalties": -5.5,
+        "total": 31.1
+      }
+    },
+    {
+      "variant": "4 ISA",
+      "vessel": "Spirit Shelter Grail",
+      "rank": 1,
+      "normal_colors": "GGG",
+      "deep_colors": "GGG",
+      "normal": [
+        "R01916",
+        "R00066",
+        "R00939"
+      ],
+      "deep": [
+        "R01257",
+        "R00568",
+        "R00470"
+      ],
+      "score": {
+        "damage": 22.4,
+        "sustain": 8.36,
+        "utility": 2.0,
+        "penalties": -5.0,
+        "total": 27.76
+      }
+    }
+  ]
+}

@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
+import buildfile  # noqa: E402
 import guardian_sustain as gs  # noqa: E402
 
 ISA = "Improved Initial Standard Attack"
@@ -102,11 +103,13 @@ def main():
     ap.add_argument("--base", default=",".join(BASE), help="the three relics fixed in the normal slots")
     ap.add_argument("--per-slot", type=int, default=60)
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
+    buildfile.add_args(ap)
     args = ap.parse_args()
     gs.COVERAGE["initial"] = args.initial
     relics = gs.load()
     by_id = {r.id: r for r in relics}
     base = [by_id[i] for i in args.base.split(",")]
+    out = buildfile.Collector(args, "Guardian")
     for name, (normal, deep) in gs.VESSELS.items():
         fixed = arrange(base, normal)
         if fixed is None:
@@ -114,6 +117,7 @@ def main():
             continue
         res = search(relics, fixed, deep, args.per_slot, args.min_isa, args.max_curses)
         print(f"=== {name}  normal {normal} / deep {deep}")
+        out.add(name, normal, deep, res, gs.breakdown)
         for total, n, d in res[: args.top]:
             print(gs.describe(total, n, d, normal, deep))
             print(f"  ISA copies: {isa_copies(n + d)}")
@@ -121,6 +125,7 @@ def main():
             print("  no loadout meets the requirements")
         print()
 
+    out.write()
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,466 @@
+{
+  "format": 1,
+  "name": "revenant-fire",
+  "nightfarer": "Revenant",
+  "writeup": "revenant-fire.md",
+  "runs": [
+    {
+      "variant": "Dragonfire",
+      "script": "scripts/revenant_incant.py",
+      "args": [
+        "--build",
+        "dragonfire",
+        "--min-focus",
+        "3"
+      ],
+      "generated_at": "2026-11-28T22:44:09Z",
+      "relic_scan": "20261128T193306Z"
+    },
+    {
+      "variant": "O, Flame!",
+      "script": "scripts/revenant_incant.py",
+      "args": [
+        "--build",
+        "oflame",
+        "--min-focus",
+        "3"
+      ],
+      "generated_at": "2026-11-28T22:44:21Z",
+      "relic_scan": "20261128T193306Z"
+    }
+  ],
+  "loadouts": [
+    {
+      "variant": "Dragonfire",
+      "vessel": "Revenant's Chalice",
+      "rank": 1,
+      "normal_colors": "BGW",
+      "deep_colors": "BYG",
+      "normal": [
+        "R00797",
+        "R00837",
+        "R00156"
+      ],
+      "deep": [
+        "R00546",
+        "R00475",
+        "R01312"
+      ],
+      "score": {
+        "damage": 18.63,
+        "sustain": 6.12,
+        "utility": 14.03,
+        "penalties": -1.0,
+        "total": 37.78
+      }
+    },
+    {
+      "variant": "Dragonfire",
+      "vessel": "Sealed Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "YBB",
+      "deep_colors": "GGR",
+      "normal": [
+        "R00156",
+        "R00823",
+        "R00797"
+      ],
+      "deep": [
+        "R01312",
+        "R00309",
+        "R02165"
+      ],
+      "score": {
+        "damage": 18.39,
+        "sustain": 16.83,
+        "utility": 6.0,
+        "penalties": -6.5,
+        "total": 34.73
+      }
+    },
+    {
+      "variant": "Dragonfire",
+      "vessel": "Soot-Covered Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "RYY",
+      "deep_colors": "RYY",
+      "normal": [
+        "R01238",
+        "R00156",
+        "R00856"
+      ],
+      "deep": [
+        "R02165",
+        "R00475",
+        "R01288"
+      ],
+      "score": {
+        "damage": 15.14,
+        "sustain": 9.5,
+        "utility": 12.39,
+        "penalties": -3.5,
+        "total": 33.53
+      }
+    },
+    {
+      "variant": "Dragonfire",
+      "vessel": "Decrepit Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "RRY",
+      "deep_colors": "RRY",
+      "normal": [
+        "R01022",
+        "R01238",
+        "R00156"
+      ],
+      "deep": [
+        "R01686",
+        "R02165",
+        "R01288"
+      ],
+      "score": {
+        "damage": 17.62,
+        "sustain": 13.88,
+        "utility": 7.43,
+        "penalties": -5.5,
+        "total": 33.43
+      }
+    },
+    {
+      "variant": "Dragonfire",
+      "vessel": "Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "BBY",
+      "deep_colors": "BBY",
+      "normal": [
+        "R00823",
+        "R00797",
+        "R00808"
+      ],
+      "deep": [
+        "R00546",
+        "R01969",
+        "R00475"
+      ],
+      "score": {
+        "damage": 9.75,
+        "sustain": 18.25,
+        "utility": 5.99,
+        "penalties": -1.0,
+        "total": 33.0
+      }
+    },
+    {
+      "variant": "Dragonfire",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R00823",
+        "R01612",
+        "R00797"
+      ],
+      "deep": [
+        "R01950",
+        "R00546",
+        "R01969"
+      ],
+      "score": {
+        "damage": 10.11,
+        "sustain": 22.25,
+        "utility": 4.0,
+        "penalties": -3.5,
+        "total": 32.86
+      }
+    },
+    {
+      "variant": "Dragonfire",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R02060",
+        "R01022",
+        "R01238"
+      ],
+      "deep": [
+        "R01686",
+        "R02165",
+        "R01184"
+      ],
+      "score": {
+        "damage": 10.11,
+        "sustain": 17.54,
+        "utility": 7.22,
+        "penalties": -5.5,
+        "total": 29.37
+      }
+    },
+    {
+      "variant": "Dragonfire",
+      "vessel": "Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "RRG",
+      "deep_colors": "RRG",
+      "normal": [
+        "R02060",
+        "R01238",
+        "R00837"
+      ],
+      "deep": [
+        "R02165",
+        "R01184",
+        "R00454"
+      ],
+      "score": {
+        "damage": 11.96,
+        "sustain": 15.09,
+        "utility": 7.11,
+        "penalties": -5.0,
+        "total": 29.17
+      }
+    },
+    {
+      "variant": "Dragonfire",
+      "vessel": "Forgotten Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "GRR",
+      "deep_colors": "YGW",
+      "normal": [
+        "R00837",
+        "R01022",
+        "R01238"
+      ],
+      "deep": [
+        "R00475",
+        "R00454",
+        "R02165"
+      ],
+      "score": {
+        "damage": 10.71,
+        "sustain": 14.43,
+        "utility": 8.62,
+        "penalties": -5.0,
+        "total": 28.76
+      }
+    },
+    {
+      "variant": "O, Flame!",
+      "vessel": "Decrepit Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "RRY",
+      "deep_colors": "RRY",
+      "normal": [
+        "R01022",
+        "R00873",
+        "R00156"
+      ],
+      "deep": [
+        "R01263",
+        "R02165",
+        "R00475"
+      ],
+      "score": {
+        "damage": 14.77,
+        "sustain": 15.83,
+        "utility": 13.81,
+        "penalties": -4.0,
+        "total": 40.4
+      }
+    },
+    {
+      "variant": "O, Flame!",
+      "vessel": "Soot-Covered Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "RYY",
+      "deep_colors": "RYY",
+      "normal": [
+        "R00873",
+        "R00156",
+        "R00808"
+      ],
+      "deep": [
+        "R01263",
+        "R00475",
+        "R00552"
+      ],
+      "score": {
+        "damage": 17.58,
+        "sustain": 8.03,
+        "utility": 12.55,
+        "penalties": -1.5,
+        "total": 36.66
+      }
+    },
+    {
+      "variant": "O, Flame!",
+      "vessel": "Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "RRG",
+      "deep_colors": "RRG",
+      "normal": [
+        "R02060",
+        "R00873",
+        "R01101"
+      ],
+      "deep": [
+        "R01263",
+        "R02165",
+        "R01312"
+      ],
+      "score": {
+        "damage": 17.57,
+        "sustain": 16.74,
+        "utility": 6.0,
+        "penalties": -5.0,
+        "total": 35.32
+      }
+    },
+    {
+      "variant": "O, Flame!",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R02060",
+        "R01041",
+        "R00873"
+      ],
+      "deep": [
+        "R01263",
+        "R02165",
+        "R01937"
+      ],
+      "score": {
+        "damage": 16.13,
+        "sustain": 16.74,
+        "utility": 6.0,
+        "penalties": -4.0,
+        "total": 34.87
+      }
+    },
+    {
+      "variant": "O, Flame!",
+      "vessel": "Sealed Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "YBB",
+      "deep_colors": "GGR",
+      "normal": [
+        "R01224",
+        "R00823",
+        "R01612"
+      ],
+      "deep": [
+        "R00454",
+        "R02179",
+        "R01263"
+      ],
+      "score": {
+        "damage": 8.97,
+        "sustain": 22.71,
+        "utility": 4.0,
+        "penalties": -2.0,
+        "total": 33.68
+      }
+    },
+    {
+      "variant": "O, Flame!",
+      "vessel": "Forgotten Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "GRR",
+      "deep_colors": "YGW",
+      "normal": [
+        "R01101",
+        "R01022",
+        "R00873"
+      ],
+      "deep": [
+        "R00475",
+        "R01312",
+        "R01263"
+      ],
+      "score": {
+        "damage": 15.66,
+        "sustain": 11.03,
+        "utility": 7.91,
+        "penalties": -1.5,
+        "total": 33.1
+      }
+    },
+    {
+      "variant": "O, Flame!",
+      "vessel": "Revenant's Chalice",
+      "rank": 1,
+      "normal_colors": "BGW",
+      "deep_colors": "BYG",
+      "normal": [
+        "R00823",
+        "R02176",
+        "R00873"
+      ],
+      "deep": [
+        "R00903",
+        "R00475",
+        "R02179"
+      ],
+      "score": {
+        "damage": 7.76,
+        "sustain": 18.82,
+        "utility": 5.86,
+        "penalties": 0.0,
+        "total": 32.44
+      }
+    },
+    {
+      "variant": "O, Flame!",
+      "vessel": "Sacred Erdtree Grail",
+      "rank": 1,
+      "normal_colors": "YYY",
+      "deep_colors": "YYY",
+      "normal": [
+        "R00156",
+        "R01044",
+        "R01224"
+      ],
+      "deep": [
+        "R00475",
+        "R01288",
+        "R00552"
+      ],
+      "score": {
+        "damage": 12.98,
+        "sustain": 5.45,
+        "utility": 12.21,
+        "penalties": -1.0,
+        "total": 29.65
+      }
+    },
+    {
+      "variant": "O, Flame!",
+      "vessel": "Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "BBY",
+      "deep_colors": "BBY",
+      "normal": [
+        "R00823",
+        "R01612",
+        "R01224"
+      ],
+      "deep": [
+        "R00903",
+        "R01413",
+        "R01095"
+      ],
+      "score": {
+        "damage": 6.87,
+        "sustain": 16.83,
+        "utility": 5.21,
+        "penalties": -0.5,
+        "total": 28.42
+      }
+    }
+  ]
+}

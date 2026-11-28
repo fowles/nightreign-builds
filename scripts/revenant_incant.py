@@ -33,6 +33,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
+import buildfile  # noqa: E402
 import ironeye as ie  # noqa: E402
 from ironeye import Pct, curse_count, damage_points, ehp, family, format_parts, heal, negation, pct, sustain_points, team  # noqa: E402
 
@@ -489,6 +490,7 @@ def main():
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
     ap.add_argument("--rally", type=float, default=RALLY_FACTOR, help="share of the melee rally anchor this build gets")
     ap.add_argument("--min-focus", type=int, default=0, help="minimum focus copies (see focus_count)")
+    buildfile.add_args(ap)
     args = ap.parse_args()
     if args.inventory:
         inventory()
@@ -498,6 +500,7 @@ def main():
     model = Model(args.build, args.rally)
     relics = load(model)
     summary = []
+    out = buildfile.Collector(args, "Revenant")
     for name, (normal, deep) in VESSELS.items():
         if args.vessel and args.vessel != name:
             continue
@@ -507,6 +510,7 @@ def main():
             print("  no loadout meets the requirements\n")
             continue
         summary.append((res[0][0], name, breakdown(res[0][1] + res[0][2], model), focus_copies(res[0][1] + res[0][2], model)))
+        out.add(name, normal, deep, res, lambda rs: breakdown(rs, model))
         for total, n, d in res[: args.top]:
             print(describe(total, n, d, normal, deep, model))
         print()
@@ -514,6 +518,7 @@ def main():
     for s, name, parts, focus in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:30}  {format_parts(parts)}  focus {focus}")
 
+    out.write()
 
 if __name__ == "__main__":
     main()

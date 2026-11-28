@@ -1,0 +1,315 @@
+{
+  "format": 1,
+  "name": "raider-dregs",
+  "nightfarer": "Raider",
+  "writeup": "raider-dregs.md",
+  "runs": [
+    {
+      "variant": "default",
+      "script": "scripts/raider_dregs.py",
+      "args": [],
+      "generated_at": "2026-11-28T22:42:56Z",
+      "relic_scan": "20261128T193306Z"
+    },
+    {
+      "variant": "rally +2",
+      "script": "scripts/raider_dregs.py",
+      "args": [
+        "--min-rally",
+        "2"
+      ],
+      "generated_at": "2026-11-28T22:44:59Z",
+      "relic_scan": "20261128T193306Z"
+    }
+  ],
+  "loadouts": [
+    {
+      "variant": "default",
+      "vessel": "Forgotten Raider's Goblet",
+      "rank": 1,
+      "normal_colors": "YBR",
+      "deep_colors": "RGW",
+      "normal": [
+        "R00156",
+        "R00823",
+        "R00844"
+      ],
+      "deep": [
+        "R01860",
+        "R00531",
+        "R01209"
+      ],
+      "score": {
+        "damage": 34.14,
+        "sustain": 68.97,
+        "utility": 5.0,
+        "penalties": -25.47,
+        "total": 82.64
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Raider's Goblet",
+      "rank": 1,
+      "normal_colors": "RBY",
+      "deep_colors": "RBY",
+      "normal": [
+        "R00844",
+        "R00823",
+        "R00156"
+      ],
+      "deep": [
+        "R00288",
+        "R00545",
+        "R00128"
+      ],
+      "score": {
+        "damage": 43.03,
+        "sustain": 55.21,
+        "utility": 5.0,
+        "penalties": -21.65,
+        "total": 81.59
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Raider's Chalice",
+      "rank": 1,
+      "normal_colors": "RRW",
+      "deep_colors": "RYY",
+      "normal": [
+        "R01915",
+        "R00844",
+        "R00156"
+      ],
+      "deep": [
+        "R00851",
+        "R00128",
+        "R01209"
+      ],
+      "score": {
+        "damage": 38.59,
+        "sustain": 66.73,
+        "utility": 5.0,
+        "penalties": -31.14,
+        "total": 79.18
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Raider's Urn",
+      "rank": 1,
+      "normal_colors": "RGG",
+      "deep_colors": "RGG",
+      "normal": [
+        "R00844",
+        "R01101",
+        "R02013"
+      ],
+      "deep": [
+        "R00288",
+        "R00531",
+        "R01257"
+      ],
+      "score": {
+        "damage": 54.42,
+        "sustain": 50.4,
+        "utility": 0.0,
+        "penalties": -28.6,
+        "total": 76.21
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Sealed Raider's Urn",
+      "rank": 1,
+      "normal_colors": "GGR",
+      "deep_colors": "YBB",
+      "normal": [
+        "R01101",
+        "R02013",
+        "R00844"
+      ],
+      "deep": [
+        "R00128",
+        "R01096",
+        "R01437"
+      ],
+      "score": {
+        "damage": 49.47,
+        "sustain": 41.02,
+        "utility": 0.0,
+        "penalties": -17.2,
+        "total": 73.28
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R01041",
+        "R01915",
+        "R00844"
+      ],
+      "deep": [
+        "R00162",
+        "R00288",
+        "R00851"
+      ],
+      "score": {
+        "damage": 30.17,
+        "sustain": 62.39,
+        "utility": 0.0,
+        "penalties": -20.6,
+        "total": 71.96
+      }
+    },
+    {
+      "variant": "rally +2",
+      "vessel": "Forgotten Raider's Goblet",
+      "rank": 1,
+      "normal_colors": "YBR",
+      "deep_colors": "RGW",
+      "normal": [
+        "R00156",
+        "R00823",
+        "R00844"
+      ],
+      "deep": [
+        "R00288",
+        "R01065",
+        "R00128"
+      ],
+      "score": {
+        "damage": 43.03,
+        "sustain": 55.21,
+        "utility": 8.0,
+        "penalties": -23.65,
+        "total": 82.59
+      }
+    },
+    {
+      "variant": "rally +2",
+      "vessel": "Raider's Goblet",
+      "rank": 1,
+      "normal_colors": "RBY",
+      "deep_colors": "RBY",
+      "normal": [
+        "R00844",
+        "R00823",
+        "R00156"
+      ],
+      "deep": [
+        "R00288",
+        "R00545",
+        "R00128"
+      ],
+      "score": {
+        "damage": 43.03,
+        "sustain": 55.21,
+        "utility": 5.0,
+        "penalties": -21.65,
+        "total": 81.59
+      }
+    },
+    {
+      "variant": "rally +2",
+      "vessel": "Raider's Chalice",
+      "rank": 1,
+      "normal_colors": "RRW",
+      "deep_colors": "RYY",
+      "normal": [
+        "R01915",
+        "R00844",
+        "R00156"
+      ],
+      "deep": [
+        "R00851",
+        "R00128",
+        "R01209"
+      ],
+      "score": {
+        "damage": 38.59,
+        "sustain": 66.73,
+        "utility": 5.0,
+        "penalties": -31.14,
+        "total": 79.18
+      }
+    },
+    {
+      "variant": "rally +2",
+      "vessel": "Raider's Urn",
+      "rank": 1,
+      "normal_colors": "RGG",
+      "deep_colors": "RGG",
+      "normal": [
+        "R00844",
+        "R01101",
+        "R02013"
+      ],
+      "deep": [
+        "R00162",
+        "R02075",
+        "R01257"
+      ],
+      "score": {
+        "damage": 41.76,
+        "sustain": 62.49,
+        "utility": 0.0,
+        "penalties": -30.71,
+        "total": 73.54
+      }
+    },
+    {
+      "variant": "rally +2",
+      "vessel": "Sealed Raider's Urn",
+      "rank": 1,
+      "normal_colors": "GGR",
+      "deep_colors": "YBB",
+      "normal": [
+        "R01101",
+        "R02013",
+        "R00844"
+      ],
+      "deep": [
+        "R00128",
+        "R01096",
+        "R01437"
+      ],
+      "score": {
+        "damage": 49.47,
+        "sustain": 41.02,
+        "utility": 0.0,
+        "penalties": -17.2,
+        "total": 73.28
+      }
+    },
+    {
+      "variant": "rally +2",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R01041",
+        "R01915",
+        "R00844"
+      ],
+      "deep": [
+        "R00162",
+        "R00288",
+        "R00851"
+      ],
+      "score": {
+        "damage": 30.17,
+        "sustain": 62.39,
+        "utility": 0.0,
+        "penalties": -20.6,
+        "total": 71.96
+      }
+    }
+  ]
+}

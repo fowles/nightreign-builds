@@ -30,6 +30,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
+import buildfile  # noqa: E402
 import raider_charged as rc  # noqa: E402
 
 NECKLACE = "R01931"  # Glass Necklace
@@ -313,6 +314,7 @@ def main():
     ap.add_argument("--keep", type=int, default=1500)
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
     ap.add_argument("--no-necklace", action="store_true", help="don't lock Glass Necklace in")
+    buildfile.add_args(ap)
     args = ap.parse_args()
     configure(args.weapon)
     rc.VESSELS.clear()
@@ -333,6 +335,7 @@ def main():
     REQUIRE_BONUS = bonus
     lock = not args.no_necklace
     summary = []
+    out = buildfile.Collector(args, "Undertaker")
     for name, (normal, deep) in VESSELS.items():
         if args.vessel and args.vessel != name:
             continue
@@ -346,6 +349,7 @@ def main():
         for r in relics:
             r.solo = true_solo[r.id]
         best = res[0][1] + res[0][2]
+        out.add(name, normal, deep, res, rc.breakdown)
         summary.append((res[0][0], name, rc.breakdown(best)))
         print(f"=== {name}  normal {normal} / deep {deep}")
         for total, n, d in res[: args.top]:
@@ -358,6 +362,7 @@ def main():
     for s, name, parts in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:32}  {rc.format_parts(parts)}")
 
+    out.write()
 
 if __name__ == "__main__":
     main()

@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
+import buildfile  # noqa: E402
 import raider_charged as rc  # noqa: E402
 
 # Share of this build's total damage each scope covers (CLAUDE.md "Coverage"). All guesses.
@@ -148,9 +149,11 @@ def main():
     ap.add_argument("--per-slot", type=int, default=60)
     ap.add_argument("--keep", type=int, default=2000)
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
+    buildfile.add_args(ap)
     args = ap.parse_args()
     relics = rc.load()
     summary = []
+    out = buildfile.Collector(args, "Raider")
     for name, (normal, deep) in rc.VESSELS.items():
         if args.vessel and args.vessel != name:
             continue
@@ -160,6 +163,7 @@ def main():
             print("  no loadout carries a Fists Dormant Power\n")
             continue
         best = res[0][1] + res[0][2]
+        out.add(name, normal, deep, res, breakdown)
         summary.append((res[0][0], name, breakdown(best), any(rc.RALLY in r.fams for r in best)))
         for total, n, d in res[: args.top]:
             print(rc.describe(total, n, d, normal, deep))
@@ -168,6 +172,7 @@ def main():
     for s, name, parts, has_rally in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:30}  {rc.format_parts(parts)}" + ("" if has_rally else "  NO RALLY"))
 
+    out.write()
 
 if __name__ == "__main__":
     main()

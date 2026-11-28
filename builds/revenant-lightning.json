@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "name": "revenant-lightning",
+  "nightfarer": "Revenant",
+  "writeup": "revenant-lightning.md",
+  "runs": [
+    {
+      "variant": "3 focus",
+      "script": "scripts/revenant_incant.py",
+      "args": [
+        "--build",
+        "lightning",
+        "--min-focus",
+        "3"
+      ],
+      "generated_at": "2026-11-28T22:44:28Z",
+      "relic_scan": "20261128T193306Z"
+    }
+  ],
+  "loadouts": [
+    {
+      "variant": "3 focus",
+      "vessel": "Sealed Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "YBB",
+      "deep_colors": "GGR",
+      "normal": [
+        "R00156",
+        "R00823",
+        "R00767"
+      ],
+      "deep": [
+        "R02009",
+        "R01961",
+        "R00923"
+      ],
+      "score": {
+        "damage": 18.35,
+        "sustain": 19.35,
+        "utility": 9.64,
+        "penalties": -4.5,
+        "total": 42.84
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Revenant's Chalice",
+      "rank": 1,
+      "normal_colors": "BGW",
+      "deep_colors": "BYG",
+      "normal": [
+        "R00823",
+        "R01291",
+        "R00156"
+      ],
+      "deep": [
+        "R01411",
+        "R01316",
+        "R02009"
+      ],
+      "score": {
+        "damage": 18.35,
+        "sustain": 19.64,
+        "utility": 8.09,
+        "penalties": -5.5,
+        "total": 40.57
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "BBY",
+      "deep_colors": "BBY",
+      "normal": [
+        "R00823",
+        "R00767",
+        "R00156"
+      ],
+      "deep": [
+        "R01411",
+        "R00949",
+        "R01316"
+      ],
+      "score": {
+        "damage": 15.93,
+        "sustain": 19.64,
+        "utility": 7.5,
+        "penalties": -5.5,
+        "total": 37.57
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "RRG",
+      "deep_colors": "RRG",
+      "normal": [
+        "R01099",
+        "R01041",
+        "R01291"
+      ],
+      "deep": [
+        "R00923",
+        "R02121",
+        "R02009"
+      ],
+      "score": {
+        "damage": 24.75,
+        "sustain": 8.58,
+        "utility": 8.66,
+        "penalties": -5.5,
+        "total": 36.48
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Forgotten Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "GRR",
+      "deep_colors": "YGW",
+      "normal": [
+        "R01291",
+        "R01099",
+        "R01041"
+      ],
+      "deep": [
+        "R01059",
+        "R02009",
+        "R02121"
+      ],
+      "score": {
+        "damage": 28.86,
+        "sustain": 1.21,
+        "utility": 8.98,
+        "penalties": -3.5,
+        "total": 35.55
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Spirit Shelter Grail",
+      "rank": 1,
+      "normal_colors": "GGG",
+      "deep_colors": "GGG",
+      "normal": [
+        "R01101",
+        "R01293",
+        "R01291"
+      ],
+      "deep": [
+        "R00454",
+        "R02009",
+        "R01961"
+      ],
+      "score": {
+        "damage": 19.96,
+        "sustain": 6.75,
+        "utility": 6.3,
+        "penalties": -1.5,
+        "total": 31.51
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R00823",
+        "R01299",
+        "R00767"
+      ],
+      "deep": [
+        "R01411",
+        "R00949",
+        "R00131"
+      ],
+      "score": {
+        "damage": 15.93,
+        "sustain": 14.44,
+        "utility": 1.5,
+        "penalties": -1.5,
+        "total": 30.37
+      }
+    }
+  ]
+}

@@ -32,7 +32,11 @@ import math
 import itertools
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
+import buildfile  # noqa: E402
 
 DB = Path(__file__).resolve().parent.parent / "mfk-relicdb.json"
 
@@ -622,9 +626,11 @@ def main():
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
     ap.add_argument("--no-engine", action="store_true", help="drop relics with self-buildup curses")
     ap.add_argument("--min-rally", type=int, default=-1, help="require a deep rally relic of at least this tier")
+    buildfile.add_args(ap)
     args = ap.parse_args()
     relics = load()
     summary = []
+    out = buildfile.Collector(args, "Raider")
     for name, (normal, deep) in VESSELS.items():
         if args.vessel and args.vessel != name:
             continue
@@ -632,6 +638,7 @@ def main():
             continue  # no slot for The Night of Dregs (Red)
         res = search(relics, normal, deep, args.per_slot, args.keep, args.max_curses, args.no_engine, args.min_rally)
         best = res[0][1] + res[0][2]
+        out.add(name, normal, deep, res, breakdown)
         has_rally = any(RALLY in r.fams for r in best)
         summary.append((res[0][0], name, breakdown(best), has_rally))
         print(f"=== {name}  normal {normal} / deep {deep}")
@@ -642,6 +649,7 @@ def main():
     for s, name, parts, has_rally in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:30}  {format_parts(parts)}" + ("" if has_rally else "  NO RALLY"))
 
+    out.write()
 
 if __name__ == "__main__":
     main()

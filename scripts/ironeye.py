@@ -25,7 +25,11 @@ import argparse
 import itertools
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
+import buildfile  # noqa: E402
 
 DB = Path(__file__).resolve().parent.parent / "mfk-relicdb.json"
 
@@ -604,10 +608,12 @@ def main():
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
     ap.add_argument("--min-isa", type=int, default=0, help="minimum Improved Initial Standard Attack copies")
     ap.add_argument("--no-art-poison", action="store_true", help="poison: don't require Art Charge poison")
+    buildfile.add_args(ap)
     args = ap.parse_args()
     model = Model(args.build, args.switch_add)
     relics = load(model)
     summary = []
+    out = buildfile.Collector(args, "Ironeye")
     for name, (normal, deep) in VESSELS.items():
         if args.vessel and args.vessel != name:
             continue
@@ -616,6 +622,7 @@ def main():
             print(f"=== {name}  normal {normal} / deep {deep}: no loadout meets the requirements\n")
             continue
         summary.append((res[0][0], name, breakdown(res[0][1] + res[0][2], model)))
+        out.add(name, normal, deep, res, lambda rs: breakdown(rs, model))
         print(f"=== {name}  normal {normal} / deep {deep}")
         for total, n, d in res[: args.top]:
             print(describe(total, n, d, normal, deep, model))
@@ -624,6 +631,7 @@ def main():
     for s, name, parts in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:30}  {format_parts(parts)}")
 
+    out.write()
 
 if __name__ == "__main__":
     main()

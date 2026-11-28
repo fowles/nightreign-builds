@@ -1,0 +1,284 @@
+{
+  "format": 1,
+  "name": "ironeye-poison",
+  "nightfarer": "Ironeye",
+  "writeup": "ironeye-poison.md",
+  "runs": [
+    {
+      "variant": "default",
+      "script": "scripts/ironeye.py",
+      "args": [
+        "--build",
+        "poison"
+      ],
+      "generated_at": "2026-11-28T22:39:00Z",
+      "relic_scan": "20261128T193306Z"
+    }
+  ],
+  "loadouts": [
+    {
+      "variant": "default",
+      "vessel": "Ironeye's Urn",
+      "rank": 1,
+      "normal_colors": "YGG",
+      "deep_colors": "YGG",
+      "normal": [
+        "R00156",
+        "R00066",
+        "R00911"
+      ],
+      "deep": [
+        "R00914",
+        "R02108",
+        "R01257"
+      ],
+      "score": {
+        "damage": 34.93,
+        "sustain": 18.06,
+        "utility": 9.5,
+        "penalties": -10.0,
+        "total": 52.5
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Ironeye's Chalice",
+      "rank": 1,
+      "normal_colors": "RGW",
+      "deep_colors": "RRG",
+      "normal": [
+        "R01041",
+        "R00066",
+        "R01911"
+      ],
+      "deep": [
+        "R00281",
+        "R02156",
+        "R01257"
+      ],
+      "score": {
+        "damage": 28.52,
+        "sustain": 15.96,
+        "utility": 12.5,
+        "penalties": -4.5,
+        "total": 52.48
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Forgotten Ironeye's Goblet",
+      "rank": 1,
+      "normal_colors": "YBR",
+      "deep_colors": "YGW",
+      "normal": [
+        "R00156",
+        "R00941",
+        "R00826"
+      ],
+      "deep": [
+        "R00914",
+        "R02108",
+        "R01257"
+      ],
+      "score": {
+        "damage": 33.97,
+        "sustain": 18.06,
+        "utility": 9.5,
+        "penalties": -10.0,
+        "total": 51.53
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R01041",
+        "R01911",
+        "R00826"
+      ],
+      "deep": [
+        "R00281",
+        "R02156",
+        "R00851"
+      ],
+      "score": {
+        "damage": 25.66,
+        "sustain": 13.61,
+        "utility": 12.5,
+        "penalties": -2.0,
+        "total": 49.77
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Ironeye's Goblet",
+      "rank": 1,
+      "normal_colors": "RBY",
+      "deep_colors": "RBY",
+      "normal": [
+        "R00826",
+        "R00941",
+        "R00156"
+      ],
+      "deep": [
+        "R00851",
+        "R01283",
+        "R00914"
+      ],
+      "score": {
+        "damage": 36.99,
+        "sustain": 11.84,
+        "utility": 9.5,
+        "penalties": -9.5,
+        "total": 48.83
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Soot-Covered Ironeye's Urn",
+      "rank": 1,
+      "normal_colors": "BYY",
+      "deep_colors": "BYY",
+      "normal": [
+        "R00842",
+        "R00156",
+        "R00955"
+      ],
+      "deep": [
+        "R01283",
+        "R00914",
+        "R00292"
+      ],
+      "score": {
+        "damage": 37.42,
+        "sustain": 9.78,
+        "utility": 9.5,
+        "penalties": -9.5,
+        "total": 47.21
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Sealed Ironeye's Urn",
+      "rank": 1,
+      "normal_colors": "GGY",
+      "deep_colors": "BBR",
+      "normal": [
+        "R00066",
+        "R00911",
+        "R00156"
+      ],
+      "deep": [
+        "R01283",
+        "R00969",
+        "R01215"
+      ],
+      "score": {
+        "damage": 31.29,
+        "sustain": 16.86,
+        "utility": 9.5,
+        "penalties": -10.5,
+        "total": 47.16
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Spirit Shelter Grail",
+      "rank": 1,
+      "normal_colors": "GGG",
+      "deep_colors": "GGG",
+      "normal": [
+        "R01392",
+        "R00066",
+        "R00911"
+      ],
+      "deep": [
+        "R02108",
+        "R01257",
+        "R00509"
+      ],
+      "score": {
+        "damage": 22.43,
+        "sustain": 18.06,
+        "utility": 9.5,
+        "penalties": -7.5,
+        "total": 42.49
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Sacred Erdtree Grail",
+      "rank": 1,
+      "normal_colors": "YYY",
+      "deep_colors": "YYY",
+      "normal": [
+        "R00156",
+        "R00492",
+        "R00955"
+      ],
+      "deep": [
+        "R01826",
+        "R00191",
+        "R01776"
+      ],
+      "score": {
+        "damage": 17.71,
+        "sustain": 13.75,
+        "utility": 14.0,
+        "penalties": -3.5,
+        "total": 41.97
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Decrepit Ironeye's Goblet",
+      "rank": 1,
+      "normal_colors": "BBG",
+      "deep_colors": "BGG",
+      "normal": [
+        "R00823",
+        "R00842",
+        "R00911"
+      ],
+      "deep": [
+        "R01283",
+        "R02075",
+        "R02122"
+      ],
+      "score": {
+        "damage": 27.4,
+        "sustain": 17.6,
+        "utility": 2.0,
+        "penalties": -5.5,
+        "total": 41.5
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R00823",
+        "R00842",
+        "R00941"
+      ],
+      "deep": [
+        "R01283",
+        "R00669",
+        "R00562"
+      ],
+      "score": {
+        "damage": 20.36,
+        "sustain": 19.23,
+        "utility": 2.0,
+        "penalties": -5.5,
+        "total": 36.09
+      }
+    }
+  ]
+}

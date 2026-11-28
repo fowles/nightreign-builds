@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "name": "undertaker-successive-curved",
+  "nightfarer": "Undertaker",
+  "writeup": "undertaker-successive-curved.md",
+  "runs": [
+    {
+      "variant": "default",
+      "script": "scripts/undertaker_successive.py",
+      "args": [
+        "--weapon",
+        "curved"
+      ],
+      "generated_at": "2026-11-28T22:46:05Z",
+      "relic_scan": "20261128T193306Z"
+    }
+  ],
+  "loadouts": [
+    {
+      "variant": "default",
+      "vessel": "Undertaker's Chalice",
+      "rank": 1,
+      "normal_colors": "GYW",
+      "deep_colors": "BGY",
+      "normal": [
+        "R01931",
+        "R00772",
+        "R02086"
+      ],
+      "deep": [
+        "R00669",
+        "R01257",
+        "R00128"
+      ],
+      "score": {
+        "damage": 49.87,
+        "sustain": 36.93,
+        "utility": 4.0,
+        "penalties": -21.55,
+        "total": 69.25
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Undertaker's Urn",
+      "rank": 1,
+      "normal_colors": "BGG",
+      "deep_colors": "BGG",
+      "normal": [
+        "R02086",
+        "R01931",
+        "R01101"
+      ],
+      "deep": [
+        "R00669",
+        "R01949",
+        "R01257"
+      ],
+      "score": {
+        "damage": 42.54,
+        "sustain": 36.93,
+        "utility": 4.0,
+        "penalties": -15.2,
+        "total": 68.27
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Sealed Undertaker's Urn (Fextralife colors)",
+      "rank": 1,
+      "normal_colors": "GGB",
+      "deep_colors": "YRR",
+      "normal": [
+        "R01931",
+        "R01101",
+        "R01031"
+      ],
+      "deep": [
+        "R01656",
+        "R00162",
+        "R00851"
+      ],
+      "score": {
+        "damage": 27.48,
+        "sustain": 39.32,
+        "utility": 4.5,
+        "penalties": -6.7,
+        "total": 64.6
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Sealed Undertaker's Urn",
+      "rank": 1,
+      "normal_colors": "GBB",
+      "deep_colors": "YRR",
+      "normal": [
+        "R01931",
+        "R01031",
+        "R00823"
+      ],
+      "deep": [
+        "R01656",
+        "R00162",
+        "R00379"
+      ],
+      "score": {
+        "damage": 11.9,
+        "sustain": 51.21,
+        "utility": 4.5,
+        "penalties": -3.7,
+        "total": 63.92
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Spirit Shelter Grail",
+      "rank": 1,
+      "normal_colors": "GGG",
+      "deep_colors": "GGG",
+      "normal": [
+        "R01931",
+        "R00722",
+        "R01101"
+      ],
+      "deep": [
+        "R00534",
+        "R01949",
+        "R01257"
+      ],
+      "score": {
+        "damage": 30.08,
+        "sustain": 38.1,
+        "utility": 4.0,
+        "penalties": -16.1,
+        "total": 56.07
+      }
+    }
+  ]
+}

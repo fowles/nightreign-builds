@@ -1,0 +1,558 @@
+{
+  "format": 1,
+  "name": "guardian-guard-tank",
+  "nightfarer": "Guardian",
+  "writeup": "guardian-guard-tank.md",
+  "runs": [
+    {
+      "variant": "0 curses",
+      "script": "scripts/guardian_sustain.py",
+      "args": [
+        "--max-curses",
+        "0"
+      ],
+      "generated_at": "2026-11-28T22:43:26Z",
+      "relic_scan": "20261128T193306Z"
+    },
+    {
+      "variant": "1 curse",
+      "script": "scripts/guardian_sustain.py",
+      "args": [
+        "--max-curses",
+        "1"
+      ],
+      "generated_at": "2026-11-28T22:48:58Z",
+      "relic_scan": "20261128T193306Z"
+    }
+  ],
+  "loadouts": [
+    {
+      "variant": "0 curses",
+      "vessel": "Guardian's Chalice",
+      "rank": 1,
+      "normal_colors": "BYW",
+      "deep_colors": "RBY",
+      "normal": [
+        "R01922",
+        "R00156",
+        "R00823"
+      ],
+      "deep": [
+        "R00249",
+        "R00318",
+        "R00211"
+      ],
+      "score": {
+        "damage": 17.88,
+        "sustain": 61.39,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 97.27
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Guardian's Urn",
+      "rank": 1,
+      "normal_colors": "RYY",
+      "deep_colors": "RYY",
+      "normal": [
+        "R01908",
+        "R00901",
+        "R00156"
+      ],
+      "deep": [
+        "R01176",
+        "R00211",
+        "R01966"
+      ],
+      "score": {
+        "damage": 23.62,
+        "sustain": 50.45,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 92.07
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Forgotten Guardian's Goblet",
+      "rank": 1,
+      "normal_colors": "GBB",
+      "deep_colors": "RBW",
+      "normal": [
+        "R00764",
+        "R01922",
+        "R00823"
+      ],
+      "deep": [
+        "R00249",
+        "R01755",
+        "R00211"
+      ],
+      "score": {
+        "damage": 11.52,
+        "sustain": 66.83,
+        "utility": 12.0,
+        "penalties": 0.0,
+        "total": 90.35
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Sealed Guardian's Urn",
+      "rank": 1,
+      "normal_colors": "YYR",
+      "deep_colors": "GGB",
+      "normal": [
+        "R00901",
+        "R00156",
+        "R02001"
+      ],
+      "deep": [
+        "R01867",
+        "R02108",
+        "R01755"
+      ],
+      "score": {
+        "damage": 18.02,
+        "sustain": 49.34,
+        "utility": 21.0,
+        "penalties": 0.0,
+        "total": 88.36
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Guardian's Goblet",
+      "rank": 1,
+      "normal_colors": "BBG",
+      "deep_colors": "BBG",
+      "normal": [
+        "R00115",
+        "R00823",
+        "R01182"
+      ],
+      "deep": [
+        "R01457",
+        "R01755",
+        "R01867"
+      ],
+      "score": {
+        "damage": 9.52,
+        "sustain": 55.97,
+        "utility": 21.0,
+        "penalties": 0.0,
+        "total": 86.49
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Soot-Covered Guardian's Urn",
+      "rank": 1,
+      "normal_colors": "RGG",
+      "deep_colors": "RGG",
+      "normal": [
+        "R01041",
+        "R01898",
+        "R01182"
+      ],
+      "deep": [
+        "R01176",
+        "R01502",
+        "R01867"
+      ],
+      "score": {
+        "damage": 22.58,
+        "sustain": 45.41,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 85.99
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R00115",
+        "R01922",
+        "R00823"
+      ],
+      "deep": [
+        "R01457",
+        "R00318",
+        "R01755"
+      ],
+      "score": {
+        "damage": 7.0,
+        "sustain": 66.98,
+        "utility": 12.0,
+        "penalties": 0.0,
+        "total": 85.98
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Sacred Erdtree Grail",
+      "rank": 1,
+      "normal_colors": "YYY",
+      "deep_colors": "YYY",
+      "normal": [
+        "R00901",
+        "R00156",
+        "R00151"
+      ],
+      "deep": [
+        "R00211",
+        "R01054",
+        "R01966"
+      ],
+      "score": {
+        "damage": 21.98,
+        "sustain": 45.01,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 84.99
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Decrepit Guardian's Goblet",
+      "rank": 1,
+      "normal_colors": "YGG",
+      "deep_colors": "YGG",
+      "normal": [
+        "R00901",
+        "R01182",
+        "R01101"
+      ],
+      "deep": [
+        "R00211",
+        "R01867",
+        "R02108"
+      ],
+      "score": {
+        "damage": 19.52,
+        "sustain": 47.31,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 84.84
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R01908",
+        "R02060",
+        "R01041"
+      ],
+      "deep": [
+        "R00249",
+        "R00998",
+        "R01176"
+      ],
+      "score": {
+        "damage": 21.98,
+        "sustain": 44.11,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 84.08
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Spirit Shelter Grail",
+      "rank": 1,
+      "normal_colors": "GGG",
+      "deep_colors": "GGG",
+      "normal": [
+        "R01898",
+        "R01182",
+        "R01101"
+      ],
+      "deep": [
+        "R01502",
+        "R01867",
+        "R02108"
+      ],
+      "score": {
+        "damage": 19.52,
+        "sustain": 41.92,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 79.44
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Guardian's Chalice",
+      "rank": 1,
+      "normal_colors": "BYW",
+      "deep_colors": "RBY",
+      "normal": [
+        "R01922",
+        "R00156",
+        "R00823"
+      ],
+      "deep": [
+        "R00437",
+        "R01755",
+        "R00211"
+      ],
+      "score": {
+        "damage": 15.0,
+        "sustain": 74.92,
+        "utility": 21.0,
+        "penalties": -1.5,
+        "total": 109.42
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Forgotten Guardian's Goblet",
+      "rank": 1,
+      "normal_colors": "GBB",
+      "deep_colors": "RBW",
+      "normal": [
+        "R01101",
+        "R01922",
+        "R00823"
+      ],
+      "deep": [
+        "R00437",
+        "R01755",
+        "R00211"
+      ],
+      "score": {
+        "damage": 16.5,
+        "sustain": 74.92,
+        "utility": 12.0,
+        "penalties": -1.5,
+        "total": 101.92
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Guardian's Urn",
+      "rank": 1,
+      "normal_colors": "RYY",
+      "deep_colors": "RYY",
+      "normal": [
+        "R02066",
+        "R00156",
+        "R00151"
+      ],
+      "deep": [
+        "R00437",
+        "R00211",
+        "R01966"
+      ],
+      "score": {
+        "damage": 25.27,
+        "sustain": 52.01,
+        "utility": 18.0,
+        "penalties": -1.5,
+        "total": 93.79
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R02001",
+        "R01041",
+        "R00813"
+      ],
+      "deep": [
+        "R00437",
+        "R01176",
+        "R01025"
+      ],
+      "score": {
+        "damage": 23.62,
+        "sustain": 62.23,
+        "utility": 9.0,
+        "penalties": -1.5,
+        "total": 93.35
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Guardian's Goblet",
+      "rank": 1,
+      "normal_colors": "BBG",
+      "deep_colors": "BBG",
+      "normal": [
+        "R00115",
+        "R00823",
+        "R01182"
+      ],
+      "deep": [
+        "R00318",
+        "R01755",
+        "R01949"
+      ],
+      "score": {
+        "damage": 7.0,
+        "sustain": 63.67,
+        "utility": 21.0,
+        "penalties": -0.5,
+        "total": 91.17
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Sealed Guardian's Urn",
+      "rank": 1,
+      "normal_colors": "YYR",
+      "deep_colors": "GGB",
+      "normal": [
+        "R01914",
+        "R00156",
+        "R00813"
+      ],
+      "deep": [
+        "R01949",
+        "R02108",
+        "R01755"
+      ],
+      "score": {
+        "damage": 8.0,
+        "sustain": 62.27,
+        "utility": 21.0,
+        "penalties": -0.5,
+        "total": 90.77
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Soot-Covered Guardian's Urn",
+      "rank": 1,
+      "normal_colors": "RGG",
+      "deep_colors": "RGG",
+      "normal": [
+        "R00813",
+        "R01182",
+        "R01101"
+      ],
+      "deep": [
+        "R00162",
+        "R01502",
+        "R01867"
+      ],
+      "score": {
+        "damage": 19.52,
+        "sustain": 53.07,
+        "utility": 18.0,
+        "penalties": -0.5,
+        "total": 90.1
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R01922",
+        "R01208",
+        "R00823"
+      ],
+      "deep": [
+        "R01457",
+        "R00306",
+        "R01755"
+      ],
+      "score": {
+        "damage": 13.85,
+        "sustain": 66.83,
+        "utility": 12.0,
+        "penalties": -3.0,
+        "total": 89.68
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Decrepit Guardian's Goblet",
+      "rank": 1,
+      "normal_colors": "YGG",
+      "deep_colors": "YGG",
+      "normal": [
+        "R00901",
+        "R01182",
+        "R01101"
+      ],
+      "deep": [
+        "R00211",
+        "R01999",
+        "R02108"
+      ],
+      "score": {
+        "damage": 16.5,
+        "sustain": 52.75,
+        "utility": 20.0,
+        "penalties": -1.5,
+        "total": 87.75
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Sacred Erdtree Grail",
+      "rank": 1,
+      "normal_colors": "YYY",
+      "deep_colors": "YYY",
+      "normal": [
+        "R00901",
+        "R00156",
+        "R00151"
+      ],
+      "deep": [
+        "R00211",
+        "R01054",
+        "R01201"
+      ],
+      "score": {
+        "damage": 17.88,
+        "sustain": 52.52,
+        "utility": 18.0,
+        "penalties": -3.0,
+        "total": 85.4
+      }
+    },
+    {
+      "variant": "1 curse",
+      "vessel": "Spirit Shelter Grail",
+      "rank": 1,
+      "normal_colors": "GGG",
+      "deep_colors": "GGG",
+      "normal": [
+        "R01182",
+        "R01101",
+        "R01924"
+      ],
+      "deep": [
+        "R01949",
+        "R01502",
+        "R01867"
+      ],
+      "score": {
+        "damage": 19.52,
+        "sustain": 46.45,
+        "utility": 18.0,
+        "penalties": -0.5,
+        "total": 83.47
+      }
+    }
+  ]
+}

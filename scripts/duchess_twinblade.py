@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
+import buildfile  # noqa: E402
 import raider_charged as rc  # noqa: E402
 
 STR_SWAP = "[Duchess] Improved Vigor and Strength, Reduced Mind"
@@ -182,12 +183,14 @@ def main():
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
     ap.add_argument("--need-str", action="store_true", help="require the Str +24 swap")
     ap.add_argument("--twinblade", type=float, default=rc.COVERAGE["twinblade"], help="twinblade coverage")
+    buildfile.add_args(ap)
     args = ap.parse_args()
     rc.CATEGORIES["damage"] = damage_table(args.twinblade)
     rc.WEIGHTS = {fam: w for fams in rc.CATEGORIES.values() for fam, w in fams.items()}
     rc.CATEGORY = {fam: cat for cat, fams in rc.CATEGORIES.items() for fam in fams}
     relics = rc.load()
     summary = []
+    out = buildfile.Collector(args, "Duchess")
     for name, (normal, deep) in rc.VESSELS.items():
         if args.vessel and args.vessel != name:
             continue
@@ -199,6 +202,7 @@ def main():
             print(f"--- {name}: no loadout meets the requirements")
             continue
         best = res[0][1] + res[0][2]
+        out.add(name, normal, deep, res, rc.breakdown)
         summary.append((res[0][0], name, rc.breakdown(best), has(best, STR_SWAP)))
         print(f"=== {name}  normal {normal} / deep {deep}")
         for total, n, d in res[: args.top]:
@@ -208,6 +212,7 @@ def main():
     for s, name, parts, swap in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:30}  {rc.format_parts(parts)}" + ("  STR SWAP" if swap else ""))
 
+    out.write()
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "name": "guardian-poke",
+  "nightfarer": "Guardian",
+  "writeup": "guardian-poke.md",
+  "runs": [
+    {
+      "variant": "3 ISA",
+      "script": "scripts/guardian_poke.py",
+      "args": [
+        "--min-isa",
+        "3"
+      ],
+      "generated_at": "2026-11-28T22:38:01Z",
+      "relic_scan": "20261128T193306Z"
+    },
+    {
+      "variant": "2 ISA",
+      "script": "scripts/guardian_poke.py",
+      "args": [
+        "--min-isa",
+        "2"
+      ],
+      "generated_at": "2026-11-28T22:38:02Z",
+      "relic_scan": "20261128T193306Z"
+    }
+  ],
+  "loadouts": [
+    {
+      "variant": "3 ISA",
+      "vessel": "Guardian's Chalice",
+      "rank": 1,
+      "normal_colors": "BYW",
+      "deep_colors": "RBY",
+      "normal": [
+        "R01922",
+        "R00156",
+        "R01208"
+      ],
+      "deep": [
+        "R01233",
+        "R02091",
+        "R01324"
+      ],
+      "score": {
+        "damage": 31.13,
+        "sustain": 48.93,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 98.06
+      }
+    },
+    {
+      "variant": "2 ISA",
+      "vessel": "Guardian's Chalice",
+      "rank": 1,
+      "normal_colors": "BYW",
+      "deep_colors": "RBY",
+      "normal": [
+        "R01922",
+        "R00156",
+        "R01208"
+      ],
+      "deep": [
+        "R01233",
+        "R02091",
+        "R00128"
+      ],
+      "score": {
+        "damage": 33.17,
+        "sustain": 56.28,
+        "utility": 18.0,
+        "penalties": -4.98,
+        "total": 102.47
+      }
+    }
+  ]
+}

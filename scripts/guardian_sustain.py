@@ -30,7 +30,11 @@ import argparse
 import itertools
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I drops the script dir from sys.path
+import buildfile  # noqa: E402
 
 DB = Path(__file__).resolve().parent.parent / "mfk-relicdb.json"
 
@@ -448,14 +452,17 @@ def main():
     ap.add_argument("--per-slot", type=int, default=80)
     ap.add_argument("--keep", type=int, default=2000)
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
+    buildfile.add_args(ap)
     args = ap.parse_args()
     relics = load()
     summary = []
+    out = buildfile.Collector(args, "Guardian")
     for name, (normal, deep) in VESSELS.items():
         if args.vessel and args.vessel != name:
             continue
         res = search(relics, normal, deep, args.per_slot, args.keep, args.max_curses)
         best = res[0][1] + res[0][2]
+        out.add(name, normal, deep, res, breakdown)
         has_rally = any(RALLY in r.fams for r in best)
         summary.append((res[0][0], name, breakdown(best), has_rally))
         print(f"=== {name}  normal {normal} / deep {deep}")
@@ -466,6 +473,7 @@ def main():
     for s, name, parts, has_rally in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:30}  {format_parts(parts)}" + ("" if has_rally else "  NO RALLY"))
 
+    out.write()
 
 if __name__ == "__main__":
     main()
