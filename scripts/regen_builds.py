@@ -67,13 +67,13 @@ def run(script, args, out, variant):
     return proc.returncode, proc.stderr.strip().splitlines()[-1:] if proc.stderr else []
 
 
-def regen(name):
+def regen(name, dest):
     """Rebuild one build file from scratch, its variants in RUNS order.
 
     Variants of one build run one after another (they share the output file).
     """
-    out = ROOT / "builds" / f"{name}.json"
-    tmp = ROOT / "builds" / ".regen" / f"{name}.json"  # same file name, so the build keeps its name
+    out = dest / f"{name}.json"
+    tmp = dest / ".regen" / f"{name}.json"  # same file name, so the build keeps its name
     tmp.parent.mkdir(exist_ok=True)
     tmp.unlink(missing_ok=True)
     for variant, script, args in RUNS[name]:
@@ -89,6 +89,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="*", help="builds to regenerate (default: all)")
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--out", type=Path, default=ROOT / "builds", help="directory to write build files to")
     args = ap.parse_args()
     names = args.names or list(RUNS)
     unknown = [n for n in names if n not in RUNS]
@@ -96,7 +97,7 @@ def main():
         ap.error(f"unknown builds: {unknown}")
     failed = False
     with ThreadPoolExecutor(args.jobs) as pool:
-        for msg in pool.map(regen, names):
+        for msg in pool.map(lambda n: regen(n, args.out), names):
             print(msg)
             failed = failed or msg.startswith("FAILED")
     sys.exit(1 if failed else 0)

@@ -634,4 +634,8 @@ def main():
     out.write()
 
 if __name__ == "__main__":
-    main()
+    # The search now runs on the shared engine (scripts/scoring, scripts/configs/ironeye.py).
+    # The code above stays until the parity tests that compare against it are retired.
+    from scoring.cli import run
+
+    run("ironeye")

@@ -5,8 +5,6 @@ effect weights in make_categories(), and overrides hooks only where the build
 needs logic that tables can't express. Instances never share mutable state,
 so any number of builds (and variants) can score side by side.
 """
-from collections import Counter
-
 from .damage import coverage_slices, damage_points
 from .model import CATEGORIES, POINTS_PER_PCT, RALLY, Pct
 from .sustain import sustain_points
@@ -24,7 +22,7 @@ class Ctx:
         self.pcts = []  # multiplicative effects (Pct), combined after hooks
         self.tiers = {}  # family -> best tier on the loadout (every non-Dormant family)
         self.best = {}  # (family, category) -> best non-stacking positive value
-        self.curses = Counter()
+        self.curses = {}
         self.dormant = []
         self.starts = []  # starting-armament affinities
         self.slices = None
@@ -71,6 +69,9 @@ class Build:
             for fam, w in fams.items():
                 self.table.setdefault(fam, []).append((cat, w))
         self._solo = {}
+        self._prep = {}
+        self._tiers = {}
+        self._slices = None
 
     # ---------------------------------------------------------- config surface
 
@@ -90,6 +91,46 @@ class Build:
 
     def broken(self, relics):
         return [name for name, ok in self.requirements().items() if not ok(relics)]
+
+    # ---------------------------------------------------------- command line / search
+
+    PARAM_ARGS = {}  # param -> extra argparse kwargs (help, choices, required, flag)
+    search_defaults = {}  # top / per_slot / keep defaults for the CLI
+
+    @classmethod
+    def add_args(cls, ap):
+        """One flag per param: `min_isa` -> `--min-isa`; bools are store_true flags."""
+        for p, default in cls.PARAMS.items():
+            kw = dict(cls.PARAM_ARGS.get(p, {}))
+            flag = kw.pop("flag", "--" + p.replace("_", "-"))
+            if isinstance(default, bool):
+                ap.add_argument(flag, dest=p, action="store_true", **kw)
+            else:
+                kw.setdefault("default", default)
+                if default is not None and "type" not in kw and "choices" not in kw:
+                    kw["type"] = type(default)
+                ap.add_argument(flag, dest=p, **kw)
+
+    @classmethod
+    def from_args(cls, args):
+        return cls(**{p: getattr(args, p) for p in cls.PARAMS})
+
+    def run_special(self, args):
+        """Handle a non-search mode (e.g. --inventory); True if handled."""
+        return False
+
+    def vessel_ok(self, normal, deep):
+        """Skip vessels that can't hold the build's locked relics."""
+        return True
+
+    def search_opts(self, args, relics, normal, deep):
+        """SearchOpts for one vessel, or None if the vessel can't hold a fixed side."""
+        from .search import SearchOpts
+
+        return SearchOpts(per_slot=args.per_slot, keep=args.keep, max_curses=args.max_curses)
+
+    def summary_flags(self, relics):
+        return "" if self.has_rally(relics) else "NO RALLY"
 
     # ---------------------------------------------------------- effect constructors
 
@@ -137,7 +178,10 @@ class Build:
     # ---------------------------------------------------------- hooks
 
     def base_slices(self, ctx):
-        return coverage_slices(self.coverage)
+        """Damage slices before hooks. Hooks replace ctx.slices rather than mutate it."""
+        if self._slices is None:
+            self._slices = tuple(coverage_slices(self.coverage))
+        return self._slices
 
     def hook_effects(self, ctx):
         """Add loadout-level effects: Pcts, flat points, slices, bars lost, report entries."""
@@ -157,32 +201,54 @@ class Build:
 
     # ---------------------------------------------------------- scoring
 
+    def prep(self, relic):
+        """A relic's contributions under this build's tables, cached per relic."""
+        p = self._prep.get(relic.id)
+        if p is not None:
+            return p
+        always, best, tiers = [], [], []
+        for fam, tier, text in relic.parsed:
+            tiers.append((fam, tier))
+            for cat, v in self.weights(fam, tier, text):
+                # Attack buffs and negative values (stat swaps) always apply; other positives take the max.
+                if fam in self.stacking or v < 0:
+                    always.append((cat, v))
+                elif v > 0:
+                    best.append(((fam, cat), v))
+        p = self._prep[relic.id] = (tiers, always, best, relic.unverified and self.unverified_penalty * len(relic.unverified))
+        return p
+
     def collect(self, relics, report=None):
         """Gather a loadout's effects into a Ctx (before hooks)."""
         ctx = Ctx(relics, report)
         parts = ctx.parts
+        tiers, best, curses, pcts = ctx.tiers, ctx.best, ctx.curses, ctx.pcts
         for r in relics:
-            for fam, tier, text in r.parsed:
-                ctx.tiers[fam] = max(ctx.tiers.get(fam, -1), tier)
-                for cat, v in self.weights(fam, tier, text):
-                    # Attack buffs and negative values (stat swaps) always apply; other positives take the max.
-                    if fam in self.stacking or v < 0:
-                        if isinstance(v, Pct):
-                            ctx.pcts.append(v)
-                        else:
-                            parts[cat] += v
-                    elif v > ctx.best.get((fam, cat), 0):
-                        ctx.best[(fam, cat)] = v
-            ctx.curses.update(r.curses)
+            rt, always, rbest, unverified = self.prep(r)
+            for fam, tier in rt:
+                if tier > tiers.get(fam, -1):
+                    tiers[fam] = tier
+            for cat, v in always:
+                if isinstance(v, Pct):
+                    pcts.append(v)
+                else:
+                    parts[cat] += v
+            for key, v in rbest:
+                if v > best.get(key, 0):
+                    best[key] = v
+            for c in r.curses:
+                curses[c] = curses.get(c, 0) + 1
             ctx.dormant += r.dormant
             ctx.starts += r.start
-            parts["penalties"] += self.unverified_penalty * len(r.unverified)
-        for (fam, cat), v in ctx.best.items():
+            if unverified:
+                parts["penalties"] += unverified
+        for (fam, cat), v in best.items():
             if isinstance(v, Pct):
-                ctx.pcts.append(v)
+                pcts.append(v)
             else:
                 parts[cat] += v
-        ctx.maxhp_curse = [self.curse_maxhp[c] for c, n in ctx.curses.items() if c in self.curse_maxhp for _ in range(n)]
+        if self.curse_maxhp:
+            ctx.maxhp_curse = [self.curse_maxhp[c] for c, n in curses.items() if c in self.curse_maxhp for _ in range(n)]
         ctx.slices = self.base_slices(ctx)
         return ctx
 
@@ -212,4 +278,12 @@ class Build:
         return s
 
     def has_rally(self, relics):
-        return any(r.has(self.rally) for r in relics)
+        rally = self.rally
+        return any(rally in self.prep_tiers(r) for r in relics)
+
+    def prep_tiers(self, relic):
+        """family -> tier on one relic (cached)."""
+        d = self._tiers.get(relic.id)
+        if d is None:
+            d = self._tiers[relic.id] = dict(self.prep(relic)[0])
+        return d

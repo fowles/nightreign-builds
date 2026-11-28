@@ -509,4 +509,8 @@ def main():
     out.write()
 
 if __name__ == "__main__":
-    main()
+    # The search now runs on the shared engine (scripts/scoring, scripts/configs/raider_charged.py).
+    # The functions above stay until the scripts that patch this module have migrated.
+    from scoring.cli import run
+
+    run("raider_charged")

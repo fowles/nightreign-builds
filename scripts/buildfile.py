@@ -13,7 +13,8 @@ Format (version 1):
       "writeup": "guardian-guard-tank.md",    # in builds/, or null
       "runs": [                               # one per variant written into the file
         {"variant": "0 curses", "script": "scripts/guardian_sustain.py",
-         "args": ["--max-curses", "0"], "generated_at": "...", "relic_scan": "..."}
+         "args": ["--max-curses", "0"], "generated_at": "...", "relic_scan": "...",
+         "scorer": {"config": "guardian_sustain", "params": {}}}   # how to re-score these loadouts
       ],
       "loadouts": [
         {"variant": "0 curses", "vessel": "Guardian's Chalice", "rank": 1,
@@ -74,9 +75,10 @@ class Collector:
     Does nothing unless the script was run with --json.
     """
 
-    def __init__(self, args, nightfarer):
+    def __init__(self, args, nightfarer, scorer=None):
         self.args = args
         self.nightfarer = nightfarer
+        self.scorer = scorer  # {"config", "params"} that scored these loadouts
         self.loadouts = []
 
     def add(self, vessel, normal, deep, results, breakdown):
@@ -131,6 +133,7 @@ class Collector:
             "args": _script_args(sys.argv[1:]),
             "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "relic_scan": _relic_scan(),
+            "scorer": self.scorer,
         })
         order = {r["variant"]: i for i, r in enumerate(build["runs"])}
         build["loadouts"] = sorted(
