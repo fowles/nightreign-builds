@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import functools
 import hashlib
 import json
 import os
@@ -119,26 +120,39 @@ class Segment:
     alternates: list = field(default_factory=list)
 
 
-def cursor_cell(gray) -> int:
-    """Index (row * GRID_COLS + col) of the highlighted grid cell, or -1."""
-    h, w = gray.shape
+@functools.cache
+def cursor_boxes(h, w):
+    """Corner indices of each cell's cursor-frame ring for a frame of this size: the grid's
+    bounding box (y0, y1, x0, x1), then outer and inner box corners relative to it, as
+    (rows, cols) index arrays into its integral image, and each ring's area."""
     sx, sy = w / REF_W, h / REF_H
-    ii = cv2.integral(gray)
-
-    def box(x0, y0, x1, y1):
-        return ii[y1, x1] - ii[y0, x1] - ii[y1, x0] + ii[y0, x0]
-
-    vals = []
+    o0, o1 = (CURSOR_HALF + 2) * sx, (CURSOR_HALF + 3) * sx
+    i0, i1 = (CURSOR_HALF - 3) * sx, (CURSOR_HALF - 2) * sx
+    outer, inner, area = [], [], []
     for r in range(GRID_ROWS):
         for c in range(GRID_COLS):
             cx, cy = (GRID_X0 + c * GRID_DX) * sx, (GRID_Y0 + r * GRID_DY) * sy
-            o0, o1 = (CURSOR_HALF + 2) * sx, (CURSOR_HALF + 3) * sx
-            i0, i1 = (CURSOR_HALF - 3) * sx, (CURSOR_HALF - 2) * sx
-            outer = box(int(cx - o0), int(cy - o0), int(cx + o1), int(cy + o1))
-            inner = box(int(cx - i0), int(cy - i0), int(cx + i1), int(cy + i1))
-            area = (int(cx + o1) - int(cx - o0)) ** 2 - (int(cx + i1) - int(cx - i0)) ** 2
-            vals.append((outer - inner) / max(area, 1))
-    vals = np.array(vals)
+            outer.append((int(cx - o0), int(cy - o0), int(cx + o1), int(cy + o1)))
+            inner.append((int(cx - i0), int(cy - i0), int(cx + i1), int(cy + i1)))
+            area.append((int(cx + o1) - int(cx - o0)) ** 2 - (int(cx + i1) - int(cx - i0)) ** 2)
+    outer, inner = np.array(outer), np.array(inner)
+    x0, y0 = outer[:, 0].min(), outer[:, 1].min()
+    x1, y1 = outer[:, 2].max() + 1, outer[:, 3].max() + 1
+    # box sum = ii[y1, x1] - ii[y0, x1] - ii[y1, x0] + ii[y0, x0], in grid-crop coordinates
+    def corners(b):
+        bx0, by0, bx1, by1 = (b - [x0, y0, x0, y0]).T
+        return np.stack([by1, by0, by1, by0]), np.stack([bx1, bx1, bx0, bx0])
+    return (y0, y1, x0, x1), corners(outer), corners(inner), np.maximum(np.array(area), 1)
+
+
+_SIGNS = np.array([1, -1, -1, 1])[:, None]
+
+
+def cursor_cell(gray) -> int:
+    """Index (row * GRID_COLS + col) of the highlighted grid cell, or -1."""
+    (y0, y1, x0, x1), outer, inner, area = cursor_boxes(*gray.shape)
+    ii = cv2.integral(gray[y0:y1, x0:x1]).astype(np.int64)
+    vals = ((_SIGNS * ii[outer]).sum(0) - (_SIGNS * ii[inner]).sum(0)) / area
     k = int(vals.argmax())
     return k if vals[k] - np.median(vals) > CURSOR_MIN_CONTRAST else -1
 
@@ -191,7 +205,7 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
         if not ok:
             break
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        cell = cursor_cell(gray.astype(np.float32))
+        cell = cursor_cell(gray)
         sig = cv2.resize(crop(gray, PANEL), (128, 36)).astype(np.float32)
         new_relic = cell >= 0 and last_cell >= 0 and advanced(last_cell, cell)
         if cell >= 0:
