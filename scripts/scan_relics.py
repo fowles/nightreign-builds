@@ -40,7 +40,8 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
-from concurrent.futures import ProcessPoolExecutor
+from collections.abc import Iterator
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -169,19 +170,24 @@ def advanced(prev_cell: int, cell: int) -> bool:
     return (d if d >= 0 else d + GRID_COLS) > 0
 
 
-def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
+def open_video(path: Path):
+    """-> (capture, fps, frame shape (h, w))"""
     cap = cv2.VideoCapture(str(path))
     if not cap.isOpened():
         sys.exit(f"cannot open {path}")
-    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
-    segs: list[Segment] = []
+    shape = (int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)), int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)))
+    return cap, cap.get(cv2.CAP_PROP_FPS) or 30.0, shape
+
+
+def segment_video(cap) -> Iterator[Segment]:
+    """Decode the video, yielding each relic's Segment as soon as the cursor leaves it."""
     relic_start = 0
     runs = []  # stable panel runs in the current relic: [length, [(sharpness, crop, sig)]]
     prev_sig, last_cell, i = None, -1, 0
 
     def close_relic(end_i):
         if not runs:
-            return
+            return None
         # Read the longest stable run. Other runs are fades, flicker, or the next relic's
         # panel appearing just before the cursor is seen to move, so the retry frame comes
         # from the same run.
@@ -197,8 +203,8 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
         others = sorted((fr for r in runs if r is not best for fr in r[1]
                          if float(np.abs(fr[2] - main_sig).mean()) < SAME_PANEL_DIFF),
                         key=lambda fr: -fr[0])
-        segs.append(Segment(relic_start, end_i, [fr[1] for fr in kept[:RUN_FRAMES]],
-                            [fr[1] for fr in others[:MAX_ALTERNATES]]))
+        return Segment(relic_start, end_i, [fr[1] for fr in kept[:RUN_FRAMES]],
+                       [fr[1] for fr in others[:MAX_ALTERNATES]])
 
     while True:
         ok, frame = cap.read()
@@ -211,7 +217,8 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
         if cell >= 0:
             last_cell = cell
         if new_relic:
-            close_relic(i - 1)
+            if sg := close_relic(i - 1):
+                yield sg
             relic_start, runs = i, []
         if (new_relic or not runs or prev_sig is None
                 or float(np.abs(sig - prev_sig).mean()) > CHANGE_THRESHOLD):
@@ -222,10 +229,9 @@ def segment_video(path: Path) -> tuple[list[Segment], float, tuple[int, int]]:
         if len(run[1]) > 16:  # a sample of the run is enough; bound memory
             run[1] = run[1][::2]
         prev_sig, i = sig, i + 1
-    close_relic(i - 1)
-    shape = (int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)), int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)))
+    if sg := close_relic(i - 1):
+        yield sg
     cap.release()
-    return segs, fps, shape
 
 
 def uncrop(keep_img, shape):
@@ -942,21 +948,33 @@ def main():
     print(f"vocab: {len(vocab.names)} names, {len(vocab.effects)} effects, "
           f"{len(vocab.curses)} curses from {args.prev} and {args.fixed}", file=sys.stderr)
 
-    segs, fps, shape = segment_video(args.video)
-    print(f"relics (cursor steps): {len(segs)} at {fps:.2f} fps", file=sys.stderr)
+    cap, fps, shape = open_video(args.video)
     if args.debug_dir:
         args.debug_dir.mkdir(parents=True, exist_ok=True)
-        for k, sg in enumerate(segs):
-            cv2.imwrite(str(args.debug_dir / f"{k:05d}_{sg.start_f / fps:08.2f}.png"),
-                        crop(uncrop(sg.frames[0], shape), PANEL))
+    # Workers OCR each relic while the video is still being decoded. A bounded number of
+    # relics are in flight, so their frames don't pile up in memory.
+    workers = args.jobs or os.cpu_count() or 1
+    segs, readings, pending = [], {}, set()
 
-    readings = [None] * len(segs)
-    jobs = ((k, sg.frames, sg.alternates, shape) for k, sg in enumerate(segs))
-    with ProcessPoolExecutor(args.jobs, initializer=_init_worker, initargs=(vocab,)) as ex:
-        for k, raws, alts in ex.map(_ocr_job, jobs, chunksize=8):
+    def collect(done):
+        for fut in done:
+            k, raws, alts = fut.result()
             readings[k] = (raws, alts)
-    for sg in segs:
-        sg.frames = sg.alternates = None
+
+    with ProcessPoolExecutor(workers, initializer=_init_worker, initargs=(vocab,)) as ex:
+        for k, sg in enumerate(segment_video(cap)):
+            if args.debug_dir:
+                cv2.imwrite(str(args.debug_dir / f"{k:05d}_{sg.start_f / fps:08.2f}.png"),
+                            crop(uncrop(sg.frames[0], shape), PANEL))
+            pending.add(ex.submit(_ocr_job, (k, sg.frames, sg.alternates, shape)))
+            sg.frames = sg.alternates = None
+            segs.append(sg)
+            if len(pending) >= 4 * workers:
+                done, pending = wait(pending, return_when=FIRST_COMPLETED)
+                collect(done)
+        collect(wait(pending)[0])
+    print(f"relics (cursor steps): {len(segs)} at {fps:.2f} fps", file=sys.stderr)
+    readings = [readings[k] for k in range(len(segs))]
     learned = learn_vocab([raws[0] for raws, _ in readings], vocab)
     for attr, texts in learned.items():
         for t in texts:
