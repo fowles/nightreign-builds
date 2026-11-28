@@ -5,7 +5,8 @@ This project is for designing **Elden Ring Nightreign** relic loadouts for **Dee
 ## Data
 
 - `mfk-relicdb.json` is my full relic inventory, produced by a video-scan pipeline.
-  - `scripts/scan_relics.py` rebuilds it from a recording of the Relic Rites grid (`mfk-relic.mp4`, not in git): `uv run scripts/scan_relics.py mfk-relic.mp4 -o new-relicdb.json`. It reuses `relic_id`s from `--prev` (default `mfk-relicdb.json`) and writes a fresh file; replacing the inventory is a manual step.
+  - `scripts/scan_relics.py` rebuilds it from a recording of the Relic Rites grid (`mfk-relic.mp4`, not in git): `uv run scripts/scan_relics.py mfk-relic.mp4 -o new-relicdb.json`. It reuses `relic_id`s from `--prev` (default `mfk-relicdb.json`) and writes a fresh file; replacing the inventory is a manual step. The video predates the sale of the 75 relics pruned in commit `852b4ac`, so a scan of it shows them again.
+  - `reference/fixed-relics.json` lists every fixed-effect relic (remembrance, Nightlord, Small Jar Bazaar, Collector Signboard), compiled from eldenring.wiki.gg and cross-checked with Fextralife. The scanner uses it as vocabulary. `python -I scripts/check_fixed_relics.py <db>` checks a DB against it and exits 1 on a mismatch.
   - `relics[]`: each entry has `relic_id`, `status` (only use `active`), and `relic`:
     - `name`, `color` (Red/Blue/Yellow/Green), `kind` (`standard` | `deep`)
     - `effects[]`: `{text, curse}`. `curse` is null or the drawback attached to that specific effect.

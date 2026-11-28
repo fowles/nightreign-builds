@@ -25,7 +25,7 @@ Run with --debug-dir to see the panel crop read for every relic.
 
 Usage:
   uv run scripts/scan_relics.py mfk-relic.mp4 -o new-relicdb.json \
-      [--prev mfk-relicdb.json] [--min-effects 2] [--debug-dir DIR] [--source URL]
+      [--prev mfk-relicdb.json] [--min-effects N] [--debug-dir DIR] [--source URL]
 """
 
 from __future__ import annotations
@@ -361,6 +361,17 @@ class Vocab:
         # effect texts the previous scan was unsure of; trusted once this scan agrees
         self.unconfirmed = sorted(set(unconfirmed) - set(effects))
 
+    def add_fixed(self, fixed):
+        """Add the fixed-relic reference: its texts are known-good vocabulary, and its color
+        and kind win for unique names (a previous DB may lack a relic, or have it wrong)."""
+        self.names = sorted({*self.names, *(r["name"] for r in fixed)})
+        texts = {e["text"] for r in fixed for e in r["effects"]}
+        self.effects = sorted({*self.effects, *texts})
+        self.unconfirmed = sorted(set(self.unconfirmed) - texts)
+        for r in fixed:
+            if r["name"] not in GENERIC_NAMES:
+                self.name_attrs[r["name"]] = (r["color"], r["kind"])
+
     @classmethod
     def from_db(cls, db):
         names, effects, curses = set(), set(), set()
@@ -662,8 +673,11 @@ def main():
     ap.add_argument("-o", "--out", type=Path, required=True)
     ap.add_argument("--prev", type=Path, default=Path("mfk-relicdb.json"),
                     help="previous DB: vocabulary + relic_ids to reuse (default: %(default)s)")
-    ap.add_argument("--min-effects", type=int, default=2,
-                    help="drop relics with fewer effects, as the old DB did (default: %(default)s)")
+    ap.add_argument("--fixed", type=Path, default=Path(__file__).resolve().parent.parent
+                    / "reference" / "fixed-relics.json",
+                    help="fixed-relic reference, used as vocabulary (default: %(default)s)")
+    ap.add_argument("--min-effects", type=int, default=1,
+                    help="drop relics with fewer effects (default: %(default)s, keep all)")
     ap.add_argument("--source", default=None, help="recorded as scans[].source (default: video path)")
     ap.add_argument("--debug-dir", type=Path, help="write one panel crop per relic here")
     ap.add_argument("-j", "--jobs", type=int, default=None)
@@ -671,8 +685,10 @@ def main():
 
     prev_db = json.loads(args.prev.read_text()) if args.prev and args.prev.exists() else {}
     vocab = Vocab.from_db(prev_db)
+    if args.fixed and args.fixed.exists():
+        vocab.add_fixed(json.loads(args.fixed.read_text())["relics"])
     print(f"vocab: {len(vocab.names)} names, {len(vocab.effects)} effects, "
-          f"{len(vocab.curses)} curses from {args.prev}", file=sys.stderr)
+          f"{len(vocab.curses)} curses from {args.prev} and {args.fixed}", file=sys.stderr)
 
     segs, fps, shape = segment_video(args.video)
     print(f"relics (cursor steps): {len(segs)} at {fps:.2f} fps", file=sys.stderr)

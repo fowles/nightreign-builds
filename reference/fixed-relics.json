@@ -1,0 +1,2435 @@
+{
+  "version": 1,
+  "description": "Relics whose name and effects never vary: remembrance and Nightlord relics (unique names), Small Jar Bazaar and Collector Signboard relics (generic Scene names, fixed effects). Effects are in wiki.gg order; the game may show them in another order. All are standard relics with no curses.",
+  "sources": [
+    "https://eldenring.wiki.gg/wiki/Nightreign:Relics",
+    "https://eldenring.wiki.gg/wiki/Nightreign:Merchant_Inventories",
+    "https://eldenring.wiki.gg/wiki/Nightreign:Collector_Signboard",
+    "https://eldenring.wiki.gg/wiki/Nightreign:Remembrance_Quests",
+    "https://eldenringnightreign.wiki.fextralife.com/Relics",
+    "https://eldenring.fandom.com/wiki/Collector_Signboard"
+  ],
+  "compiled": "2026-11-28",
+  "relics": [
+    {
+      "name": "Fell Omen Fetish",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Switching Weapons Boosts Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Improved Throwing Knife Damage",
+          "curse": null
+        },
+        {
+          "text": "Vigor +1",
+          "curse": null
+        }
+      ],
+      "category": "other",
+      "obtained": "Defeat the Fell Omen during the tutorial.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Fell_Omen_Fetish"
+    },
+    {
+      "name": "Old Pocketwatch",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "FP Restoration upon Successive Attacks",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +3",
+          "curse": null
+        }
+      ],
+      "category": "other",
+      "obtained": "Obtain randomly from a failed expedition, or defeat Gladius, Beast of Night for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Old_Pocketwatch"
+    },
+    {
+      "name": "Besmirched Frame",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Taking attacks improves attack power",
+          "curse": null
+        },
+        {
+          "text": "Faith +3",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from the Small Jar Bazaar for 1500 Murk.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Besmirched_Frame"
+    },
+    {
+      "name": "Slate Whetstone",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Wylder] Standard attacks enhanced with fiery follow-ups when using Character Skill (greatsword only)",
+          "curse": null
+        },
+        {
+          "text": "Physical Attack Up",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Wylder's first Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Slate_Whetstone"
+    },
+    {
+      "name": "Silver Tear",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Wylder] Art gauge greatly filled when ability is activated",
+          "curse": null
+        },
+        {
+          "text": "Ultimate Art Auto Charge +3",
+          "curse": null
+        },
+        {
+          "text": "Arcane +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Wylder's third Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Silver_Tear"
+    },
+    {
+      "name": "The Wylder's Earring",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Wylder] Art activation spreads fire in area",
+          "curse": null
+        },
+        {
+          "text": "[Wylder] +1 additional Character Skill use",
+          "curse": null
+        },
+        {
+          "text": "Stamina Recovery upon Landing Attacks",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Defeat the Night Aspect as Wylder while equipping the Silver Tear and watch his unique ending.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:The_Wylder's_Earring"
+    },
+    {
+      "name": "Stone Stake",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Guardian] Increased duration for Character Skill",
+          "curse": null
+        },
+        {
+          "text": "Character Skill Cooldown Reduction +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Guardian's first Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Stone_Stake"
+    },
+    {
+      "name": "Third Volume",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Guardian] Creates whirlwind when charging halberd attacks",
+          "curse": null
+        },
+        {
+          "text": "HP Restoration upon Halberd Attacks",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Guardian's third Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Third_Volume"
+    },
+    {
+      "name": "Cracked Witch's Brooch",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Guardian] Slowly restores nearby allies' HP while Art is active",
+          "curse": null
+        },
+        {
+          "text": "[Guardian] Successful guards send out shockwaves while ability is active",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Guardian's fourth Remembrance Quest, and choose to punish the Recluse.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Cracked_Witch's_Brooch"
+    },
+    {
+      "name": "Witch's Brooch",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Guardian] Slowly restores nearby allies' HP while Art is active",
+          "curse": null
+        },
+        {
+          "text": "[Guardian] Successful guards send out shockwaves while ability is active",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Guardian's fourth Remembrance Quest, and choose to forgive the Recluse.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Witch's_Brooch"
+    },
+    {
+      "name": "Cracked Sealing Wax",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Ironeye] Extends duration of weak point",
+          "curse": null
+        },
+        {
+          "text": "Critical Hits Earn Runes",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Ironeye's first Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Cracked_Sealing_Wax"
+    },
+    {
+      "name": "Edge of Order",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Ironeye] Boosts thrusting counterattacks after executing Art",
+          "curse": null
+        },
+        {
+          "text": "Starting armament deals holy damage",
+          "curse": null
+        },
+        {
+          "text": "Improved Bow Attack Power",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Ironeye's second Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Edge_of_Order"
+    },
+    {
+      "name": "Golden Dew",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Duchess] Improved Character Skill Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Boosts Attack Power of Added Affinity Attacks",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Duchess' first Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Golden_Dew"
+    },
+    {
+      "name": "Crown Medal",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Duchess] Reprise events upon nearby enemies by landing the final blow of a chain attack with dagger",
+          "curse": null
+        },
+        {
+          "text": "Improved Dagger Attack Power",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Duchess' third Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Crown_Medal"
+    },
+    {
+      "name": "Blessed Iron Coin",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Duchess] Defeating enemies while Art is active ups attack power",
+          "curse": null
+        },
+        {
+          "text": "Continuous HP Recovery",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Duchess' fourth Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Blessed_Iron_Coin"
+    },
+    {
+      "name": "Torn Braided Cord",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Raider] Damage taken while using Character Skill improves attack power and stamina",
+          "curse": null
+        },
+        {
+          "text": "Strength +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Raider's first Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Torn_Braided_Cord"
+    },
+    {
+      "name": "Black Claw Necklace",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Defeating enemies near Totem Stela restores HP",
+          "curse": null
+        },
+        {
+          "text": "Defeating enemies fills more of the Art gauge",
+          "curse": null
+        },
+        {
+          "text": "Poise +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Raider's third Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Black_Claw_Necklace"
+    },
+    {
+      "name": "Small Makeup Brush",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Revenant] Power up while fighting alongside family",
+          "curse": null
+        },
+        {
+          "text": "Increased rune acquisition for self and allies",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Revenant's first Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Small_Makeup_Brush"
+    },
+    {
+      "name": "Old Portrait",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Revenant] Trigger ghostflame explosion during Ultimate Art activation",
+          "curse": null
+        },
+        {
+          "text": "[Revenant] Expend own HP to fully heal nearby allies when activating Art",
+          "curse": null
+        },
+        {
+          "text": "Defeating enemies fills more of the Art gauge",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Revenant's third Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Old_Portrait"
+    },
+    {
+      "name": "Vestige of Night",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Recluse] Collecting affinity residue activates Terra Magica",
+          "curse": null
+        },
+        {
+          "text": "Magic Attack Power Up +2",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Recluse's first Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Vestige_of_Night"
+    },
+    {
+      "name": "Bone-Like Stone",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Recluse] Activating Ultimate Art raises Max HP",
+          "curse": null
+        },
+        {
+          "text": "[Recluse] Suffer blood loss and increase attack power upon Art activation",
+          "curse": null
+        },
+        {
+          "text": "Intelligence +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Recluse's third Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Bone-Like_Stone"
+    },
+    {
+      "name": "Blessed Flowers",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Executor] While Character Skill is active, unlocking use of cursed sword restores HP",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Executor's first Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Blessed_Flowers"
+    },
+    {
+      "name": "Golden Sprout",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Executor] Roaring restores HP while Art is active",
+          "curse": null
+        },
+        {
+          "text": "HP Recovery From Successful Guarding",
+          "curse": null
+        },
+        {
+          "text": "Slowly restore HP for self and nearby allies when HP is low",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Executor's second Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Golden_Sprout"
+    },
+    {
+      "name": "Cleansing Tear",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Scholar] Continuous damage inflicted on targets threaded by Ultimate Art",
+          "curse": null
+        },
+        {
+          "text": "Improved Affinity Damage Negation",
+          "curse": null
+        },
+        {
+          "text": "Defeating enemies fills more of the Art gauge",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Scholar's second Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Cleansing_Tear"
+    },
+    {
+      "name": "Note \"My Dear Successor\"",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Scholar] Allies targeted by Character Skill gain boosted attack",
+          "curse": null
+        },
+        {
+          "text": "[Scholar] Prevent slowing of Character Skill progress",
+          "curse": null
+        },
+        {
+          "text": "Character Skill Cooldown Reduction +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Scholar's third Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Note_%22My_Dear_Successor%22"
+    },
+    {
+      "name": "Leather Monocle Case",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Undertaker] Physical attacks boosted while assist effect from incantation is active for self",
+          "curse": null
+        },
+        {
+          "text": "Extended Spell Duration",
+          "curse": null
+        },
+        {
+          "text": "Physical Attack Up +2",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Undertaker's first Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Leather_Monocle_Case"
+    },
+    {
+      "name": "Glass Necklace",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Undertaker] Activating Ultimate Art increases attack power",
+          "curse": null
+        },
+        {
+          "text": "Successive Attacks Boost Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Ultimate Art Auto Charge +3",
+          "curse": null
+        }
+      ],
+      "category": "remembrance",
+      "obtained": "Complete the Undertaker's third Remembrance Quest.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Glass_Necklace"
+    },
+    {
+      "name": "Night of the Beast",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Stamina Recovery upon Landing Attacks +1",
+          "curse": null
+        },
+        {
+          "text": "Starting armament deals fire damage",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Gladius, Beast of Night for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Night_of_the_Beast"
+    },
+    {
+      "name": "Night of the Baron",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Critical Hits +1",
+          "curse": null
+        },
+        {
+          "text": "Critical hits fill more of the Art gauge",
+          "curse": null
+        },
+        {
+          "text": "Critical Hit Boosts Stamina Recovery Speed",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Adel, Baron of Night for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Night_of_the_Baron"
+    },
+    {
+      "name": "Night of the Wise",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Increased Maximum FP",
+          "curse": null
+        },
+        {
+          "text": "Starting armament inflicts poison",
+          "curse": null
+        },
+        {
+          "text": "Poison & Rot in Vicinity Increases Attack Power",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Gnoster, Wisdom of Night for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Night_of_the_Wise"
+    },
+    {
+      "name": "Night of the Fathom",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Increased Maximum HP",
+          "curse": null
+        },
+        {
+          "text": "Flask Also Heals Allies",
+          "curse": null
+        },
+        {
+          "text": "Items confer effect to all nearby allies",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Maris, Fathom of Night for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Night_of_the_Fathom"
+    },
+    {
+      "name": "Night of the Demon",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Huge rune discount for shop purchases while on expedition",
+          "curse": null
+        },
+        {
+          "text": "Gesture \"Crossed Legs\" Builds Up Madness",
+          "curse": null
+        },
+        {
+          "text": "Madness Continually Recovers FP",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Libra, Creature of Night for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Night_of_the_Demon"
+    },
+    {
+      "name": "Night of the Champion",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Increased Maximum Stamina",
+          "curse": null
+        },
+        {
+          "text": "Guard counter is given a boost based on current HP",
+          "curse": null
+        },
+        {
+          "text": "HP Restoration upon Thrusting Counterattack",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Fulghor, Champion of Nightglow for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Night_of_the_Champion"
+    },
+    {
+      "name": "Night of the Miasma",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Frostbite in Vicinity Conceals Self",
+          "curse": null
+        },
+        {
+          "text": "Changes compatible armament's skill to Chilling Mist at start of expedition",
+          "curse": null
+        },
+        {
+          "text": "Attack power up when facing frostbite-afflicted enemy",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Caligo, Miasma of Night for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Night_of_the_Miasma"
+    },
+    {
+      "name": "Night of the Lord",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Switching Weapons Adds an Affinity Attack",
+          "curse": null
+        },
+        {
+          "text": "Boosts Attack Power of Added Affinity Attacks",
+          "curse": null
+        },
+        {
+          "text": "Switching Weapons Boosts Attack Power",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Heolstor the Nightlord for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Night_of_the_Lord"
+    },
+    {
+      "name": "The Will of the Balancers",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Melee Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Improved Skill Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Continuous FP Recovery",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Weapon-Bequeathed Harmonia for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:The_Will_of_the_Balancers"
+    },
+    {
+      "name": "The Night of Dregs",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Status Ailment Gauges Slowly Increase Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Attacks Inflict Rot when Damage is Taken",
+          "curse": null
+        },
+        {
+          "text": "Rot in Vicinity Causes Continuous HP Recovery",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Traitorous Straghess for the first time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:The_Night_of_Dregs"
+    },
+    {
+      "name": "Dark Night of the Beast",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Stamina Recovery upon Landing Attacks +1",
+          "curse": null
+        },
+        {
+          "text": "Taking attacks improves attack power",
+          "curse": null
+        },
+        {
+          "text": "Fire Attack Power Up +2",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Everdark Sovereign Gladius, then purchase from the Collector's Signboard for 12 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Dark_Night_of_the_Beast"
+    },
+    {
+      "name": "Dark Night of the Baron",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Critical Hits +1",
+          "curse": null
+        },
+        {
+          "text": "Improved Critical Hits",
+          "curse": null
+        },
+        {
+          "text": "Critical Hits Earn Runes",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Everdark Sovereign Adel, then purchase from the Collector's Signboard for 12 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Dark_Night_of_the_Baron"
+    },
+    {
+      "name": "Dark Night of the Wise",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Increased Maximum FP",
+          "curse": null
+        },
+        {
+          "text": "FP Restoration upon Successive Attacks",
+          "curse": null
+        },
+        {
+          "text": "Max FP increased for each Sorcerer's Rise unlocked",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Everdark Sovereign Gnoster, then purchase from the Collector's Signboard for 12 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Dark_Night_of_the_Wise"
+    },
+    {
+      "name": "Dark Night of the Fathom",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Increased Maximum HP",
+          "curse": null
+        },
+        {
+          "text": "Continuous HP Recovery",
+          "curse": null
+        },
+        {
+          "text": "Slowly restore HP for self and nearby allies when HP is low",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Everdark Sovereign Maris, then purchase from the Collector's Signboard for 12 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Dark_Night_of_the_Fathom"
+    },
+    {
+      "name": "Dark Night of the Demon",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Taking attacks improves attack power",
+          "curse": null
+        },
+        {
+          "text": "Gesture \"Crossed Legs\" Builds Up Madness",
+          "curse": null
+        },
+        {
+          "text": "Madness Continually Recovers FP",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Everdark Sovereign Libra, then purchase from the Collector's Signboard for 12 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Dark_Night_of_the_Demon"
+    },
+    {
+      "name": "Dark Night of the Champion",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Increased Maximum Stamina",
+          "curse": null
+        },
+        {
+          "text": "Boosts Attack Power of Added Affinity Attacks",
+          "curse": null
+        },
+        {
+          "text": "Defeating enemies fills more of the Art gauge",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Everdark Sovereign Fulghor, then purchase from the Collector's Signboard for 12 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Dark_Night_of_the_Champion"
+    },
+    {
+      "name": "Dark Night of the Miasma",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Frostbite in Vicinity Conceals Self",
+          "curse": null
+        },
+        {
+          "text": "Starting armament inflicts frost",
+          "curse": null
+        },
+        {
+          "text": "Improved Physical Damage Negation",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat Everdark Sovereign Caligo, then purchase from the Collector's Signboard for 12 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Dark_Night_of_the_Miasma"
+    },
+    {
+      "name": "The Will of Balance",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Melee Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Improved Skill Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Occasionally Nullify Attacks When Damage Negation is Lowered",
+          "curse": null
+        }
+      ],
+      "category": "nightlord",
+      "obtained": "Defeat the Salvation's Standard-Bearers, then purchase from the Collector's Signboard for 12 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:The_Will_of_Balance"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Increased rune acquisition for self and allies",
+          "curse": null
+        },
+        {
+          "text": "Stonesword Key in possession at start of expedition",
+          "curse": null
+        },
+        {
+          "text": "Rune discount for shop purchases while on expedition",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating all eight Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Partial HP Restoration upon Post-Damage Attacks",
+          "curse": null
+        },
+        {
+          "text": "Vigor +2",
+          "curse": null
+        },
+        {
+          "text": "Poise +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating all eight Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Wylder] Art activation spreads fire in area",
+          "curse": null
+        },
+        {
+          "text": "Strength +2",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating four different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Guardian] Successful guards send out shockwaves while ability is active",
+          "curse": null
+        },
+        {
+          "text": "Vigor +2",
+          "curse": null
+        },
+        {
+          "text": "Endurance +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating four different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Duchess] Improved Character Skill Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +2",
+          "curse": null
+        },
+        {
+          "text": "Intelligence +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating four different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Recluse] Suffer blood loss and increase attack power upon Art activation",
+          "curse": null
+        },
+        {
+          "text": "Mind +2",
+          "curse": null
+        },
+        {
+          "text": "Intelligence +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating four different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Ironeye] Extends duration of weak point",
+          "curse": null
+        },
+        {
+          "text": "Endurance +2",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating four different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Poise Near Totem Stela",
+          "curse": null
+        },
+        {
+          "text": "Vigor +2",
+          "curse": null
+        },
+        {
+          "text": "Strength +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating four different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Revenant] Trigger ghostflame explosion during Ultimate Art activation",
+          "curse": null
+        },
+        {
+          "text": "Faith +2",
+          "curse": null
+        },
+        {
+          "text": "Arcane +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating four different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Executor] Roaring restores HP while Art is active",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +2",
+          "curse": null
+        },
+        {
+          "text": "Arcane +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk after defeating four different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Scholar] Prevent slowing of Character Skill progress",
+          "curse": null
+        },
+        {
+          "text": "Intelligence +2",
+          "curse": null
+        },
+        {
+          "text": "Arcane +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk, after defeating the Balancers.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Undertaker] Attack power increased by landing the final blow of a chain attack",
+          "curse": null
+        },
+        {
+          "text": "Strength +2",
+          "curse": null
+        },
+        {
+          "text": "Faith +2",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 1000 Murk, after defeating the Balancers.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Glintstone and Gravity Stone Damage",
+          "curse": null
+        },
+        {
+          "text": "Small Pouch in possession at start of expedition",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating two different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Flask Also Heals Allies",
+          "curse": null
+        },
+        {
+          "text": "Defeating enemies restores HP for allies but not for self",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating two different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Poison Resistance",
+          "curse": null
+        },
+        {
+          "text": "Improved Rot Resistance",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating three different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Blood Loss Resistance",
+          "curse": null
+        },
+        {
+          "text": "Improved Frost Resistance",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating three different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Sleep Resistance",
+          "curse": null
+        },
+        {
+          "text": "Improved Madness Resistance",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating three different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Mind +3",
+          "curse": null
+        },
+        {
+          "text": "Improved Death Blight Resistance",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating three different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Physical attack power increases after using grease items",
+          "curse": null
+        },
+        {
+          "text": "Endurance +3",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating two different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Draw enemy attention while guarding",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating two different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Ultimate Art Auto Charge +2",
+          "curse": null
+        },
+        {
+          "text": "Magic Damage Negation Up",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating two different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Character Skill Cooldown Reduction +2",
+          "curse": null
+        },
+        {
+          "text": "Fire Damage Negation Up",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating two different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Character Skill Cooldown Reduction +2",
+          "curse": null
+        },
+        {
+          "text": "Lightning Damage Negation Up",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating two different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Ultimate Art Auto Charge +2",
+          "curse": null
+        },
+        {
+          "text": "Holy Damage Negation Up",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 700 Murk after defeating two different Nightlords.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Delicate Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Fire Pots in possession at start of expedition",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 500 Murk.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Delicate Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Starting armament deals magic damage",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 500 Murk.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Delicate Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Lightning Grease in possession at start of expedition",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 500 Murk.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Delicate Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Changes compatible armament's skill to Sacred Blade at start of expedition",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 500 Murk.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Polished Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Throwing Pot Damage",
+          "curse": null
+        },
+        {
+          "text": "Improved Throwing Knife Damage",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 500 Murk.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Delicate Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Critical Hits",
+          "curse": null
+        }
+      ],
+      "category": "bazaar",
+      "obtained": "Purchase from Small Jar Bazaar for 500 Murk.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Delicate Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Endurance +1",
+          "curse": null
+        }
+      ],
+      "category": "other",
+      "obtained": "Purchase from the Wandering Merchant for 1000 Murk, during the Guardian's second Remembrance Quest (Journal ch. 6); one-time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Delicate Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Strength +1",
+          "curse": null
+        }
+      ],
+      "category": "other",
+      "obtained": "Purchase from the Wandering Merchant for 1400 Murk, during the Guardian's second Remembrance Quest (Journal ch. 6); one-time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Delicate Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Intelligence +1",
+          "curse": null
+        }
+      ],
+      "category": "other",
+      "obtained": "Purchase from the Wandering Merchant for 1800 Murk, during the Guardian's second Remembrance Quest (Journal ch. 6); one-time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Delicate Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Arcane +1",
+          "curse": null
+        }
+      ],
+      "category": "other",
+      "obtained": "Purchase from the Wandering Merchant for 2000 Murk, during the Guardian's second Remembrance Quest (Journal ch. 6); one-time.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Wylder] Art activation spreads fire in area",
+          "curse": null
+        },
+        {
+          "text": "Changes compatible armament's skill to Flaming Strike at start of expedition",
+          "curse": null
+        },
+        {
+          "text": "Fire Attack Power Up +2",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Wylder] Improved Mind, Reduced Vigor",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        },
+        {
+          "text": "Mind +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Wylder] Improved Intelligence and Faith, Reduced Strength and Dexterity",
+          "curse": null
+        },
+        {
+          "text": "Intelligence +3",
+          "curse": null
+        },
+        {
+          "text": "Faith +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Guardian] Successful guards send out shockwaves while ability is active",
+          "curse": null
+        },
+        {
+          "text": "Successful guarding fills more of the Art gauge",
+          "curse": null
+        },
+        {
+          "text": "Endurance +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Guardian] Improved Strength and Dexterity, Reduced Vigor",
+          "curse": null
+        },
+        {
+          "text": "Strength +3",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Guardian] Improved Mind and Faith, Reduced Vigor",
+          "curse": null
+        },
+        {
+          "text": "Mind +3",
+          "curse": null
+        },
+        {
+          "text": "Faith +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Duchess] Become difficult to spot and silence footsteps after landing critical from behind",
+          "curse": null
+        },
+        {
+          "text": "Improved Critical Hits",
+          "curse": null
+        },
+        {
+          "text": "Character Skill Cooldown Reduction +2",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Duchess] Improved Vigor and Strength, Reduced Mind",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        },
+        {
+          "text": "Strength +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Duchess] Improved Mind and Faith, Reduced Intelligence",
+          "curse": null
+        },
+        {
+          "text": "Mind +3",
+          "curse": null
+        },
+        {
+          "text": "Faith +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Max FP Up with 3+ Staves Equipped",
+          "curse": null
+        },
+        {
+          "text": "Max FP increased for each Sorcerer's Rise unlocked",
+          "curse": null
+        },
+        {
+          "text": "Magic Attack Power Up",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Recluse] Improved Vigor, Endurance, and Dexterity, Reduced Intelligence and Faith",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        },
+        {
+          "text": "Endurance +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Recluse] Improved Intelligence and Faith, Reduced Mind",
+          "curse": null
+        },
+        {
+          "text": "Intelligence +3",
+          "curse": null
+        },
+        {
+          "text": "Faith +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Ironeye] Art Charge Activation Adds Poison Effect",
+          "curse": null
+        },
+        {
+          "text": "Attack power up when facing poison-afflicted enemy",
+          "curse": null
+        },
+        {
+          "text": "Ultimate Art Auto Charge +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Ironeye] Improved Vigor and Strength, Reduced Dexterity",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        },
+        {
+          "text": "Strength +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Ironeye] Improved Arcane, Reduced Dexterity",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +3",
+          "curse": null
+        },
+        {
+          "text": "Arcane +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Raider] Duration of Ultimate Art extended",
+          "curse": null
+        },
+        {
+          "text": "Improved Colossal Weapon Attack Power",
+          "curse": null
+        },
+        {
+          "text": "Endurance +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Raider] Improved Mind and Intelligence, Reduced Vigor and Endurance",
+          "curse": null
+        },
+        {
+          "text": "Mind +3",
+          "curse": null
+        },
+        {
+          "text": "Intelligence +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Raider] Improved Arcane, Reduced Vigor",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        },
+        {
+          "text": "Arcane +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Revenant] Strengthens family and allies when Ultimate Art is activated",
+          "curse": null
+        },
+        {
+          "text": "Items confer effect to all nearby allies",
+          "curse": null
+        },
+        {
+          "text": "Starlight Shards in possession at start of expedition",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Revenant] Improved Vigor and Endurance, Reduced Mind",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        },
+        {
+          "text": "Endurance +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Revenant] Improved Strength, Reduced Faith",
+          "curse": null
+        },
+        {
+          "text": "Strength +3",
+          "curse": null
+        },
+        {
+          "text": "Faith +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Executor] Character Skill Boosts Attack but Lowers Damage Negation While Attacking",
+          "curse": null
+        },
+        {
+          "text": "HP Recovery From Successful Guarding",
+          "curse": null
+        },
+        {
+          "text": "Successful guarding fills more of the Art gauge",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Executor] Improved Vigor and Endurance, Reduced Arcane",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        },
+        {
+          "text": "Endurance +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Executor] Improved Dexterity and Arcane, Reduced Vigor",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +3",
+          "curse": null
+        },
+        {
+          "text": "Arcane +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Scholar] Earn runes for each additional specimen acquired with Character Skill",
+          "curse": null
+        },
+        {
+          "text": "Small Pouch in possession at start of expedition",
+          "curse": null
+        },
+        {
+          "text": "Small Pouch in possession at start of expedition",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating any Everdark Sovereign while playing as Scholar.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Scholar] Improved Mind, Reduced Vigor",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        },
+        {
+          "text": "Mind +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Scholar] Improved Endurance and Dexterity, Reduced Intelligence and Arcane",
+          "curse": null
+        },
+        {
+          "text": "Endurance +3",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Undertaker] Contact with allies restores their HP while Ultimate Art is activated",
+          "curse": null
+        },
+        {
+          "text": "Partial HP Restoration upon Post-Damage Attacks",
+          "curse": null
+        },
+        {
+          "text": "Defeating enemies fills more of the Art gauge",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating any Everdark Sovereign while playing as Undertaker.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Undertaker] Improved Dexterity, Reduced Vigor and Faith",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        },
+        {
+          "text": "Dexterity +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "[Undertaker] Improved Mind and Faith, Reduced Strength",
+          "curse": null
+        },
+        {
+          "text": "Mind +3",
+          "curse": null
+        },
+        {
+          "text": "Faith +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Slowly restore HP for self and nearby allies when HP is low",
+          "curse": null
+        },
+        {
+          "text": "Improved Damage Negation at Low HP",
+          "curse": null
+        },
+        {
+          "text": "Vigor +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Stance-Breaking when Two-Handing",
+          "curse": null
+        },
+        {
+          "text": "Improved Initial Standard Attack",
+          "curse": null
+        },
+        {
+          "text": "Poise +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Improved Stance-Breaking when Wielding Two Armaments",
+          "curse": null
+        },
+        {
+          "text": "Stamina Recovery upon Landing Attacks",
+          "curse": null
+        },
+        {
+          "text": "Endurance +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Attack power increased for each evergaol prisoner defeated",
+          "curse": null
+        },
+        {
+          "text": "Treasure marked upon map",
+          "curse": null
+        },
+        {
+          "text": "Stonesword Key in possession at start of expedition",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Starlight Shards in possession at start of expedition",
+          "curse": null
+        },
+        {
+          "text": "Starlight Shards in possession at start of expedition",
+          "curse": null
+        },
+        {
+          "text": "Starlight Shards in possession at start of expedition",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Burning Scene",
+      "color": "Red",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "HP Restored when using medicinal boluses, etc.",
+          "curse": null
+        },
+        {
+          "text": "Items confer effect to all nearby allies",
+          "curse": null
+        },
+        {
+          "text": "Small Pouch in possession at start of expedition",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord as Undertaker and as Scholar.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Drizzly Scene",
+      "color": "Blue",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Max HP increased for each great enemy defeated at a Great Church",
+          "curse": null
+        },
+        {
+          "text": "Arcane increased for each great enemy defeated at a Ruin",
+          "curse": null
+        },
+        {
+          "text": "Max FP increased for each Sorcerer's Rise unlocked",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating the Dreglord as Undertaker and as Scholar.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Luminous Scene",
+      "color": "Yellow",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Critical hits fill more of the Art gauge",
+          "curse": null
+        },
+        {
+          "text": "Defeating enemies fills more of the Art gauge",
+          "curse": null
+        },
+        {
+          "text": "Ultimate Art Auto Charge +3",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating any Everdark Sovereign as Undertaker or Scholar.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    },
+    {
+      "name": "Grand Tranquil Scene",
+      "color": "Green",
+      "kind": "standard",
+      "effects": [
+        {
+          "text": "Taking attacks improves attack power",
+          "curse": null
+        },
+        {
+          "text": "Improved Poise & Damage Negation When Knocked Back by Damage",
+          "curse": null
+        },
+        {
+          "text": "Physical Attack Up +2",
+          "curse": null
+        }
+      ],
+      "category": "collector",
+      "obtained": "Acquired from the Collector Signboard for 3 Sovereign Sigils after defeating any Everdark Sovereign as Undertaker or Scholar.",
+      "source": "https://eldenring.wiki.gg/wiki/Nightreign:Relics"
+    }
+  ]
+}
