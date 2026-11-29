@@ -685,7 +685,8 @@ function candidates() {
   const { side, i } = S.slot;
   const p = S.picker;
   const color = st[side + "_colors"][i];
-  const used = new Set(loadoutRelics(st, S.slot).map((x) => x.rid));
+  // Every relic in the loadout, this slot's own included: the toggle hides them all or none.
+  const used = new Map(loadoutRelics(st).map((x) => [x.rid, x.side === side && x.i === i ? "this slot" : slotLabel(st, x.side, x.i)]));
   const families = familyMap(st, S.slot);
   const terms = parseQuery(p.q);
   const deltas = S.deltas.key === deltaKey() ? S.deltas.map : null;
@@ -694,13 +695,12 @@ function candidates() {
     if (r.kind !== SIDE_KIND[side]) continue;
     if (!p.anyColor && !fits(color, r)) continue;
     if (p.hideUsed && used.has(r.id)) continue;
-    if (r.id === st[side][i]) continue;
     if (!passesCommon(r, p, st.nightfarer)) continue;
     if (!matchesQuery(r, terms)) continue;
     const fresh = r.effects.filter((e) => !families.has(e.family) && !(e.tag && e.tag !== st.nightfarer) && !e.dormant).length;
     const curses = r.effects.filter((e) => e.curse).length;
     const delta = deltas ? deltas[r.id] : undefined;
-    out.push({ r, fresh, curses, families, delta });
+    out.push({ r, fresh, curses, families, delta, inSlot: used.get(r.id) });
   }
   const by = (k) => (x) => (x.delta === undefined ? -Infinity : x.delta[k]);
   const byDelta = (k) => (a, b) => by(k)(b) - by(k)(a) || by("total")(b) - by("total")(a) || b.fresh - a.fresh || a.r.id.localeCompare(b.r.id);
@@ -819,9 +819,13 @@ function renderPicker(keepFocus = false) {
     });
     return `<div class="deltas">${cells.join("")}</div>`;
   };
-  const rows = list.slice(0, p.limit).map(({ r, fresh, families, delta }) => `
+  const useBtn = (inSlot) =>
+    inSlot === "this slot" ? '<button class="use" disabled title="already in this slot">In slot</button>'
+      : inSlot ? `<button class="use" title="swap with ${esc(inSlot)}">Swap</button>`
+      : '<button class="use">Use</button>';
+  const rows = list.slice(0, p.limit).map(({ r, fresh, families, delta, inSlot }) => `
     <div class="cand${!fits(color, r) ? " offcolor" : ""}" data-rid="${r.id}">
-      <div class="cand-side"><button class="use">Use</button>${deltaHtml(delta)}<span class="fresh" title="effects not already in the other five slots">+${fresh} new</span></div>
+      <div class="cand-side">${useBtn(inSlot)}${deltaHtml(delta)}<span class="fresh" title="effects not already in the other five slots">+${fresh} new</span></div>
       ${relicHtml(r, { nightfarer: st.nightfarer, families, stacking: stackingFor(st), showUsage: true })}
     </div>`).join("");
   const more = list.length > p.limit ? `<button id="more">Show ${Math.min(PAGE, list.length - p.limit)} more</button>` : "";
