@@ -676,7 +676,11 @@ def build_relic(raw: RawRelic, vocab: Vocab):
     effects, scores = [], []
     for raw_eff, raw_c, head, icon_bgr in group_lines(raw, vocab):
         if head != raw_eff and not vocab.knows(raw_eff, vocab.effects):
-            raw_eff = complete_wrapped(head, raw_eff, vocab) or raw_eff
+            # only a garbled tail ("uuiek power"): a tail of real words is a text the
+            # lexicon lacks, and completing it would pick a sibling effect unflagged
+            tail = raw_eff[len(head):].split()
+            if any(w not in vocab.words() for w in tail):
+                raw_eff = complete_wrapped(head, raw_eff, vocab) or raw_eff
         raw_eff = hp_fp_from_icon(raw_eff, icon_bgr, vocab, flags)
         text, s = resolve(raw_eff, vocab.effects, "unverified_effect")
         curse = None
@@ -719,6 +723,35 @@ def load_vocab(lexicon_path: Path, fixed_path: Path) -> Vocab:
     print(f"vocab: {len(vocab.names)} names, {len(vocab.effects)} effects, "
           f"{len(vocab.curses)} curses from {lexicon_path} and {fixed_path}", file=sys.stderr)
     return vocab
+
+
+def repair_from_previous(x, old, vocab: Vocab) -> list[str]:
+    """Fix a flagged, garbled reading of a relic the previous DB has (`old`, its `relic`)
+    with the text there: "Staring dimament inflicts poiyan" -> "Starting armament inflicts
+    poison". Returns the replacements made ("read -> previous"), and updates x in place.
+
+    Only garbled parts (a word outside the vocabulary) are replaced, one effect or curse at
+    a time: a reading of real words is an unseen text, and the previous DB can be the one
+    that is wrong (it had "FP" for "HP Restoration upon ... Attacks" on 26 relics). The
+    previous text must itself be in the lexicon, so an outdated DB can't bring back text
+    the lexicon rejects."""
+    words = vocab.words()
+
+    def garbled_text(flag):
+        text = re.sub(r" \(icon says \w+\)$", "", flag.split(":", 1)[1])
+        return text if any(w not in words for w in text.split()) else None
+
+    bad = {t for f in x["flags"] if (t := garbled_text(f))}
+    known = {"text": set(vocab.effects), "curse": set(vocab.curses)}
+    fixed, done = [], set()
+    for e, o in zip(x["effects"], old["effects"]):
+        for part in ("text", "curse"):
+            if e[part] in bad and o[part] in known[part]:
+                fixed.append(f"{e[part]} -> {o[part]}")
+                done.add(e[part])
+                e[part] = o[part]
+    x["flags"] = [f for f in x["flags"] if garbled_text(f) not in done]
+    return fixed
 
 
 _WORKER_VOCAB = None
@@ -917,31 +950,10 @@ def main():
 
     scan_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     ids, olds, next_relic_id = assign_ids(relics, prev_db, args.same_video)
-    # A flagged reading of a relic the previous DB has: its text there is better than a
-    # garbled read ("Staring dimament inflicts poiyan" for "Starting armament inflicts poison").
-    words = vocab.words()
-
-    def garbled_text(flag):
-        """The flagged text, if it holds a non-word (a misread, not an unseen text)."""
-        text = re.sub(r" \(icon says \w+\)$", "", flag.split(":", 1)[1])
-        return text if any(w not in words for w in text.split()) else None
-
-    # Only garbled parts are replaced, one effect or curse at a time: a reading of real
-    # words is an unseen text, and the previous DB can be the one that is wrong (it had
-    # "FP" for "HP Restoration upon ... Attacks" on 26 relics).
     for old, x in zip(olds, relics):
-        bad = {t for f in x["flags"] if (t := garbled_text(f))}
-        if not (old and bad and same_relic(x, old["relic"])):
-            continue
-        fixed = []
-        for e, o in zip(x["effects"], old["relic"]["effects"]):
-            for part in ("text", "curse"):
-                if e[part] in bad:
-                    fixed.append(f"{e[part]} -> {o[part]}")
-                    e[part] = o[part]
-        x["flags"] = [f for f in x["flags"] if garbled_text(f) not in bad]
-        print(f"misread {old['relic_id']} at {x['start_s']:.2f}s, took previous text: "
-              + " | ".join(fixed), file=sys.stderr)
+        if old and same_relic(x, old["relic"]) and (fixed := repair_from_previous(x, old["relic"], vocab)):
+            print(f"misread {old['relic_id']} at {x['start_s']:.2f}s, took previous text: "
+                  + " | ".join(fixed), file=sys.stderr)
     out = []
     for rid, old, x in zip(ids, olds, relics):
         x = {k: x[k] for k in ("name", "color", "kind", "effects", "nightfarer",
