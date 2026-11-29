@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "name": "executor-sleep",
+  "nightfarer": "Executor",
+  "writeup": null,
+  "based_on": {
+    "build": "executor-sleep",
+    "loadout": "script:executor-sleep#7"
+  },
+  "scorer": {
+    "config": "executor_sleep",
+    "params": {
+      "min_engine": 4
+    }
+  },
+  "notes": "",
+  "loadouts": [
+    {
+      "variant": null,
+      "vessel": "Forgotten Executor's Goblet",
+      "normal_colors": "GBR",
+      "deep_colors": "YGW",
+      "normal": [
+        "R00781",
+        "R00823",
+        "R00880"
+      ],
+      "deep": [
+        "R01658",
+        "R02046",
+        "R01478"
+      ],
+      "score": null
+    }
+  ]
+}
