@@ -5,137 +5,47 @@
   "writeup": "executor-sleep.md",
   "runs": [
     {
-      "variant": "3 engine curses",
+      "variant": "3 Sleep + 1 ARD",
       "script": "scripts/executor_sleep.py",
       "args": [
         "--min-engine",
+        "4",
+        "--min-sleep",
         "3"
       ],
-      "generated_at": "2026-11-29T16:44:22Z",
+      "generated_at": "2026-11-29T17:28:24Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "executor_sleep",
         "params": {
-          "min_engine": 3
+          "min_engine": 4,
+          "min_sleep": 3
         }
       }
     },
     {
-      "variant": "4 engine curses",
+      "variant": "any Sleep/ARD mix",
       "script": "scripts/executor_sleep.py",
       "args": [
         "--min-engine",
-        "4"
+        "4",
+        "--min-sleep",
+        "1"
       ],
-      "generated_at": "2026-11-29T16:45:07Z",
+      "generated_at": "2026-11-29T17:28:37Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "executor_sleep",
         "params": {
-          "min_engine": 4
+          "min_engine": 4,
+          "min_sleep": 1
         }
       }
     }
   ],
   "loadouts": [
     {
-      "variant": "3 engine curses",
-      "vessel": "Executor's Chalice",
-      "rank": 1,
-      "normal_colors": "BYW",
-      "deep_colors": "YYG",
-      "normal": [
-        "R00823",
-        "R01255",
-        "R00880"
-      ],
-      "deep": [
-        "R01191",
-        "R01700",
-        "R02046"
-      ],
-      "score": {
-        "damage": 4.57,
-        "sustain": 108.09,
-        "utility": 0.0,
-        "penalties": -10.6,
-        "total": 102.06
-      }
-    },
-    {
-      "variant": "3 engine curses",
-      "vessel": "Forgotten Executor's Goblet",
-      "rank": 1,
-      "normal_colors": "GBR",
-      "deep_colors": "YGW",
-      "normal": [
-        "R01042",
-        "R00823",
-        "R00880"
-      ],
-      "deep": [
-        "R01191",
-        "R00462",
-        "R00521"
-      ],
-      "score": {
-        "damage": 4.57,
-        "sustain": 108.39,
-        "utility": 0.0,
-        "penalties": -12.21,
-        "total": 100.74
-      }
-    },
-    {
-      "variant": "3 engine curses",
-      "vessel": "Sealed Executor's Urn",
-      "rank": 1,
-      "normal_colors": "YYR",
-      "deep_colors": "GGB",
-      "normal": [
-        "R00156",
-        "R01255",
-        "R00880"
-      ],
-      "deep": [
-        "R01257",
-        "R02046",
-        "R01425"
-      ],
-      "score": {
-        "damage": 20.18,
-        "sustain": 89.83,
-        "utility": 5.0,
-        "penalties": -14.86,
-        "total": 100.15
-      }
-    },
-    {
-      "variant": "3 engine curses",
-      "vessel": "Soot-Covered Executor's Urn",
-      "rank": 1,
-      "normal_colors": "RRB",
-      "deep_colors": "RRB",
-      "normal": [
-        "R00880",
-        "R00813",
-        "R00823"
-      ],
-      "deep": [
-        "R01478",
-        "R00260",
-        "R00521"
-      ],
-      "score": {
-        "damage": 4.77,
-        "sustain": 106.86,
-        "utility": 0.0,
-        "penalties": -11.92,
-        "total": 99.72
-      }
-    },
-    {
-      "variant": "3 engine curses",
+      "variant": "3 Sleep + 1 ARD",
       "vessel": "Executor's Goblet",
       "rank": 1,
       "normal_colors": "RBG",
@@ -146,68 +56,116 @@
         "R01101"
       ],
       "deep": [
-        "R00162",
-        "R01425",
+        "R01478",
+        "R01945",
         "R02046"
       ],
       "score": {
-        "damage": 13.73,
-        "sustain": 94.21,
+        "damage": 21.82,
+        "sustain": 83.57,
         "utility": 0.0,
-        "penalties": -8.83,
-        "total": 99.1
+        "penalties": -12.52,
+        "total": 92.87
       }
     },
     {
-      "variant": "3 engine curses",
-      "vessel": "Giant's Cradle Grail",
+      "variant": "3 Sleep + 1 ARD",
+      "vessel": "Forgotten Executor's Goblet",
       "rank": 1,
-      "normal_colors": "BBB",
-      "deep_colors": "BBB",
+      "normal_colors": "GBR",
+      "deep_colors": "YGW",
       "normal": [
+        "R01101",
         "R00823",
-        "R01299",
-        "R01208"
+        "R00880"
       ],
       "deep": [
-        "R01425",
-        "R00521",
-        "R00306"
+        "R00206",
+        "R02046",
+        "R01478"
       ],
       "score": {
-        "damage": 22.93,
-        "sustain": 72.1,
-        "utility": 2.0,
-        "penalties": -8.26,
-        "total": 88.78
+        "damage": 13.73,
+        "sustain": 86.75,
+        "utility": 0.0,
+        "penalties": -9.53,
+        "total": 90.95
       }
     },
     {
-      "variant": "3 engine curses",
+      "variant": "3 Sleep + 1 ARD",
+      "vessel": "Sealed Executor's Urn",
+      "rank": 1,
+      "normal_colors": "YYR",
+      "deep_colors": "GGB",
+      "normal": [
+        "R00156",
+        "R01255",
+        "R00880"
+      ],
+      "deep": [
+        "R02046",
+        "R01320",
+        "R01425"
+      ],
+      "score": {
+        "damage": 13.73,
+        "sustain": 81.54,
+        "utility": 5.0,
+        "penalties": -12.0,
+        "total": 88.27
+      }
+    },
+    {
+      "variant": "3 Sleep + 1 ARD",
+      "vessel": "Executor's Chalice",
+      "rank": 1,
+      "normal_colors": "BYW",
+      "deep_colors": "YYG",
+      "normal": [
+        "R00823",
+        "R00363",
+        "R00880"
+      ],
+      "deep": [
+        "R00206",
+        "R00503",
+        "R02046"
+      ],
+      "score": {
+        "damage": 4.77,
+        "sustain": 82.78,
+        "utility": 0.0,
+        "penalties": -9.04,
+        "total": 78.51
+      }
+    },
+    {
+      "variant": "3 Sleep + 1 ARD",
       "vessel": "Spirit Shelter Grail",
       "rank": 1,
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
+        "R01898",
         "R01101",
-        "R01924",
         "R02013"
       ],
       "deep": [
         "R02046",
-        "R00462",
-        "R01257"
+        "R01320",
+        "R01310"
       ],
       "score": {
-        "damage": 26.67,
-        "sustain": 74.61,
-        "utility": 0.0,
-        "penalties": -17.93,
-        "total": 83.35
+        "damage": 19.8,
+        "sustain": 54.71,
+        "utility": 6.0,
+        "penalties": -17.94,
+        "total": 62.58
       }
     },
     {
-      "variant": "4 engine curses",
+      "variant": "any Sleep/ARD mix",
       "vessel": "Forgotten Executor's Goblet",
       "rank": 1,
       "normal_colors": "GBR",
@@ -231,7 +189,7 @@
       }
     },
     {
-      "variant": "4 engine curses",
+      "variant": "any Sleep/ARD mix",
       "vessel": "Executor's Chalice",
       "rank": 1,
       "normal_colors": "BYW",
@@ -255,7 +213,7 @@
       }
     },
     {
-      "variant": "4 engine curses",
+      "variant": "any Sleep/ARD mix",
       "vessel": "Executor's Goblet",
       "rank": 1,
       "normal_colors": "RBG",
@@ -279,7 +237,7 @@
       }
     },
     {
-      "variant": "4 engine curses",
+      "variant": "any Sleep/ARD mix",
       "vessel": "Sealed Executor's Urn",
       "rank": 1,
       "normal_colors": "YYR",
@@ -303,7 +261,7 @@
       }
     },
     {
-      "variant": "4 engine curses",
+      "variant": "any Sleep/ARD mix",
       "vessel": "Spirit Shelter Grail",
       "rank": 1,
       "normal_colors": "GGG",

@@ -8,8 +8,13 @@ more procs -> more Tenacity uptime and more regen stacks.
 
 Hard requirements on the deep side:
   - the `[Executor] Slowly Restore HP upon Ability Activation` effect
-  - at least one `Taking Damage Causes Sleep Buildup` curse
-  - at least --min-engine engine curses (Sleep + All Resistances Down)
+  - at least --min-sleep `Taking Damage Causes Sleep Buildup` curses (default 3, at least 1)
+  - at least --min-engine engine curses (Sleep + All Resistances Down; default 4)
+
+Why 3 Sleep over 2 Sleep + 2 ARD: the model scores the two mixes as the same engine
+(both hit MAX_TRIGGERS), so without the floor the search picks 2 + 2 on the other
+effects of whichever relics carry the curses. In play Sleep is the fuel and ARD only
+lowers the bar (and lets enemy ailments land), so 3 Sleep is the preferred mix.
 
 The ailment model (scoring/ailments.py): every hit adds buildup per `Taking Damage
 Causes X Buildup` copy; each All Resistances Down is -80 to every resistance; procs
@@ -72,10 +77,17 @@ def engine_count(relics):
     return sum(r.curses.count(SLEEP) + r.curses.count(ARD) for r in relics)
 
 
+def sleep_count(relics):
+    return sum(r.curses.count(SLEEP) for r in relics)
+
+
 class Config(Build):
     nightfarer = "Executor"
-    PARAMS = {"min_engine": 1}
-    PARAM_ARGS = {"min_engine": {"help": "minimum Sleep + All Resistances Down curses"}}
+    PARAMS = {"min_engine": 4, "min_sleep": 3}
+    PARAM_ARGS = {
+        "min_engine": {"help": "minimum Sleep + All Resistances Down curses"},
+        "min_sleep": {"help": "minimum Taking Damage Causes Sleep Buildup curses (at least 1)"},
+    }
     dup_curse_exempt = frozenset({SLEEP, ARD})
 
     coverage = {
@@ -222,26 +234,36 @@ class Config(Build):
                 hp_lost_bars=round(cost, 2),
             )
 
+    @property
+    def min_sleep(self):
+        return max(1, self.params["min_sleep"])
+
     def engine_ok(self, deep):
-        """Hard requirements on the deep side: regen, a Sleep curse, enough engine curses."""
+        """Hard requirements on the deep side: regen, enough Sleep curses, enough engine curses."""
         return (
             any(r.has(REGEN) for r in deep)
-            and any(SLEEP in r.curses for r in deep)
+            and sleep_count(deep) >= self.min_sleep
             and engine_count(deep) >= self.params["min_engine"]
         )
 
     def requirements(self):
-        n = self.params["min_engine"]
+        n, m = self.params["min_engine"], self.min_sleep
         return {
             "regen": lambda rs: any(r.has(REGEN) for r in rs),
-            "sleep curse": lambda rs: any(SLEEP in r.curses for r in rs),
+            f"{m}+ sleep curses": lambda rs: sleep_count(rs) >= m,
             f"{n}+ engine curses": lambda rs: engine_count(rs) >= n,
         }
 
     def search_opts(self, args, relics, normal, deep):
         opts = super().search_opts(args, relics, normal, deep)
         opts.require_deep = (self.engine_ok,)
-        opts.shortfall = (lambda rs: max(0, self.params["min_engine"] - engine_count([r for r in rs if r.kind == "deep"])),)
+        n, m = self.params["min_engine"], self.min_sleep
+
+        def shortfall(rs):
+            d = [r for r in rs if r.kind == "deep"]
+            return max(0, n - engine_count(d)) + max(0, m - sleep_count(d))
+
+        opts.shortfall = (shortfall,)
         return opts
 
     def summary_flags(self, relics):

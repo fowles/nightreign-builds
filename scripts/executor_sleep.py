@@ -1,6 +1,6 @@
 """Executor Deep of Night loadout search: the sleep-curse engine.
 
-Usage: uv run scripts/executor_sleep.py [--top N] [--vessel NAME] [--max-curses N] [--min-engine N]
+Usage: uv run scripts/executor_sleep.py [--top N] [--vessel NAME] [--max-curses N] [--min-engine N] [--min-sleep N]
 
 Scoring and search run on the shared engine (scripts/scoring); this build's tables
 and rules are in scripts/configs/executor_sleep.py. `--help` lists every flag; `--json PATH`

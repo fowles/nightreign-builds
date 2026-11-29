@@ -21,8 +21,8 @@ RUNS = {
         ("score-maximizing", "duchess_twinblade", []),
     ],
     "executor-sleep": [
-        ("3 engine curses", "executor_sleep", ["--min-engine", "3"]),
-        ("4 engine curses", "executor_sleep", ["--min-engine", "4"]),
+        ("3 Sleep + 1 ARD", "executor_sleep", ["--min-engine", "4", "--min-sleep", "3"]),
+        ("any Sleep/ARD mix", "executor_sleep", ["--min-engine", "4", "--min-sleep", "1"]),
     ],
     "guardian-guard-tank": [
         ("0 curses", "guardian_sustain", ["--max-curses", "0"]),
