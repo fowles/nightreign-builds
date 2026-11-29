@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_dregs.py",
       "args": [],
-      "generated_at": "2026-11-29T01:19:15Z",
+      "generated_at": "2026-11-29T02:10:25Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",
@@ -25,7 +25,7 @@
         "--min-rally",
         "2"
       ],
-      "generated_at": "2026-11-29T01:21:04Z",
+      "generated_at": "2026-11-29T02:12:18Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",
@@ -49,16 +49,16 @@
         "R00844"
       ],
       "deep": [
-        "R00288",
-        "R01257",
-        "R00128"
+        "R00162",
+        "R02012",
+        "R01124"
       ],
       "score": {
-        "damage": 43.03,
-        "sustain": 69.2,
+        "damage": 17.91,
+        "sustain": 91.43,
         "utility": 5.0,
-        "penalties": -30.17,
-        "total": 87.06
+        "penalties": -20.62,
+        "total": 93.72
       }
     },
     {
@@ -74,15 +74,15 @@
       ],
       "deep": [
         "R00288",
-        "R00545",
+        "R00467",
         "R00128"
       ],
       "score": {
-        "damage": 43.03,
-        "sustain": 55.21,
+        "damage": 41.92,
+        "sustain": 62.75,
         "utility": 5.0,
-        "penalties": -21.65,
-        "total": 81.59
+        "penalties": -22.31,
+        "total": 87.36
       }
     },
     {
@@ -94,19 +94,19 @@
       "normal": [
         "R00813",
         "R00844",
-        "R00156"
+        "R00823"
       ],
       "deep": [
-        "R00851",
+        "R01860",
         "R00128",
-        "R01209"
+        "R00651"
       ],
       "score": {
-        "damage": 38.59,
-        "sustain": 66.26,
-        "utility": 5.5,
-        "penalties": -30.8,
-        "total": 79.54
+        "damage": 15.91,
+        "sustain": 86.01,
+        "utility": 0.5,
+        "penalties": -17.4,
+        "total": 85.02
       }
     },
     {
@@ -123,14 +123,14 @@
       "deep": [
         "R00288",
         "R00531",
-        "R01257"
+        "R02075"
       ],
       "score": {
-        "damage": 54.42,
-        "sustain": 50.4,
+        "damage": 53.18,
+        "sustain": 55.59,
         "utility": 0.0,
-        "penalties": -28.6,
-        "total": 76.21
+        "penalties": -26.32,
+        "total": 82.45
       }
     },
     {
@@ -146,15 +146,15 @@
       ],
       "deep": [
         "R00162",
-        "R00851",
-        "R01860"
+        "R01860",
+        "R02165"
       ],
       "score": {
-        "damage": 6.21,
-        "sustain": 73.45,
+        "damage": 8.26,
+        "sustain": 91.76,
         "utility": 0.5,
-        "penalties": -4.5,
-        "total": 75.67
+        "penalties": -19.8,
+        "total": 80.71
       }
     },
     {
@@ -170,15 +170,15 @@
       ],
       "deep": [
         "R00128",
-        "R01096",
-        "R01437"
+        "R00467",
+        "R01096"
       ],
       "score": {
         "damage": 49.47,
-        "sustain": 41.02,
+        "sustain": 47.87,
         "utility": 0.0,
-        "penalties": -17.2,
-        "total": 73.28
+        "penalties": -20.17,
+        "total": 77.17
       }
     },
     {
@@ -193,16 +193,16 @@
         "R00844"
       ],
       "deep": [
-        "R00288",
-        "R01257",
-        "R00128"
+        "R00162",
+        "R02012",
+        "R01124"
       ],
       "score": {
-        "damage": 43.03,
-        "sustain": 69.2,
+        "damage": 17.91,
+        "sustain": 91.43,
         "utility": 5.0,
-        "penalties": -30.17,
-        "total": 87.06
+        "penalties": -20.62,
+        "total": 93.72
       }
     },
     {
@@ -218,15 +218,15 @@
       ],
       "deep": [
         "R00288",
-        "R00545",
+        "R00467",
         "R00128"
       ],
       "score": {
-        "damage": 43.03,
-        "sustain": 55.21,
+        "damage": 41.92,
+        "sustain": 62.75,
         "utility": 5.0,
-        "penalties": -21.65,
-        "total": 81.59
+        "penalties": -22.31,
+        "total": 87.36
       }
     },
     {
@@ -238,43 +238,19 @@
       "normal": [
         "R00813",
         "R00844",
-        "R00156"
+        "R00823"
       ],
       "deep": [
-        "R00851",
+        "R01860",
         "R00128",
-        "R01209"
+        "R00651"
       ],
       "score": {
-        "damage": 38.59,
-        "sustain": 66.26,
-        "utility": 5.5,
-        "penalties": -30.8,
-        "total": 79.54
-      }
-    },
-    {
-      "variant": "rally +2",
-      "vessel": "Scadutree Grail",
-      "rank": 1,
-      "normal_colors": "RRR",
-      "deep_colors": "RRR",
-      "normal": [
-        "R00813",
-        "R00844",
-        "R01915"
-      ],
-      "deep": [
-        "R00162",
-        "R00851",
-        "R01860"
-      ],
-      "score": {
-        "damage": 6.21,
-        "sustain": 73.45,
+        "damage": 15.91,
+        "sustain": 86.01,
         "utility": 0.5,
-        "penalties": -4.5,
-        "total": 75.67
+        "penalties": -17.4,
+        "total": 85.02
       }
     },
     {
@@ -290,15 +266,39 @@
       ],
       "deep": [
         "R00162",
-        "R01257",
+        "R00531",
         "R02075"
       ],
       "score": {
         "damage": 41.76,
-        "sustain": 62.49,
+        "sustain": 56.96,
         "utility": 0.0,
-        "penalties": -30.71,
-        "total": 73.54
+        "penalties": -16.63,
+        "total": 82.09
+      }
+    },
+    {
+      "variant": "rally +2",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R00813",
+        "R00844",
+        "R01915"
+      ],
+      "deep": [
+        "R00162",
+        "R01860",
+        "R02165"
+      ],
+      "score": {
+        "damage": 8.26,
+        "sustain": 91.76,
+        "utility": 0.5,
+        "penalties": -19.8,
+        "total": 80.71
       }
     },
     {
@@ -314,15 +314,15 @@
       ],
       "deep": [
         "R00128",
-        "R01096",
-        "R01437"
+        "R00467",
+        "R01096"
       ],
       "score": {
         "damage": 49.47,
-        "sustain": 41.02,
+        "sustain": 47.87,
         "utility": 0.0,
-        "penalties": -17.2,
-        "total": 73.28
+        "penalties": -20.17,
+        "total": 77.17
       }
     }
   ]

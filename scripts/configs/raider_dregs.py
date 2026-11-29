@@ -29,8 +29,6 @@ AILMENTS = AilmentModel(
     on_hit=ON_HIT_DREGS,
 )
 MAX_HP = 1200  # guess, for the flat +15 HP/s of the Dregs regen
-# Max-HP bars lost per self-proc (guess, as in executor_sleep).
-PROC_COST = {"poison": 0.2, "rot": 0.3, "blood": 0.2, "frost": 0.25, "madness": 0.3}
 ENGINE_CURSES = frozenset(ON_HIT_DREGS) | frozenset(BELOW_MAX)
 
 DREGS = "R00844"
@@ -46,6 +44,10 @@ GAUGE_ON_HIT = 16  # a Taking Damage curse: ramp runs all fight, resets between 
 GAUGE_BELOW_MAX = 20  # a Below Max HP curse: ramp also carries between fights
 ENEMY_ROT_BARS = 0.2  # Dregs regen from rot it puts on enemies (guess: ~1 proc per fight)
 SELF_ROT_BARS = (0.0015 + 15 / MAX_HP) * 15  # Dregs regen per self-rot proc (wiki.gg formula)
+# Max-HP bars lost per self-proc (guess, as in executor_sleep). Rot is set equal to the
+# Dregs regen it triggers, so a self-rot proc nets zero: by design, rot curses are
+# near-free on this build (only their flat penalty is left). Was 0.3 (unverified either way).
+PROC_COST = {"poison": 0.2, "rot": SELF_ROT_BARS, "blood": 0.2, "frost": 0.25, "madness": 0.3}
 PR_SIZE = 10  # % attack for Poison & Rot in Vicinity (guess: size unpublished)
 ENEMY_PR_PROCS = 1.5  # enemy poison/rot procs per fight from Dregs rot and poison weapons (guess)
 EXCLUDE = 'Gesture "Crossed Legs" Builds Up Madness'  # you: no Crossed Legs trick
@@ -105,7 +107,7 @@ class Config(Build):
         "Taking Damage Causes Death Buildup": DISQUALIFY,  # Raider takes hits on purpose
         "Taking Damage Causes Sleep Buildup": DISQUALIFY,
         "Taking Damage Causes Poison Buildup": -1,  # plus HP per proc in the ailment model
-        "Taking Damage Causes Rot Buildup": -1,  # plus HP per proc in the ailment model
+        "Taking Damage Causes Rot Buildup": -0.5,  # near-free: proc cost = Dregs regen (PROC_COST)
         "Taking Damage Causes Frost Buildup": -1,  # plus HP per proc in the ailment model
         "Taking Damage Causes Blood Loss Buildup": -1,  # plus HP per proc in the ailment model
         "Taking Damage Causes Madness Buildup": -2,  # plus HP per proc; also drains FP
@@ -123,7 +125,7 @@ class Config(Build):
         "All Resistances Down": -3,
         "Lower Attack When Below Max HP": -5,  # Raider is rarely at max HP
         "Poison Buildup When Below Max HP": -1,  # plus HP per proc in the ailment model
-        "Rot Buildup When Below Max HP": -1,  # plus HP per proc in the ailment model
+        "Rot Buildup When Below Max HP": -0.5,  # near-free: proc cost = Dregs regen (PROC_COST)
         "Reduced Vigor and Arcane": 0,  # scored through CURSE_MAXHP; Arcane is free
         "Continuous HP Loss": -4,
     }
