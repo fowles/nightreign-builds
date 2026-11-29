@@ -67,6 +67,10 @@ class BuildFileTest(unittest.TestCase):
         got = buildfile._script_args(["--build", "isa", "--json", "x.json", "--json-variant=v", "--min-isa", "4"])
         self.assertEqual(got, ["--build", "isa", "--min-isa", "4"])
 
+    def test_script_args_drop_jobs(self):
+        got = buildfile._script_args(["--max-curses", "1", "--jobs", "4", "--jobs=2", "--top", "1"])
+        self.assertEqual(got, ["--max-curses", "1", "--top", "1"])
+
 
 class VesselTest(unittest.TestCase):
     def test_character_vessels_and_grails(self):

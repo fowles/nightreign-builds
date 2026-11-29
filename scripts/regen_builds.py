@@ -6,6 +6,7 @@ RUNS lists, for each build writeup, the script runs it reports on. Each run
 becomes a variant in the build file. Run this after the relic DB changes.
 """
 import argparse
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -60,14 +61,14 @@ RUNS = {
 }
 
 
-def run(script, args, out, variant):
+def run(script, args, out, variant, jobs):
     cmd = [sys.executable, "-I", str(ROOT / "scripts" / f"{script}.py"), *args,
-           "--json", str(out), "--json-variant", variant]
+           "--json", str(out), "--json-variant", variant, "--jobs", str(jobs)]
     proc = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
     return proc.returncode, proc.stderr.strip().splitlines()[-1:] if proc.stderr else []
 
 
-def regen(name, dest):
+def regen(name, dest, vessel_jobs):
     """Rebuild one build file from scratch, its variants in RUNS order.
 
     Variants of one build run one after another (they share the output file).
@@ -77,7 +78,7 @@ def regen(name, dest):
     tmp.parent.mkdir(exist_ok=True)
     tmp.unlink(missing_ok=True)
     for variant, script, args in RUNS[name]:
-        code, tail = run(script, args, tmp, variant)
+        code, tail = run(script, args, tmp, variant, vessel_jobs)
         if code:
             tmp.unlink(missing_ok=True)
             return f"FAILED {name} [{variant}]: {' '.join(tail)}"
@@ -95,9 +96,11 @@ def main():
     unknown = [n for n in names if n not in RUNS]
     if unknown:
         ap.error(f"unknown builds: {unknown}")
+    # Each build searches its vessels in parallel too; split the cores between the builds.
+    vessel_jobs = max(1, (os.cpu_count() or 1) // args.jobs)
     failed = False
     with ThreadPoolExecutor(args.jobs) as pool:
-        for msg in pool.map(lambda n: regen(n, args.out), names):
+        for msg in pool.map(lambda n: regen(n, args.out, vessel_jobs), names):
             print(msg)
             failed = failed or msg.startswith("FAILED")
     sys.exit(1 if failed else 0)

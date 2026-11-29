@@ -4,7 +4,9 @@ Each scoring script is a thin wrapper: `run("<config>")`. Config params become
 flags (`min_isa` -> `--min-isa`); Build.add_args can customize them.
 """
 import argparse
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import buildfile
@@ -25,6 +27,8 @@ def parser(cls):
     ap.add_argument("--top", type=int, default=d.get("top", 3))
     ap.add_argument("--vessel")
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1,
+                    help="vessels searched in parallel, one process each (default: CPU count; 1 = in this process)")
     buildfile.add_args(ap)
     cls.add_args(ap)
     return ap
@@ -89,16 +93,17 @@ def run(config_name, argv=None):
     relics = load_relics()
     out = buildfile.Collector(args, build.nightfarer, build.scorer())
     summary = []
+    plan = []  # (vessel, normal, deep, searchable)
     for name, (normal, deep) in build.vessels.items():
         if args.vessel and args.vessel != name:
             continue
         if not build.vessel_ok(normal, deep):
             continue
-        opts = build.search_opts(args, relics, normal, deep)
-        if opts is None:
+        plan.append((name, normal, deep, build.search_opts(args, relics, normal, deep) is not None))
+    for name, normal, deep, res in _search_vessels(build, config_name, argv, args, relics, plan):
+        if res is None:
             print(f"--- {name}  normal {normal}: can't hold the required relics")
             continue
-        res = search(build, relics, normal, deep, opts)
         if not res:
             print(f"=== {name}  normal {normal} / deep {deep}: no loadout meets the requirements\n")
             continue
@@ -113,6 +118,49 @@ def run(config_name, argv=None):
     for s, name, parts, flags in sorted(summary, key=lambda t: -t[0]):
         print(f"  {s:6.1f}  {name:32}  {format_parts(parts)}" + (f"  {flags}" if flags else ""))
     out.write()
+
+
+def _search_vessels(build, config_name, argv, args, relics, plan):
+    """(vessel, normal, deep, results or None) per plan entry, in plan order.
+
+    With --jobs > 1 each vessel is searched in its own process. Search options
+    hold lambdas, which don't pickle, so a worker rebuilds the config from the
+    same command line and returns relic ids.
+    """
+    todo = [(name, normal, deep) for name, normal, deep, ok in plan if ok]
+    jobs = min(args.jobs, len(todo))
+    if jobs <= 1:
+        for name, normal, deep, ok in plan:
+            opts = build.search_opts(args, relics, normal, deep) if ok else None
+            yield name, normal, deep, search(build, relics, normal, deep, opts) if ok else None
+        return
+    by_id = {r.id: r for r in relics}
+    argv = list(sys.argv[1:] if argv is None else argv)
+    with ProcessPoolExecutor(jobs) as pool:
+        futures = {name: pool.submit(_search_ids, config_name, argv, name) for name, _, _ in todo}
+        for name, normal, deep, ok in plan:
+            if not ok:
+                yield name, normal, deep, None
+                continue
+            res = futures[name].result()
+            yield name, normal, deep, [(t, [by_id[i] for i in n], [by_id[i] for i in d]) for t, n, d in res]
+
+
+_worker_builds = {}  # (config, argv) -> (build, args): reused across vessels in one worker
+
+
+def _search_ids(config_name, argv, vessel):
+    """Worker: search one vessel; (total, normal ids, deep ids) per loadout."""
+    key = (config_name, tuple(argv))
+    if key not in _worker_builds:
+        cls = config_class(config_name)
+        args = parser(cls).parse_args(argv)
+        _worker_builds[key] = (cls.from_args(args), args)
+    build, args = _worker_builds[key]
+    relics = load_relics()
+    normal, deep = build.vessels[vessel]
+    res = search(build, relics, normal, deep, build.search_opts(args, relics, normal, deep))
+    return [(t, [r.id for r in n], [r.id for r in d]) for t, n, d in res]
 
 
 if __name__ == "__main__":

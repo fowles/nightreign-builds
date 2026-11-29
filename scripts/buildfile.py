@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "mfk-relicdb.json"
 PARTS = ("damage", "sustain", "utility", "penalties")
 JSON_FLAGS = {"--json", "--json-variant", "--json-top"}
+RUN_FLAGS = JSON_FLAGS | {"--jobs"}  # flags (with a value) that don't change results: not recorded
 
 
 def add_args(ap):
@@ -48,14 +49,14 @@ def add_args(ap):
 
 
 def _script_args(argv):
-    """argv without the build-file flags."""
+    """argv without the build-file and parallelism flags."""
     out, skip = [], False
     for a in argv:
         if skip:
             skip = False
-        elif a in JSON_FLAGS:
+        elif a in RUN_FLAGS:
             skip = True
-        elif a.split("=", 1)[0] not in JSON_FLAGS:
+        elif a.split("=", 1)[0] not in RUN_FLAGS:
             out.append(a)
     return out
 
