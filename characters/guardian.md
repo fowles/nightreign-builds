@@ -95,15 +95,18 @@ The Scene relic names come from wiki.gg, and their pages were partially garbled 
 
 ## Curse considerations
 
+> Scoring uses the shared curse table (`scripts/scoring/curses.py`, CLAUDE.md rule 3); the verdicts below are the character-specific reasoning behind it.
+
 | Verdict | Curses (owned text) | Why |
 |---|---|---|
 | Near-free | Reduced Strength and Intelligence (Int free, Str mild), Reduced Intelligence and Dexterity | Int D. Dex C is minor on a halberd. Exact stat reduction size unknown. |
 | Acceptable | Reduced Dexterity and Faith, Reduced Faith and Strength, Reduced Rune Acquisition, Repeated Evasions Lower Damage Negation (he rarely chains dodges) | Low impact on a guard playstyle |
 | Costly | Reduced Vigor and Arcane (Vigor S), Reduced Flask HP Restoration, Reduced Damage Negation for Flask Usages, Near Death Reduces Max HP, All Resistances Down, Continuous HP Loss | Hurt the tank's HP pool or sustain |
-| Very bad | Reduced Damage Negation After Evading | He still dodges outside Steel Guard, and a mistimed dodge then costs extra damage (CLAUDE.md curse rules) |
+| Very bad | Reduced Damage Negation After Evading | He still dodges outside Steel Guard, and a mistimed dodge then costs extra damage. Scored −5: the one build where it isn't disqualifying, since he blocks rather than dodges |
 | Below-Max-HP family | Rot / Poison Buildup When Below Max HP, Lower Attack When Below Max HP | Preferred over `Taking Damage` variants, but a tank sits below max HP often, so not free |
-| Near-disqualifying | Taking Damage Causes Death / Sleep Buildup (worst), …Poison / Rot / Frost / Blood Loss / Madness Buildup | Unknown whether blocked chip damage triggers them (CLAUDE.md curse rules) |
-| Disqualifying | Ultimate Art Charging Impaired | Wings of Salvation is the team's revive button |
+| Disqualifying | Taking Damage Causes Death / Sleep / Madness Buildup | Melee: a proc takes him out of the fight. Unknown whether blocked chip damage triggers them |
+| Costly | Taking Damage Causes Poison / Rot (moderate), Blood Loss / Frost (worse) Buildup | Same chip-damage question |
+| Costly | Ultimate Art Charging Impaired (−15% Art gauge gain) | Wings of Salvation is the team's revive button; scored −3 like every build |
 
 ## Meta notes and patch history
 

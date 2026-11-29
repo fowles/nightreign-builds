@@ -94,14 +94,16 @@ Every known [Revenant] effect is owned.
 
 ## Curse considerations
 
+> Scoring uses the shared curse table (`scripts/scoring/curses.py`, CLAUDE.md rule 3); the verdicts below are the character-specific reasoning behind it.
+
 | Curse | Verdict | Why |
 |---|---|---|
 | Reduced Strength and Intelligence | near-free | Neither stat matters for Faith (bad for the Str variant) |
 | Reduced Intelligence and Dexterity | near-free | Neither stat is used |
 | Reduced Faith and Strength / Reduced Dexterity and Faith | bad | Faith is her S stat |
 | Reduced Vigor and Arcane | acceptable-to-bad | Arcane is free, but she only has 780 HP |
-| Ultimate Art Charging Impaired | **disqualifying** | Immortal March plus 4 Art-trigger tagged effects are her core |
-| Taking Damage Causes X Buildup | acceptable for backline caster; Death/Sleep still avoid | She takes fewer hits than a tank, but a summoner who gets caught still dies |
+| Ultimate Art Charging Impaired | costly (−15% Art gauge gain; scored −3 like every build) | Immortal March plus 4 Art-trigger tagged effects are her core, so avoid it when close |
+| Taking Damage Causes X Buildup | minor (ranged), Death / Sleep / Madness included | She takes few hits from the back. Writeups still prefer loadouts without Death/Sleep when scores are close |
 | Near Death Reduces Max HP / Reduced Flask HP Restoration | acceptable | She can self-revive the team via Art |
 | Lower Attack When Below Max HP | bad with "Expend own HP..." | That effect halves your HP on every Art, so this curse is almost always on |
 

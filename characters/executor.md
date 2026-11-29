@@ -95,6 +95,8 @@ Golden Sprout's "HP Recovery From Successful Guarding" should trigger on Cursed 
 
 ## Curse considerations
 
+> Scoring uses the shared curse table (`scripts/scoring/curses.py`, CLAUDE.md rule 3); the verdicts below are the character-specific reasoning behind it.
+
 | Curse | Verdict | Why |
 |---|---|---|
 | Reduced Faith and Strength | near-free | Faith D, Strength C and rarely used |
@@ -103,9 +105,9 @@ Golden Sprout's "HP Recovery From Successful Guarding" should trigger on Cursed 
 | Reduced Vigor and Arcane | bad for bleed, acceptable for deflect | |
 | Ultimate Art Charging Impaired | bad | Beast is his emergency heal and second life bar |
 | Taking Damage Causes Death Buildup | **disqualifying** | Melee duelist who takes lots of hits |
-| Taking Damage Causes Sleep / Madness Buildup | near-disqualifying, **except Sleep on the sleep-engine build** | Sleep and Madness trigger Tenacity immediately. A dedicated build takes Sleep + All Resistances Down on purpose to farm Tenacity and the stacking deep regen: see [builds/executor-sleep.md](../builds/executor-sleep.md). Madness also burns FP and HP, so it stays bad. |
-| Taking Damage Causes Blood Loss Buildup | acceptable, possibly synergistic **(unverified)** | Bleed procs instantly trigger Tenacity (+20% attack) and the deep regen. Each proc still deals % HP damage. My inference, not a community-tested result. |
-| Taking Damage Causes Poison / Rot / Frost Buildup | acceptable | Tenacity triggers when the ailment expires |
+| Taking Damage Causes Sleep / Madness Buildup | **disqualifying** (melee), **except Sleep on the sleep-engine build** | Sleep and Madness trigger Tenacity immediately. A dedicated build takes Sleep + All Resistances Down on purpose to farm Tenacity and the stacking deep regen: see [builds/executor-sleep.md](../builds/executor-sleep.md). Madness also burns FP and HP, so it stays bad. |
+| Taking Damage Causes Blood Loss Buildup | costly (shared melee value), partly offset by Tenacity **(unverified)** | Bleed procs instantly trigger Tenacity (+20% attack) and the deep regen. Each proc still deals % HP damage. My inference, not a community-tested result. |
+| Taking Damage Causes Poison / Rot / Frost Buildup | costly (shared melee value), partly offset by Tenacity | Tenacity triggers when the ailment expires; the sleep build's ailment model credits it on top |
 | Repeated Evasions Lower Damage Negation | acceptable | Executor mostly deflects rather than rolls; the Cursed Sword uses a dash |
 | Reduced Damage Negation After Evading | very bad | A mistimed dodge costs extra damage (CLAUDE.md curse rules) |
 

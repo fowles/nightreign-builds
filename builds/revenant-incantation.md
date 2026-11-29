@@ -1,6 +1,6 @@
 # Revenant: Incantation Caster (general)
 
-> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build general`; re-run 2026-11-28 on the new relic DB, and again on 2026-11-28 with defensive stacking (damage negation, poise and max HP copies now multiply instead of counting only the highest tier) and the data-tool effect sizes. The Chalice stays on top but swaps R01950 for R00969, a second `Increased Maximum HP` plus physical negation (48.5 → 50.9). The Sealed Revenant's Urn, which stacks three max HP copies, moves to second (46.4 → 49.8) and replaces the Decrepit Goblet as the alternative. Specialized variants: [revenant-fire.md](revenant-fire.md), [revenant-lightning.md](revenant-lightning.md), [revenant-beast-claw.md](revenant-beast-claw.md), [revenant-holy.md](revenant-holy.md). Character reference: [characters/revenant.md](../characters/revenant.md).
+> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build general`; re-run 2026-11-28 on the new relic DB, and again on 2026-11-28 with defensive stacking (damage negation, poise and max HP copies now multiply instead of counting only the highest tier) and the data-tool effect sizes. The Chalice stays on top but swaps R01950 for R00969, a second `Increased Maximum HP` plus physical negation (48.5 → 50.9). The Sealed Revenant's Urn, which stacks three max HP copies, moves to second (46.4 → 49.8) and replaces the Decrepit Goblet as the alternative. Re-scored 2026-11-29 after the shared curse table (melee/ranged split): cheaper on-hit and below-max-HP curses at range let the Chalice take R02189, R01257 and R00813, a pure sustain loadout with 8 curses and no incantation buff (50.9 → 58.6); the Sealed Urn stays the alternative with new deep relics (49.8 → 54.0). Specialized variants: [revenant-fire.md](revenant-fire.md), [revenant-lightning.md](revenant-lightning.md), [revenant-beast-claw.md](revenant-beast-claw.md), [revenant-holy.md](revenant-holy.md). Character reference: [characters/revenant.md](../characters/revenant.md).
 >
 > **Meta check:** I found no current Deep of Night guide for a Revenant caster and no guide using the incantation-changing relics. General guides agree on HP, FP, damage negation and whichever incantation type you run. Every size marked as a guess below comes from me, not a source.
 
@@ -19,16 +19,16 @@
 
 Generic `Improved Incantations` adds 52 relics, all deep. It boosts every spell.
 
-**What specializing costs.** Each variant must carry its spell relic and at least 3 element or school buffs. Scores drop because those slots no longer hold sustain or FP effects. The general build gets no credit for skipping a spell relic's main benefit, though: a damaging spell from the first minute. So treat this gap as an upper bound. Beast Claw without a focus minimum (52.2) now scores above the general build: its model credits `Physical Attack Up` on both the spell and the claws, and the relics that carry it often carry max HP too.
+**What specializing costs.** Each variant must carry its spell relic and at least 3 element or school buffs. Scores drop because those slots no longer hold sustain or FP effects. The general build gets no credit for skipping a spell relic's main benefit, though: a damaging spell from the first minute. So treat this gap as an upper bound. Without a focus minimum every variant now drifts toward the same sustain loadout as the general build (stacked max HP, negation and rally on the Chalice), so the no-minimum column mostly measures the spell relic's cost, not a damage plan. Beast Claw comes closest to the general build (57.4): its model credits `Physical Attack Up` on both the spell and the claws, and the relics that carry it often carry max HP too.
 
 | Build | No focus minimum | With 3+ focus buffs | Best focused vessel |
 |---|---|---|---|
-| General | 50.9 | n/a | Revenant's Chalice |
-| Dragonfire | 45.6 | 40.4 (4 curses), 37.8 (1 curse) | Sealed Revenant's Urn, Revenant's Chalice |
-| Lightning Spear | 45.1 | 42.8 | Sealed Revenant's Urn |
-| O, Flame! | 43.5 | 40.4 | Decrepit Revenant's Goblet |
-| Beast Claw | 52.2 | 47.6 (6 curses), 40.1 (1 curse) | Sealed Revenant's Urn, Decrepit Revenant's Goblet |
-| Wrath of Gold | 44.9 | 35.1 | Revenant's Chalice |
+| General | 58.6 | n/a | Revenant's Chalice |
+| Dragonfire | 49.7 | 42.4 (4 curses), 37.8 (1 curse) | Sealed Revenant's Urn, Revenant's Chalice |
+| Lightning Spear | 50.7 | 45.6 | Revenant's Chalice |
+| O, Flame! | 47.2 | 44.0 | Decrepit Revenant's Goblet |
+| Beast Claw | 57.4 | 52.2 (7 curses), 42.4 (1 curse) | Sealed Revenant's Urn (both) |
+| Wrath of Gold | 51.2 | 39.9 | Soot-Covered Revenant's Urn |
 
 ## Model
 
@@ -48,71 +48,73 @@ Generic `Improved Incantations` adds 52 relics, all deep. It boosts every spell.
 | Incoming damage mix | physical 0.6; fire, holy, lightning, magic 0.1 each | Guess |
 | Fight HP budget / ally factor | 3.0 bars / 0.5 per ally, 2 allies | Guess |
 
-Damage is scored per source, as in the Ironeye builds, because a single fire spell takes its school, fire and incantation buffs together. Utility, poise and curse penalties are still hand-weighted. Spell damage types come from base Elden Ring; the Nightreign pages I could read don't state them **(unverified)**.
+Damage is scored per source, as in the Ironeye builds, because a single fire spell takes its school, fire and incantation buffs together. Utility and poise are still hand-weighted. Curses use the shared table in `scripts/scoring/curses.py` with Revenant scored as **ranged**: every `Taking Damage Causes X Buildup` −1.5 (Death, Sleep and Madness included), `... Buildup When Below Max HP` and `Lower Attack When Below Max HP` −1, `Ultimate Art Charging Impaired` −3 (no longer disqualifying), `Reduced Damage Negation After Evading` disqualifying, All Resistances Down −3 / −9 / −21 and Reduced Rune Acquisition −1 / −6 / −15 for 1 / 2 / 3 copies. The config keeps only stat curses (Faith ones −6, unused stats −0.5), Near Death (−2) and Repeated Evasions (−1). The old ARD-amplify term (−1 per `Taking Damage` × All Resistances Down pair) is gone. Spell damage types come from base Elden Ring; the Nightreign pages I could read don't state them **(unverified)**.
 
 | Vessel | Total | Damage | Sustain | Utility | Penalties |
 |---|---|---|---|---|---|
-| Revenant's Chalice | 50.9 | 8.9 | 33.1 | 14.8 | −6.0 |
-| Sealed Revenant's Urn | 49.8 | 6.8 | 38.7 | 8.7 | −4.5 |
-| Decrepit Revenant's Goblet | 48.1 | 6.8 | 37.5 | 9.2 | −5.5 |
-| Revenant's Urn | 47.8 | 9.5 | 35.4 | 11.9 | −9.0 |
-| Revenant's Goblet | 45.1 | 0.4 | 40.5 | 8.8 | −4.5 |
-| Scadutree Grail | 43.8 | 13.6 | 25.0 | 9.7 | −4.5 |
-| Forgotten Revenant's Goblet | 43.6 | 2.1 | 38.6 | 8.9 | −6.0 |
-| Giant's Cradle Grail | 43.5 | 9.1 | 35.4 | 9.0 | −10.0 |
-| Soot-Covered Revenant's Urn | 42.9 | 9.8 | 19.0 | 14.7 | −0.5 |
-| Sacred Erdtree Grail | 39.4 | 6.4 | 18.8 | 14.2 | 0.0 |
-| Spirit Shelter Grail | 34.9 | 8.6 | 17.5 | 10.2 | −1.5 |
+| Revenant's Chalice | 58.6 | 1.2 | 62.9 | 3.5 | −9.0 |
+| Sealed Revenant's Urn | 54.0 | 9.8 | 40.8 | 8.9 | −5.5 |
+| Revenant's Urn | 52.5 | 6.4 | 42.6 | 9.0 | −5.5 |
+| Forgotten Revenant's Goblet | 52.1 | 0.7 | 53.9 | 6.5 | −9.0 |
+| Decrepit Revenant's Goblet | 51.0 | 8.2 | 40.5 | 9.3 | −7.0 |
+| Revenant's Goblet | 48.3 | 1.2 | 43.9 | 8.8 | −5.5 |
+| Giant's Cradle Grail | 47.3 | 12.9 | 38.4 | 3.0 | −7.0 |
+| Soot-Covered Revenant's Urn | 45.8 | 6.8 | 35.1 | 10.4 | −6.5 |
+| Scadutree Grail | 44.9 | 11.3 | 30.0 | 9.6 | −6.0 |
+| Sacred Erdtree Grail | 40.2 | 6.4 | 23.9 | 12.8 | −3.0 |
+| Spirit Shelter Grail | 38.1 | 9.5 | 26.0 | 6.0 | −3.5 |
 
-Stacked max HP and negation moved most rows up, and pulled damage down: the search now spends `Improved Incantations` slots on a second or third `Increased Maximum HP`. The Chalice, Revenant's Urn and Giant's Cradle rows carry `Taking Damage Causes Frost Buildup` (on R00969, and on R01896 in the Urn); see the curse rules before taking them.
+Every row moved up, because at range the shared table charges far less for on-hit and below-max-HP curses than the old Revenant table did (Madness −4 → −1.5, Frost and Poison −3 → −1.5, Lower Attack When Below Max HP −4 → −1). The search now takes the heavily cursed sustain relics R02189 and R01257 almost everywhere, and damage falls further: seven of the eleven rows carry no `Improved Incantations` at all. `Taking Damage Causes Frost Buildup` appears in the Chalice, Revenant's Urn, Forgotten Goblet, Giant's Cradle and Soot-Covered rows, and `Taking Damage Causes Madness Buildup` (R02189) in the Chalice, Forgotten Goblet, Decrepit Goblet, Soot-Covered and Sacred Erdtree rows.
 
 ## Best: Revenant's Chalice (Normal B G W / Deep B Y G)
 
-**Score 50.9:** damage 8.9, sustain 33.1, utility 14.8, penalties −6.0. Unlocks through Revenant Remembrance 2.
+**Score 58.6:** damage 1.2, sustain 62.9, utility 3.5, penalties −9.0. Unlocks through Revenant Remembrance 2.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
 | Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
 | Normal G | **R00938** Grand Tranquil Scene | [Revenant] Strengthens family and allies when Ultimate Art is activated; HP Restoration upon Whip Attacks *(scored 0)*; Vigor +3 |
-| Normal W | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
+| Normal W | **R00813** Night of the Fathom | Increased Maximum HP; Flask Also Heals Allies; Items confer effect to all nearby allies |
 | Deep B | **R00969** Deep Grand Drizzly Scene | [Duchess] Use Character Skill for Brief Invulnerability *(wasted on Revenant)*; Increased Maximum HP *(curse: Rot Buildup When Below Max HP)*; Improved Physical Damage Negation +2 *(curse: Taking Damage Causes Frost Buildup)* |
-| Deep Y | **R00475** Deep Polished Luminous Scene | [Revenant] Increased Max FP upon Ability Activation; Defeating enemies fills more of the Art gauge |
-| Deep G | **R00454** Deep Polished Tranquil Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Poison Buildup When Below Max HP)*; Improved Incantations |
+| Deep Y | **R02189** Deep Grand Luminous Scene | Partial HP Restoration upon Post-Damage Attacks +1 *(curse: Taking Damage Causes Madness Buildup)*; Improved Guard Counters +1 *(curse: Reduced Strength and Intelligence)*; Improved Physical Damage Negation +2 *(curse: Lower Attack When Below Max HP)* |
+| Deep G | **R01257** Deep Grand Tranquil Scene | Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)* |
 
-- **Curses: 3.** **Taking Damage Causes Frost Buildup** is the real cost: every hit you take builds frost. At range it's survivable, but this is the curse type CLAUDE.md warns about. Rot Buildup When Below Max HP and Poison Buildup When Below Max HP are small costs at range, but two different status bars fill whenever you're hurt.
+- **Curses: 8**, two of them doubled: Rot Buildup When Below Max HP and **Taking Damage Causes Frost Buildup** (R00969); **Taking Damage Causes Madness Buildup**, Reduced Strength and Intelligence and Lower Attack When Below Max HP (R02189); Lower Attack When Below Max HP again, Reduced Rune Acquisition and Reduced Strength and Intelligence again (R01257). The stat curses are near-free (neither stat is used). The two `Taking Damage` buildups are the real cost, each −1.5 at range under the shared table. Madness also drains FP, which a caster feels more than the score does. Lower Attack When Below Max HP was −4 here before, because `Expend own HP` keeps you below max; the shared ranged value is −1.
 - **Dormant Powers:** none.
 - **`unverified_effect` flags:** none.
-- **Rally:** R00454 (+2).
-- **Why it changed:** R00969's `Increased Maximum HP` now multiplies with R00823's, and it adds `Improved Physical Damage Negation +2`. The previous pick, with **R01950** Deep Polished Drizzly Scene (Improved Incantations +1 *(curse: Reduced Damage Negation for Flask Usages)*; Flask Also Heals Allies) in deep B, scores 46.6 (damage 11.8, sustain 25.7, utility 15.1, penalties −4.0). It has no `Taking Damage` curse and more damage. Take it if the frost buildup worries you. With **R00139** Deep Polished Drizzly Scene (Improved Incantations +1 *(curse: Reduced Strength and Intelligence)*; Improved Flask HP Restoration) there instead, it scores 46.1 with 2 near-free curses.
-- **Near tie with fewer curses (50.0):** swap R00454 for **R01374** Deep Grand Tranquil Scene (Improved Incantations; Partial HP Restoration upon Post-Damage Attacks; Improved Sleep Resistance +1). Damage 8.9, sustain 30.7, utility 14.8, penalties −4.5, and 2 curses (both on R00969). Rally drops to base.
+- **Rally:** R02189 (+1).
+- **Why it changed:** the old Revenant table charged −4 for Madness and −4 for Lower Attack When Below Max HP, which kept R02189 and R01257 out. At the shared ranged values they come in for their negation, max HP and rally, and R00813 takes the white slot for a fourth `Increased Maximum HP`. The result is a pure sustain loadout: four max HP copies, three negation effects, team flask heals, and no `Improved Incantations` or Night Invader effect, so damage is only 1.2. Treat it as the score's answer, not a caster build; the two lines below keep damage.
+- **Keep Night Invader (57.7):** R00156 Polished Luminous Scene (Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3) in place of R00813. Damage 7.8, sustain 49.9, utility 9.0, penalties −9.0, same 8 curses.
+- **Fewer curses (53.4, 3 curses):** the previous pick, capped at 3 curses (`--max-curses 3`): R00823, R00938, R00156 / R00969, **R00475** Deep Polished Luminous Scene ([Revenant] Increased Max FP upon Ability Activation; Defeating enemies fills more of the Art gauge), **R00454** Deep Polished Tranquil Scene (Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Poison Buildup When Below Max HP)*; Improved Incantations). Damage 8.9, sustain 33.1, utility 14.8, penalties −3.5; curses Rot Buildup When Below Max HP, Taking Damage Causes Frost Buildup, Poison Buildup When Below Max HP; rally R00454 (+2). With **R01374** Deep Grand Tranquil Scene (Improved Incantations; Partial HP Restoration upon Post-Damage Attacks; Improved Sleep Resistance +1) in place of R00454 it scores 52.0 with 2 curses (both on R00969), rally at base. With **R01950** Deep Polished Drizzly Scene (Improved Incantations +1 *(curse: Reduced Damage Negation for Flask Usages)*; Flask Also Heals Allies) in place of R00969 it scores 49.0 with no `Taking Damage` curse.
 
 ## Alternative: Sealed Revenant's Urn (Normal Y B B / Deep G G R)
 
-**Score 49.8:** damage 6.8, sustain 38.7, utility 8.7, penalties −4.5. Second on score, the best vessel without the Chalice's remembrance unlock, and no `Taking Damage` buildup. Costs 4 Sovereign Sigils.
+**Score 54.0:** damage 9.8, sustain 40.8, utility 8.9, penalties −5.5. Second on score, the best vessel without the Chalice's remembrance unlock, and no `Taking Damage` buildup. Costs 4 Sovereign Sigils.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
 | Normal Y | **R00817** Grand Luminous Scene | HP Restoration upon Greatsword Attacks *(scored 0)*; Flask Also Heals Allies; Ultimate Art Auto Charge +3 |
 | Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
 | Normal B | **R01299** Grand Drizzly Scene | [Raider] Duration of Ultimate Art extended *(wasted on Revenant)*; Attack power increased for each Night Invader defeated; Vigor +2 |
-| Deep G | **R00371** Deep Polished Tranquil Scene | Cerulean Crystal Tear in possession at start of expedition; Increased Maximum HP *(curse: Poison Buildup When Below Max HP)* |
-| Deep G | **R02012** Deep Grand Tranquil Scene | [Raider] Hit With Character Skill to Reduce Enemy Attack Power *(wasted on Revenant)*; Partial HP Restoration upon Post-Damage Attacks +1 *(curse: Reduced Rune Acquisition)*; Improved Flask HP Restoration |
+| Deep G | **R00454** Deep Polished Tranquil Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Poison Buildup When Below Max HP)*; Improved Incantations |
+| Deep G | **R01257** Deep Grand Tranquil Scene | Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)* |
 | Deep R | **R00851** Deep Grand Burning Scene | [Revenant] Increased Max FP upon Ability Activation; Increased Maximum HP *(curse: Near Death Reduces Max HP)*; Physical Attack Up +2 |
 
-- **Curses: 3.** Poison Buildup When Below Max HP (small at range), Reduced Rune Acquisition, Near Death Reduces Max HP.
+- **Curses: 5.** Poison Buildup When Below Max HP (R00454), Lower Attack When Below Max HP, Reduced Rune Acquisition and Reduced Strength and Intelligence (R01257), Near Death Reduces Max HP (R00851). All small at range; none is a `Taking Damage` buildup.
 - **Dormant Powers:** none.
 - **`unverified_effect` flags:** none.
-- **Rally:** R02012 (+1).
-- **A pure sustain loadout:** three `Increased Maximum HP` copies, now multiplying, plus team flask heals. It carries no `Improved Incantations`, so its damage (6.8) comes from Night Invader and family alone. Two other loadouts tie at 49.8 (R02010 or R00156 with R01926 in the normal slots), and one at 49.7 keeps an `Improved Incantations` and drops to 2 curses.
-- **Decrepit Revenant's Goblet (48.1)** is third. The previous Goblet pick (R00813, R01915, R00156 / R01686, R00368, R00475) still scores 47.0 and keeps three incantation buffs (damage 13.1).
+- **Rally:** R00454 (+2).
+- **Why it changed:** R01257 (−4 for Lower Attack When Below Max HP before, −1 now) replaces R00371, and R00454 brings rally +2 and one `Improved Incantations` in place of R02012. Three `Increased Maximum HP` copies stay, and damage rises to 9.8 (Night Invader, `Improved Incantations`, two `Physical Attack Up`). Two loadouts tie within 0.1: **R02010** Grand Luminous Scene (Critical hits fill more of the Art gauge; Defeating enemies fills more of the Art gauge; Ultimate Art Auto Charge +3) in place of R00817, or R00156 with **R01926** Old Portrait ([Revenant] Expend own HP to fully heal nearby allies when activating Art; [Revenant] Trigger ghostflame explosion during Ultimate Art activation; Defeating enemies fills more of the Art gauge) in the normal Y and B slots.
+- **Revenant's Urn (52.5)** is third, but it carries three `Taking Damage` buildups (Poison on R00367, Frost on R00969 and R01666).
 
 ## Playing it
 
-**Loop:** summon a family member and hang back. Cast from the best seal you find, using claws when you run out of FP or need to tag enemies for ghosts. Each raised ghost adds max FP through R00475, so clearing camps early pays off by the boss. Night Invader kills add up to about +20% damage. Fire Immortal March for revives or big burst windows.
+**Loop:** summon a family member and hang back. Cast from the best seal you find, using claws when you run out of FP or need to tag enemies for ghosts. The best loadout carries no damage buff, so it plays as a near-unkillable support: four max HP copies, physical and affinity negation, team flask heals and low-HP team regen. The 57.7 line adds Night Invader kills (about +20% damage); the 3-curse line adds R00475, where each raised ghost adds max FP, so clearing camps early pays off by the boss. Fire Immortal March for revives or big burst windows.
 
 **Trade-offs:**
 - It's the safest and steadiest of the five builds, but its damage depends on what seals drop. It carries no spell relic, so until you find a better seal you only have what the Finger Seal starts with.
-- Rally is the biggest unknown. If spells trigger it, its value quadruples (`--rally 1`) and the general top score jumps to 79.8, on the Revenant's Chalice (Sealed Urn 77.2). The search then drops `Improved Incantations` entirely on the Chalice and fills the rest with sustain, which turns this into a different build. Test it in game by casting at an enemy right after taking a hit.
+- Eight curses, two of them `Taking Damage` buildups, is a lot to carry. The score rates them cheap because a backline caster takes few hits; if you get caught often, take the 3-curse line.
+- Rally is the biggest unknown. If spells trigger it, its value quadruples (`--rally 1`) and the general top score jumps to 89.6, on the Revenant's Chalice (Decrepit Goblet 84.9, Sealed Urn 83.6). The Chalice then pairs R02189 (+1) with R00454 (+2) and keeps one `Improved Incantations`. Test it in game by casting at an enemy right after taking a hit.
 
 ## Sources
 - https://eldenring.wiki.gg/wiki/Nightreign:Revenant

@@ -86,15 +86,18 @@ Scene relic name is from wiki.gg, partially garbled when fetched **(unverified)*
 
 ## Curse considerations
 
+> Scoring uses the shared curse table (`scripts/scoring/curses.py`, CLAUDE.md rule 3); the verdicts below are the character-specific reasoning behind it.
+
 | Verdict | Curses (owned text) | Why |
 |---|---|---|
 | Near-free | Reduced Intelligence and Dexterity, Reduced Dexterity and Faith | Int/Fai D, Dex C |
 | Mild | Reduced Rune Acquisition, Repeated Evasions Lower Damage Negation | He tanks more than he rolls |
-| Very bad | Reduced Damage Negation After Evading | A mistimed dodge costs extra damage (CLAUDE.md curse rules) |
+| Disqualifying | Reduced Damage Negation After Evading | +45% damage taken right after a dodge |
 | Costly | Reduced Strength and Intelligence, Reduced Faith and Strength (Str S), Reduced Vigor and Arcane (Vig A) | |
-| **Bad for this kit** | Taking Damage Causes X Buildup (all), especially **Death** and **Sleep** | Retaliate's whole loop is deliberately taking hits |
+| **Disqualifying** | Taking Damage Causes Death / Sleep / Madness Buildup | Retaliate's whole loop is deliberately taking hits |
+| **Bad for this kit** | Taking Damage Causes Poison / Rot (moderate), Blood Loss / Frost (worse) Buildup | Same reason. On the Dregs build rot is near-free and the rest are softened (builds/raider-dregs.md) |
 | **Bad for this kit** | Lower Attack When Below Max HP, Rot / Poison Buildup When Below Max HP, Near Death Reduces Max HP | He lives below max HP, and the 1.03.2 Fighter's Resolve buff rewards low HP |
-| Disqualifying | Ultimate Art Charging Impaired for the Totem archetype | |
+| Costly | Ultimate Art Charging Impaired (−15% Art gauge gain) | Worse for the Totem archetype; scored −3 like every build |
 
 ## Meta notes and patch history
 

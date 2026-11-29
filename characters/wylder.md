@@ -88,13 +88,17 @@ R00753, R01920 and R01921 are all **Red**. Wylder's Urn (R R B) and the Scadutre
 
 ## Curse considerations
 
+> Scoring uses the shared curse table (`scripts/scoring/curses.py`, CLAUDE.md rule 3); the verdicts below are the character-specific reasoning behind it.
+
 | Verdict | Curses (owned text) | Why |
 |---|---|---|
 | Near-free | none fully. Every stat curse in the inventory pairs Str or Dex with something, except Reduced Vigor and Arcane. | Wylder uses Vig/Str/Dex. Exact stat reduction sizes are unknown. |
 | Mild | Reduced Intelligence and Dexterity, Reduced Dexterity and Faith (Dex B), Reduced Rune Acquisition, Repeated Evasions Lower Damage Negation | One stat is free; the evasion curse only triggers on chained dodges |
-| Costly | Reduced Strength and Intelligence, Reduced Faith and Strength (Str A), Reduced Vigor and Arcane (Vig A), Reduced Damage Negation After Evading | Wylder dodges a lot, and any dodge that fails to avoid a hit takes extra damage |
-| Situational | Taking Damage Causes X Buildup, X Buildup When Below Max HP | Wylder doesn't block much, so the chip-damage question matters less than for Guardian. Death and Sleep are still the worst. |
-| Disqualifying | Ultimate Art Charging Impaired (for the Art-spam and fire-spread builds) | Kills the 1.03.2 burn-to-gauge loop |
+| Costly | Reduced Strength and Intelligence, Reduced Faith and Strength (Str A), Reduced Vigor and Arcane (Vig A) | |
+| Disqualifying | Reduced Damage Negation After Evading | Wylder dodges a lot: +45% damage taken right after a dodge |
+| Disqualifying | Taking Damage Causes Death / Sleep / Madness Buildup | Melee: a proc takes him out of the fight |
+| Costly | Taking Damage Causes Poison / Rot (moderate), Blood Loss / Frost (worse) Buildup; X Buildup When Below Max HP | |
+| Costly | Ultimate Art Charging Impaired (−15% Art gauge gain) | Hurts the 1.03.2 burn-to-gauge loop on Art-spam and fire-spread builds; scored −3 like every build |
 
 ## Meta notes and patch history
 

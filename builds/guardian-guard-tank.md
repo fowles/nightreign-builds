@@ -1,8 +1,8 @@
 # Guardian: Guard Tank (low-curse)
 
-> Re-run 2026-11-28 on the new relic DB with `scripts/guardian_sustain.py --max-curses N` (N = 0 and 1). It uses the same weights, coverage and fight model as [guardian-sustain.md](guardian-sustain.md), including the multiplicative self-sustain product: eHP = (1 + max HP) × (1 + heals ÷ budget) ÷ damage taken. The only difference is a cap on total curses per loadout. Character reference: [characters/guardian.md](../characters/guardian.md). Versus the previous version: the zero-curse Chalice and cap 1 are unchanged; R00394 is no longer owned, so the old zero-curse alternative (Forgotten Guardian's Goblet, 90.7) is gone and the Guardian's Urn (92.1) takes its place.
+> Re-run 2026-11-28 on the new relic DB with `scripts/guardian_sustain.py --max-curses N` (N = 0 and 1). It uses the same weights, coverage and fight model as [guardian-sustain.md](guardian-sustain.md), including the multiplicative self-sustain product: eHP = (1 + max HP) × (1 + heals ÷ budget) ÷ damage taken. The only difference is a cap on total curses per loadout. Character reference: [characters/guardian.md](../characters/guardian.md). Versus the previous version: the zero-curse Chalice and cap 1 are unchanged; R00394 is no longer owned, so the old zero-curse alternative (Forgotten Guardian's Goblet, 90.7) is gone and the Guardian's Urn takes its place. Re-scored 2026-11-29 after the shared curse table (melee/ranged split): nothing here moved, since caps 0 and 1 carry no curse the new table re-prices; the zero-curse Urn and Forgotten Goblet figures are corrected to the build file (90.0 and 90.3).
 >
-> **Search fix (this run):** triples are now shortlisted with and without rally separately. Before, rally-less triples (notably anything with **R00823** Dark Night of the Fathom) fell off the shortlist. Every row below went up. The uncapped best is now the Chalice at 109.4 with **one near-free curse** (Reduced Faith and Strength), so caps 1 and 2 reproduce the sustain build exactly. This file's remaining job is the **zero-curse** loadout.
+> **Search fix (this run):** triples are now shortlisted with and without rally separately. Before, rally-less triples (notably anything with **R00823** Dark Night of the Fathom) fell off the shortlist. Every row below went up. Caps 1 and 2 both give the Chalice at 109.4 with **one near-free curse** (Reduced Faith and Strength): the sustain build's clean option. The uncapped sustain best (110.2, 4 curses) is only 0.8 above it. This file's remaining job is the **zero-curse** loadout.
 >
 > **History:** this file used to hold the hand-picked builds from before the scripted search. Neither carried rally, which CLAUDE.md makes non-negotiable for melee. They've been replaced by the best capped loadouts, and every one of those carries rally.
 >
@@ -15,17 +15,18 @@
 
 **Goal:** the same halberd + greatshield guard tank as the sustain build, with no curses at all.
 
-Best two vessels per curse cap:
+Best vessels per curse cap:
 
 | Cap | Vessel | Total | Damage | Sustain | Utility | Penalties |
 |---|---|---|---|---|---|---|
 | 0 | Guardian's Chalice | 97.3 | 17.9 | 61.4 | 18.0 | 0.0 |
-| 0 | Guardian's Urn | 92.1 | 23.6 | 50.5 | 18.0 | 0.0 |
+| 0 | Forgotten Guardian's Goblet | 90.3 | 11.5 | 66.8 | 12.0 | 0.0 |
+| 0 | Guardian's Urn | 90.0 | 21.6 | 50.5 | 18.0 | 0.0 |
 | 1 | Guardian's Chalice | 109.4 | 15.0 | 74.9 | 21.0 | −1.5 |
 | 1 | Forgotten Guardian's Goblet | 101.9 | 16.5 | 74.9 | 12.0 | −1.5 |
 | 2 | *(same as cap 1)* | | | | | |
 
-**Recommendation:** the one curse in the cap-1 loadout (Reduced Faith and Strength) costs a halberd blocker very little, and it buys 12 points, mostly rally +2 over base rally. Use the [sustain build](guardian-sustain.md) unless you want literally zero curses.
+**Recommendation:** the one curse in the cap-1 loadout (Reduced Faith and Strength) costs a halberd blocker very little, and it buys 12 points, mostly rally +2 over base rally. Use the [sustain build](guardian-sustain.md)'s clean option unless you want literally zero curses.
 
 Utility (Art gauge, cooldowns), poise, aggro and flat curse penalties are still hand-weighted.
 
@@ -55,7 +56,7 @@ Utility (Art gauge, cooldowns), poise, aggro and flat curse penalties are still 
 
 ## Alternative: Guardian's Urn, 0 curses (Normal R Y Y / Deep R Y Y)
 
-**Score 92.1:** damage 23.6, sustain 50.5, utility 18.0, penalties 0.0. Starter vessel, no unlock needed.
+**Score 90.0:** damage 21.6, sustain 50.5, utility 18.0, penalties 0.0. Starter vessel, no unlock needed.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -69,8 +70,8 @@ Utility (Art gauge, cooldowns), poise, aggro and flat curse penalties are still 
 - **Curses: 0.** **Dormant Powers:** none. **`unverified_effect` flags:** none.
 - **Rally:** yes, base tier on R00901 (a normal relic here).
 - **Loop:** guard-counter first. Each block heals, charges the Art gauge and (in Steel Guard) sends out a shockwave. Two copies of `Improved Guard Counters` stack and multiply on the counter, and Night Invader scales everything. The Guardian's two team effects are both here: ally regen during the Art and ally negation from the whirlwind. Base rally and thrust-counter healing cover the rest.
-- **Trade-offs:** 5.2 points below the zero-curse Chalice. It has more damage (23.6 vs 17.9) but no Dark Night of the Fathom, so no max HP and no passive regen (sustain 50.5 vs 61.4). Two filler effects are dead weight on this kit (3+ Reapers, 3+ Medium Shields). Use it only if you don't have the Chalice.
-- **Forgotten Guardian's Goblet (90.4)** is now third. The old 90.7 loadout used R00394, which you no longer own. The new one keeps R01922, R00823, R01755 and R00211 and adds **R00764** Grand Tranquil Scene (Successful guarding fills more of the Art gauge; Raised stamina recovery for nearby allies, but not for self *(stamina: worth 0)*; Physical Attack Up +1) in the green normal slot and **R00249** (from the Chalice loadout) in the red deep slot.
+- **Trade-offs:** 7.3 points below the zero-curse Chalice. It has more damage (21.6 vs 17.9) but no Dark Night of the Fathom, so no max HP and no passive regen (sustain 50.5 vs 61.4). Two filler effects are dead weight on this kit (3+ Reapers, 3+ Medium Shields). Use it only if you don't have the Chalice.
+- **Forgotten Guardian's Goblet (90.3)** edges the Urn by 0.3 but needs 4 Sovereign Sigils, so the Urn stays the listed alternative. The old 90.7 loadout used R00394, which you no longer own. The new one keeps R01922, R00823, R01755 and R00211 and adds **R00764** Grand Tranquil Scene (Successful guarding fills more of the Art gauge; Raised stamina recovery for nearby allies, but not for self *(stamina: worth 0)*; Physical Attack Up +1) in the green normal slot and **R00249** (from the Chalice loadout) in the red deep slot.
 
 ## Assumptions and unknowns
 

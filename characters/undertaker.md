@@ -98,17 +98,19 @@ On Glass Necklace, "Successive Attacks Boost Attack Power" is +5%, stacking to +
 
 ## Curse considerations
 
+> Scoring uses the shared curse table (`scripts/scoring/curses.py`, CLAUDE.md rule 3); the verdicts below are the character-specific reasoning behind it.
+
 | Curse | Verdict | Why |
 |---|---|---|
 | Reduced Intelligence and Dexterity | near-free | |
 | Reduced Strength and Intelligence / Reduced Faith and Strength | **bad** | Strength A is hammer damage |
 | Reduced Dexterity and Faith | bad-ish | Faith A (buffs, Marika's Hammer scales with Faith) |
 | Reduced Vigor and Arcane | acceptable | Arcane is free; she has 1040 HP |
-| Taking Damage Causes Death / Sleep Buildup | **near-disqualifying** | Frontline hyperarmor brawler; Trance tanks hits instead of dodging |
-| Other Taking Damage Causes X Buildup | bad | Same reason; prefer "... When Below Max HP" variants |
+| Taking Damage Causes Death / Sleep / Madness Buildup | **disqualifying** | Frontline hyperarmor brawler; Trance tanks hits instead of dodging |
+| Other Taking Damage Causes X Buildup | bad: Poison / Rot moderate, Blood Loss / Frost worse | Same reason; prefer "... When Below Max HP" variants |
 | Ultimate Art Charging Impaired | bad | Two core tagged effects trigger on Hex. Confluence bonus activations soften it in co-op only. |
 | Repeated Evasions Lower Damage Negation | acceptable | Trance uses a dash and she mostly tanks |
-| Reduced Damage Negation After Evading | very bad | A mistimed dodge costs extra damage (CLAUDE.md curse rules) |
+| Reduced Damage Negation After Evading | **disqualifying** | +45% damage taken right after a dodge |
 
 ## Meta notes and patch history
 

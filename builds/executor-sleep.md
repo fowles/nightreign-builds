@@ -1,6 +1,6 @@
 # Executor: Sleep Engine
 
-> Generated 2026-10-31 with `scripts/executor_sleep.py --min-engine 3`; re-run 2026-11-28 on the new relic DB (plus `--min-engine 4` and `--min-engine 1` for comparison). New relic R02046 carries the regen plus both engine curses, so the best is now the Executor's Chalice at 102.1 (tied with the Sealed Urn), up from the Forgotten Goblet's 96.8, and 4 engine curses are possible for the first time. Re-run 2026-11-28 with defensive stacking (damage negation, poise and `Increased Maximum HP` copies now multiply instead of counting the highest tier only) and the data-tool sizes ([reference/stacking-data.md](../reference/stacking-data.md)): the two 102.1 loadouts are unchanged. Stacked max-HP copies lift the Forgotten Goblet (100.4 → 101.9, 8 curses) and the Soot-Covered Urn (96.2 → 99.7) to new loadouts, and the 4-engine Chalice to 95.1. Character reference: [characters/executor.md](../characters/executor.md).
+> Generated 2026-10-31 with `scripts/executor_sleep.py --min-engine 3`; re-run 2026-11-28 on the new relic DB (plus `--min-engine 4` and `--min-engine 1` for comparison). New relic R02046 carries the regen plus both engine curses, so the best is now the Executor's Chalice at 102.1 (tied with the Sealed Urn), up from the Forgotten Goblet's 96.8, and 4 engine curses are possible for the first time. Re-run 2026-11-28 with defensive stacking (damage negation, poise and `Increased Maximum HP` copies now multiply instead of counting the highest tier only) and the data-tool sizes ([reference/stacking-data.md](../reference/stacking-data.md)): the two 102.1 loadouts are unchanged. Stacked max-HP copies lift the Forgotten Goblet (100.4 → 101.9, 8 curses) and the Soot-Covered Urn (96.2 → 99.7) to new loadouts, and the 4-engine Chalice to 95.1. Re-scored 2026-11-29 after the shared curse table (melee/ranged split): the Chalice best is unchanged at 102.1, but the Sealed Urn drops to 100.2 (`Lower Attack When Below Max HP` −3 → −5) and no longer ties; the Forgotten Goblet (100.7) and Executor's Goblet (99.1) take new loadouts, and without the floor the Soot-Covered Urn's 2-engine loadout rises to 104.9 by pairing rally +1 and +2. Character reference: [characters/executor.md](../characters/executor.md).
 
 **Goal:** a curse build that *wants* to fall asleep. Each Sleep proc triggers Tenacity right away (+20% attack and +8 stamina/s for 20 s, wiki.gg). `[Executor] Slowly Restore HP upon Ability Activation` then adds a stacking regen on every trigger: (0.27% max HP + 3) per second for 30 s (wiki.gg). `Taking Damage Causes Sleep Buildup` (+40 sleep per hit taken) and `All Resistances Down` (−80 to every resistance) are the fuel. The more copies you carry, the more procs you get.
 
@@ -22,12 +22,12 @@ Best 3-engine loadout per vessel:
 | Vessel | Total | Damage | Sustain | Utility | Penalties |
 |---|---|---|---|---|---|
 | Executor's Chalice | 102.1 | 4.6 | 108.1 | 0.0 | −10.6 |
-| Sealed Executor's Urn | 102.1 | 20.2 | 89.8 | 5.0 | −12.9 |
-| Forgotten Executor's Goblet | 101.9 | 19.9 | 95.1 | 3.0 | −16.2 |
+| Forgotten Executor's Goblet | 100.7 | 4.6 | 108.4 | 0.0 | −12.2 |
+| Sealed Executor's Urn | 100.2 | 20.2 | 89.8 | 5.0 | −14.9 |
 | Soot-Covered Executor's Urn | 99.7 | 4.8 | 106.9 | 0.0 | −11.9 |
-| Executor's Goblet | 98.2 | 19.1 | 88.6 | 0.0 | −9.5 |
+| Executor's Goblet | 99.1 | 13.7 | 94.2 | 0.0 | −8.8 |
 | Giant's Cradle Grail | 88.8 | 22.9 | 72.1 | 2.0 | −8.3 |
-| Spirit Shelter Grail | 85.3 | 26.7 | 74.6 | 0.0 | −15.9 |
+| Spirit Shelter Grail | 83.3 | 26.7 | 74.6 | 0.0 | −17.9 |
 
 Best 4-engine loadout per vessel (`--min-engine 4`):
 
@@ -37,14 +37,14 @@ Best 4-engine loadout per vessel (`--min-engine 4`):
 | Executor's Chalice | 95.1 | 4.8 | 106.5 | 3.0 | −19.2 |
 | Executor's Goblet | 94.6 | 19.4 | 86.8 | 0.0 | −11.6 |
 | Sealed Executor's Urn | 93.0 | 21.8 | 82.8 | 5.0 | −16.6 |
-| Spirit Shelter Grail | 71.8 | 13.7 | 75.6 | 0.0 | −17.5 |
+| Spirit Shelter Grail | 72.8 | 13.7 | 75.6 | 0.0 | −16.5 |
 
-**The floor barely changes the top pick.** Without it (`--min-engine 1`), the Chalice and Sealed Urn keep their 102.1 loadouts, but the Soot-Covered Urn edges them at **102.5** with only 2 engine curses (2 Sleep, no ARD, 4 curses): R00813 Night of the Fathom (Increased Maximum HP; Flask Also Heals Allies; Items confer effect to all nearby allies) / R00880 / R00823 normal, and R00851 Deep Grand Burning Scene ([Revenant] Increased Max FP upon Ability Activation *(wasted)*; Increased Maximum HP *(curse: Near Death Reduces Max HP)*; Physical Attack Up +2) / R01478 / R00521 deep. It stacks three max-HP copies, which now multiply. The Executor's Goblet (100.9, 2 Sleep and no ARD, with R01060 and a `Poison Buildup When Below Max HP` curse) also still prefers 2 engine curses. Both fall below your 3-engine floor, so they aren't the pick. A 4th engine curse costs 3.6–9.2 points on each vessel, because the trigger cap (below) is already reached at 3. You've played this build and say more copies is better; if 4 copies really outperform, `MAX_TRIGGERS` and `PROC_CYCLE["sleep"]` are probably too low.
+**The floor changes the top pick.** Without it (`--min-engine 1`), the Chalice keeps its 102.1 loadout, but the Soot-Covered Urn beats it at **104.9** with only 2 engine curses (2 Sleep, no ARD, 4 curses): R00813 Night of the Fathom (Increased Maximum HP; Flask Also Heals Allies; Items confer effect to all nearby allies) / R00880 / R00823 normal, and **R00162** Deep Polished Burning Scene (Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation)*; Max HP increased for each great enemy defeated at a Great Church.) / R01478 / R00521 deep. It stacks two max-HP copies, which multiply, and pairs rally +2 (R00162) with +1 (R01478), which stack. The Executor's Goblet no longer prefers 2 engine curses: its best without the floor is its 3-engine 99.1. The Soot-Covered pick falls below your 3-engine floor, so it isn't the pick. A 4th engine curse costs 4.1–7.2 points on each vessel (10.5 on the Spirit Shelter Grail), because the trigger cap (below) is already reached at 3. You've played this build and say more copies is better; if 4 copies really outperform, `MAX_TRIGGERS` and `PROC_CYCLE["sleep"]` are probably too low.
 
 Utility, poise, the per-sleep cost and the respec relic are hand-weighted.
 
 > **Re-scored 2026-10-31:**
-> - `Reduced Damage Negation After Evading` is now −8 instead of −1, per the updated CLAUDE.md curse rules: a failed roll costs far more damage. The old top pick used a relic carrying that curse (no longer owned), so it's gone.
+> - `Reduced Damage Negation After Evading` is now −8 instead of −1, per the updated CLAUDE.md curse rules: a failed roll costs far more damage. The old top pick used a relic carrying that curse (no longer owned), so it's gone. Since 2026-11-29 the shared curse table makes it disqualifying.
 > - `[Executor] Improved Vigor and Endurance, Reduced Arcane` is now worth a 12% max-HP gain instead of 0.5 points. Its value is purely HP: Vigor +5, sized up from a linear ~8% to 12% because you find the extra HP very helpful in play. The Arcane −13 bleed loss is ignored, because the sleep engine carries the damage. **R00880** (standard, red, no curses) is in every top loadout. Your deep copies (R00396, R01946, R01977, R01982, R02038) would take a deep slot that the engine and rally need; none makes a top 3-engine loadout.
 > - **Search fix:** normal-slot triples were shortlisted by their own score, which credits base rally in full even though the deep +1 copy makes it worthless. Rally-less triples fell off the shortlist, so R01898 (rally, Vigor +2, Poise +2) kept getting picked over better relics, as you spotted. The script now shortlists triples with and without rally separately. Every vessel gained 4–12 points.
 
@@ -70,12 +70,12 @@ Utility, poise, the per-sleep cost and the respec relic are hand-weighted.
 - **Dormant Powers:** none.
 - **`unverified_effect` flags:** none.
 - **Rally:** yes (R01700 +2).
-- **Why this over the Sealed Urn (same score):** one fewer curse, no `Lower Attack When Below Max HP` on a build that trades hits on purpose, rally +2 instead of +1, and Dark Night of the Fathom's regen. The Urn sleeps more and hits harder; see below.
+- **Why this over the Sealed Urn (1.9 points higher; they tied before the shared curse table):** one fewer curse, no `Lower Attack When Below Max HP` on a build that trades hits on purpose, rally +2 instead of +1, and Dark Night of the Fathom's regen. The Urn sleeps more and hits harder; see below.
 - **Damage swap for the yellow normal slot (101.3, a near-tie):** **R00156** Polished Luminous Scene (Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3) replaces R01255. It trades the roar heal, guard heal and low-HP negation for the Night Invader stack and faster Beast (damage 13.5, sustain 93.3, utility 5.0). Take this if you'd rather kill faster.
 
 ## Alternative: Sealed Executor's Urn (Normal Y Y R / Deep G G B)
 
-**Score 102.1:** damage 20.2, sustain 89.8, utility 5.0, penalties −12.9. Unlock: 4 Sovereign Sigils.
+**Score 100.2:** damage 20.2, sustain 89.8, utility 5.0, penalties −14.9. Unlock: 4 Sovereign Sigils. Third on score now, behind the Forgotten Goblet (100.7, below), but the damage-leaning choice.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -89,7 +89,7 @@ Utility, poise, the per-sleep cost and the respec relic are hand-weighted.
 - **Engine:** 2 Sleep + 1 ARD = 3. Sleep resistance 300 → 220 (guess), so 80 buildup per hit procs every ~2.75 hits: about 9 sleeps a fight, and with enemy ailments the triggers hit the cap of 10. Tenacity uptime is ~74% (+11.9% damage), and regen heals ~1.56 max-HP bars per fight.
 - **Curses: 6.**
   - Sleep ×2 and ARD ×1: the engine.
-  - Lower Attack When Below Max HP: −3. It's −8.5% attack at ≤85% HP, which this build often is, and it sits on the Physical Attack Up +4 that carries the damage.
+  - Lower Attack When Below Max HP: −5 (the shared melee value, up from −3). It's −8.5% attack at ≤85% HP, which this build often is, and it sits on the Physical Attack Up +4 that carries the damage.
   - Reduced Rune Acquisition: −1. Reduced Strength and Intelligence: near-free.
   - No other `Taking Damage Causes X` curses, no `Reduced Damage Negation After Evading`, no Death, no Ultimate Art Charging Impaired.
 - **Dormant Powers:** none. **`unverified_effect` flags:** none. **Rally:** yes (R01425 +1).
@@ -97,8 +97,8 @@ Utility, poise, the per-sleep cost and the respec relic are hand-weighted.
 
 ## Other options
 
-- **Forgotten Executor's Goblet (101.9, colors verified in game):** damage 19.9, sustain 95.1, utility 3.0, penalties −16.2. Normal: **R01101** Grand Tranquil Scene (Improved Frenzied Flame Incantations *(out of focus)*; Attack power increased for each Night Invader defeated; Strength +2) / R00823 / R00880. Deep: **R01684** Deep Grand Luminous Scene (Partial HP Restoration upon Post-Damage Attacks +1 *(curse: Near Death Reduces Max HP)*; Successful guarding fills more of the Art gauge +1 *(curse: **All Resistances Down**)*; Improved Incantations +2 *(out of focus; curse: Reduced Faith and Strength)*), **R01257** Deep Grand Tranquil Scene (Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)*), and R02046 in the white slot. 1 Sleep + 2 ARD, **8 curses**, no Dormant Powers, rally +1. R01257's second max-HP copy now multiplies with R00823's, which is what lifts it past the previous pick here: R01042 ([Executor] Roaring restores HP while Art is active; Improved Damage Negation at Low HP; Lightning Attack Power Up +1 *(out of focus)*) / R00823 / R00880 with R01191 / R02046 / **R00162** Deep Polished Burning Scene (Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation, fine per CLAUDE.md)*; Max HP increased for each great enemy defeated at a Great Church.), 5 curses, still 100.4. Prefer that one: 1.5 points isn't worth three more curses, `Lower Attack When Below Max HP` among them.
-- **Executor's Goblet (98.2):** R00880 / R00823 / **R01101** Grand Tranquil Scene (Improved Frenzied Flame Incantations *(out of focus)*; Attack power increased for each Night Invader defeated; Strength +2) normal; R00162 / **R00306** Deep Polished Drizzly Scene (HP Recovery From Successful Guarding; Physical Attack Up +3 *(curse: **All Resistances Down**)*) / R02046 deep. 1 Sleep + 2 ARD, 4 curses, no Dormant Powers.
+- **Forgotten Executor's Goblet (100.7, colors verified in game):** damage 4.6, sustain 108.4, utility 0.0, penalties −12.2. Normal: **R01042** Grand Tranquil Scene ([Executor] Roaring restores HP while Art is active; Improved Damage Negation at Low HP; Lightning Attack Power Up +1 *(out of focus)*) / R00823 / R00880. Deep: **R01191** Deep Grand Luminous Scene (HP Restoration upon Thrusting Counterattack +1 *(curse: Reduced Faith and Strength)*; Attack power up when facing scarlet rot-afflicted enemy *(out of focus)*; Improved Physical Damage Negation +2 *(curse: **All Resistances Down**)*), **R00462** Deep Polished Tranquil Scene (Partial HP Restoration upon Post-Damage Attacks +1 *(curse: Reduced Damage Negation for Flask Usages)*; Improved Physical Damage Negation +1 *(curse: **All Resistances Down**)*), and **R00521** Deep Polished Drizzly Scene (**[Executor] Slowly Restore HP upon Ability Activation**; Attack power up when facing poison-afflicted enemy +1 *(out of focus; curse: **Taking Damage Causes Sleep Buildup**)*) in the white slot. 1 Sleep + 2 ARD, 5 curses, no Dormant Powers, rally +1. The previous 8-curse pick here (R01101 / R00823 / R00880 with R01684 / R01257 / R02046) drops to 99.9: it carried `Lower Attack When Below Max HP`, now −5. The near-tie is R01191 / R02046 / **R00162** Deep Polished Burning Scene (Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation, fine per CLAUDE.md)*; Max HP increased for each great enemy defeated at a Great Church.) in the deep slots, 5 curses, 100.4, with rally +2 and no flask curse.
+- **Executor's Goblet (99.1):** R00880 / R00823 / **R01101** Grand Tranquil Scene (Improved Frenzied Flame Incantations *(out of focus)*; Attack power increased for each Night Invader defeated; Strength +2) normal; R00162 / **R01425** Deep Grand Drizzly Scene ([Scholar] Reduced FP consumption when using Character Skill on self *(wasted on Executor)*; Partial HP Restoration upon Post-Damage Attacks +1 *(curse: **Taking Damage Causes Sleep Buildup**)*; Magic Attack Power Up +2 *(out of focus)*) / R02046 deep. 2 Sleep + 1 ARD, 4 curses, no Dormant Powers, rally +2 and +1 (they stack). It replaces the previous R00306 pick (98.2), which re-scores the same.
 
 ### Pure-sleep option: Soot-Covered Executor's Urn (Normal R R B / Deep R R B)
 
@@ -142,7 +142,7 @@ Utility, poise, the per-sleep cost and the respec relic are hand-weighted.
 1. Play the katana aggressively and trade hits. Rally heals back most of what you take if you swing right after getting hit. The respec's extra Vigor makes every hit cost a smaller share of your bar. On the Chalice, guarding and thrusting counters heal too (R01255, R01191).
 2. Every ~3 hits you fall asleep. Tenacity triggers at once (+20% attack) and a 30 s regen stack starts. On the Soot-Covered Urn, Sleep in Vicinity (R01605) adds +20%.
 3. Regen stacks overlap through a fight, on top of the constant regen from R00823.
-4. Beast is still the panic button, and on the Chalice, Sealed Urn and Forgotten Goblet each roar heals 15% for you and nearby allies. No loadout carries Ultimate Art Charging Impaired.
+4. Beast is still the panic button, and on the Chalice, Sealed Urn and Forgotten Goblet each roar heals 15% for you and nearby allies. No loadout carries Ultimate Art Charging Impaired (now −3 under the shared curse table, no longer disqualifying).
 
 ## Trade-offs and unknowns
 

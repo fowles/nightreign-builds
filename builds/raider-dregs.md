@@ -1,6 +1,6 @@
 # Raider: The Night of Dregs (self-rot loop)
 
-> Run 2026-11-18 with `scripts/raider_dregs.py` (weights, coverage, fight model and ailment model at the top of the script); re-run 2026-11-28 on the new relic DB, again with defensive stacking and the data-tool effect sizes, and again on 2026-11-28 with **rot curses near-free**: a self-rot proc now costs exactly the Dregs regen it triggers (0.21 bars, was a guessed 0.3), and the flat penalty on each rot curse dropped from −1 to −0.5. Extra rot curses now cost about 0.5 points each instead of about 5. The best Forgotten Goblet loadout changed (87.1 → 93.7), and the Dregs build now scores **above [charged-sustain](raider-charged-sustain.md) (90.7)**. The base weights are the same as [raider-charged-sustain.md](raider-charged-sustain.md); this file covers only what Dregs changes.
+> Run 2026-11-18 with `scripts/raider_dregs.py` (weights, coverage, fight model and ailment model at the top of the script); re-run 2026-11-28 on the new relic DB, again with defensive stacking and the data-tool effect sizes, and again on 2026-11-28 with **rot curses near-free**: a self-rot proc now costs exactly the Dregs regen it triggers (0.21 bars, was a guessed 0.3), and the flat penalty on each rot curse dropped from −1 to −0.5. Extra rot curses now cost about 0.5 points each instead of about 5. The best Forgotten Goblet loadout changed (87.1 → 93.7), and the Dregs build now scores **above [charged-sustain](raider-charged-sustain.md) (90.7)**. The base weights are the same as [raider-charged-sustain.md](raider-charged-sustain.md); this file covers only what Dregs changes. Re-scored 2026-11-29 after the shared curse table (melee/ranged split): the best pick is unchanged (93.7, now just 0.2 above charged-sustain's 93.5); `Continuous HP Loss` now costs −2 next to a continuous regen, so the Raider's Goblet alternative takes R00535 (87.4 → 89.4). Rot curses stay near-free; the other buildup curses now take the shared melee value × 0.75.
 >
 > **No Crossed Legs.** Night of the Demon (R00809) and Dark Night of the Demon (R00771) carry `Gesture "Crossed Legs" Builds Up Madness`, the usual way to keep the Dregs ramp going. Both are excluded from the search. Raider feeds his own status bar with a buildup curse instead, which he triggers just by being hurt.
 >
@@ -30,7 +30,7 @@ Model result: 875 rot buildup per fight / 300 resistance = **2.9 self-procs**. T
 
 **Loading up on rot curses is allowed and near-free.** The ramp is already at its top with one `Below Max HP` curse, so extra rot curses add nothing to damage; they add procs, which cancel against the regen, and cost −0.5 each in flat penalty. On the damage-leaning loadout below, 1 / 2 / 3 rot curses score 91.8 / 91.3 / 90.8 (procs cap at 7.5 a fight).
 
-**Without the engine** (`--no-engine`), Dregs just fills a slot. Its ramp drops to ~+4.8% from enemy-applied buildup alone, and the best Forgotten Goblet loadout scores 88.8 (damage 18.6, sustain 76.2, penalties −11.0). The rot loop is worth **+4.9 points** there.
+**Without the engine** (`--no-engine`), Dregs just fills a slot. Its ramp drops to ~+4.8% from enemy-applied buildup alone, and the best Forgotten Goblet loadout scores 87.7 (damage 25.6, sustain 71.6, penalties −14.5). The rot loop is worth **+6.0 points** there.
 
 | Ailment model input | Value | Note |
 |---|---|---|
@@ -43,10 +43,11 @@ Model result: 875 rot buildup per fight / 300 resistance = **2.9 self-procs**. T
 | Proc cycle (proc + immunity) | 20 s | guess |
 | HP lost per self-proc | rot 0.21 (= Dregs regen per proc); poison 0.2, blood 0.2, frost 0.25, madness 0.3 bars | rot: modeling choice (near-free); others guess (as in executor-sleep) |
 | Flat penalty per rot curse | −0.5 | hand-weighted (was −1) |
+| Flat penalty, other buildup curses | shared melee value × 0.75: `Taking Damage Causes Poison Buildup` −4.5, `Blood Loss` / `Frost` −6; `Poison Buildup When Below Max HP` −3 | guess: softened because they also feed the ramp |
 | Dregs ramp, average | +4.8% enemy buildup only / +16% with a `Taking Damage` curse / +20% with a `Below Max HP` curse | guess (+4% per 20 s, 10 stacks max) |
 | Dregs regen from enemy rot | 0.2 bars per fight | guess |
 | Max HP (for the flat +15 HP/s) | 1200 | guess |
-| `Taking Damage Causes Death/Sleep Buildup` | disqualified | CLAUDE.md |
+| `Taking Damage Causes Death/Sleep/Madness Buildup` | disqualified | shared melee rule (`scripts/scoring/curses.py`) |
 
 All other inputs (coverage: Greataxe 0.4, Colossal 0.2, Great Hammer 0.15, skill 0.15; incoming mix: physical 0.6, each element 0.1; budget 3.0 bars; allies 2 × 0.5) are the same as the charged build.
 
@@ -57,13 +58,13 @@ Best loadout per vessel with a Red or White normal slot. All carry rally and the
 | Vessel | Total | Damage | Sustain | Utility | Penalties |
 |---|---|---|---|---|---|
 | Forgotten Raider's Goblet | 93.7 | 17.9 | 91.4 | 5.0 | −20.6 |
-| Raider's Goblet | 87.4 | 41.9 | 62.8 | 5.0 | −22.3 |
-| Raider's Chalice | 85.0 | 15.9 | 86.0 | 0.5 | −17.4 |
-| Raider's Urn | 82.5 | 53.2 | 55.6 | 0.0 | −26.3 |
-| Scadutree Grail | 80.7 | 8.3 | 91.8 | 0.5 | −19.8 |
-| Sealed Raider's Urn | 77.2 | 49.5 | 47.9 | 0.0 | −20.2 |
+| Raider's Goblet | 89.4 | 33.1 | 75.8 | 5.0 | −24.6 |
+| Raider's Chalice | 86.6 | 9.9 | 90.4 | 0.5 | −14.2 |
+| Raider's Urn | 82.9 | 41.8 | 59.6 | 0.0 | −18.5 |
+| Scadutree Grail | 81.6 | 11.2 | 95.8 | 0.5 | −25.9 |
+| Sealed Raider's Urn | 78.2 | 49.5 | 47.9 | 0.0 | −19.2 |
 
-The `--min-rally 2` run gives the same loadouts and scores on every vessel except the Raider's Urn (82.1: damage 41.8, sustain 57.0, penalties −16.6).
+The `--min-rally 2` run gives the same loadouts and scores on every vessel. Four of the six vessels' picks changed: the Raider's Goblet, Chalice, Urn and Scadutree Grail now carry **R00535** ([Raider] Hit With Character Skill to Reduce Enemy Attack Power; Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Continuous HP Loss)*), whose curse now costs −2 instead of −4 because R00823's Continuous HP Recovery or the Dregs rot regen offsets the drain (−12 without one).
 
 The penalties include the bars that rot procs cost each fight; the Dregs regen that pays them back is counted in sustain.
 
@@ -115,21 +116,22 @@ Utility, poise and flat curse penalties are still hand-weighted.
 
 ## Alternative: Raider's Goblet (Normal R B Y / Deep R B Y), damage-leaning
 
-**Score 87.4:** damage 41.9, sustain 62.8, utility 5.0, penalties −22.3. 6.3 points behind the best pick.
+**Score 89.4:** damage 33.1, sustain 75.8, utility 5.0, penalties −24.6. 4.3 points behind the best pick. It changed with the shared table: R00535 replaces R00288, and R01209 replaces R00128. The previous pick (R00288 / R00467 / R00128) now scores 88.4.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
 | Normal R | **R00844** The Night of Dregs | Status Ailment Gauges Slowly Increase Attack Power; Attacks Inflict Rot when Damage is Taken; Rot in Vicinity Causes Continuous HP Recovery |
 | Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
 | Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
-| Deep R | **R00288** Deep Polished Burning Scene | Physical Attack Up +3 *(curse: Reduced Dexterity and Faith)*; Improved Magic Damage Negation +2 *(curse: **Rot Buildup When Below Max HP**, the engine)* |
+| Deep R | **R00535** Deep Polished Burning Scene | [Raider] Hit With Character Skill to Reduce Enemy Attack Power; Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Continuous HP Loss)* |
 | Deep B | **R00467** Deep Polished Drizzly Scene | Partial HP Restoration upon Post-Damage Attacks +1 *(curse: Reduced Flask HP Restoration)*; Physical Attack Up +3 *(curse: **Ultimate Art Charging Impaired**)* |
-| Deep Y | **R00128** Deep Polished Luminous Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Reduced Vigor and Arcane)*; Physical Attack Up +4 *(curse: Reduced Intelligence and Dexterity)* |
+| Deep Y | **R01209** Deep Grand Luminous Scene | Physical Attack Up +3 *(curse: Reduced Vigor and Arcane)*; Improved Lightning Damage Negation +2 *(curse: Reduced Dexterity and Faith)*; Improved Physical Damage Negation +1 *(curse: **Rot Buildup When Below Max HP**, the engine)* |
 
-- **Curses: 6.** Rot Buildup When Below Max HP (engine). **Ultimate Art Charging Impaired** (−4: Totem Stela is a bonus on this build, not the core loop; skip this pick if you lean on Totem). Reduced Flask HP Restoration: real but mild with rally. Reduced Vigor and Arcane: ~5% max HP. Reduced Dexterity and Faith, Reduced Intelligence and Dexterity: near-free. No duplicates, no Str loss.
+- **Curses: 6.** Rot Buildup When Below Max HP (engine). **Continuous HP Loss** (−2): a constant drain, offset here by R00823's Continuous HP Recovery and the Dregs rot regen (the drain's size, ~2 HP/s, is player-reported). **Ultimate Art Charging Impaired** (−3: −15% Art gauge gain; Totem Stela is a bonus on this build, not the core loop; skip this pick if you lean on Totem). Reduced Flask HP Restoration (−3): real but mild with rally. Reduced Vigor and Arcane: ~5% max HP. Reduced Dexterity and Faith: near-free. No duplicates, no Str loss.
 - **Dormant Powers:** none. **`unverified_effect` flags:** none.
-- **Rally:** R00128 (+2) and R00467 (+1), stacking.
-- **Without the Art curse:** R00545 Deep Polished Drizzly Scene (Opaline Hardtear in possession at start of expedition *(scored 0)*; Physical Attack Up +4 *(curse: Reduced Damage Negation for Flask Usages)*) in deep B scores 85.8 (damage 43.0, sustain 55.2, penalties −17.4), 5 curses, rally +2 only.
+- **Rally:** R00535 (+2) and R00467 (+1), stacking.
+- **Damage:** Night Invader +20%, two `Physical Attack Up +3`, Dregs ramp ~+20%. **Sustain:** the rally pair, physical and lightning negation, the Retaliate debuff, R00823's max HP and regen, Dregs rot regen (0.81 bars).
+- **Without the Art curse:** R00545 Deep Polished Drizzly Scene (Opaline Hardtear in possession at start of expedition *(scored 0)*; Physical Attack Up +4 *(curse: Reduced Damage Negation for Flask Usages)*) in deep B scores 85.8 (damage 34.1, sustain 67.3, penalties −20.6), 5 curses, rally +2 only.
 
 ## Gameplay loop
 

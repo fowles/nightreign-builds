@@ -1,6 +1,6 @@
 # Ironeye: Initial Standard Attack Stack
 
-> Generated 2026-11-01 with `uv run scripts/ironeye.py --build isa --min-isa 4`; re-run 2026-11-28 on the new relic DB. New ISA relics R01937 and R02091 put the Sealed Ironeye's Urn on top at 40.0, 0.1 ahead of the Ironeye's Goblet, and give curse-free swaps; the copies table's 0- and 2-copy rows rise to 50.8 / 47.7. Re-run 2026-11-28 with defensive stacking (damage negation, poise and max HP copies now multiply) and the data-tool sizes ([reference/stacking-data.md](../reference/stacking-data.md)): the 4-ISA loadouts are unchanged (they carry one copy of each defensive family at most), but the sustain-heavy low-ISA rows rise (0 copies 50.8 → 57.2) and at 5 copies the Sealed Urn now leads (31.4). Character reference: [characters/ironeye.md](../characters/ironeye.md).
+> Generated 2026-11-01 with `uv run scripts/ironeye.py --build isa --min-isa 4`; re-run 2026-11-28 on the new relic DB. New ISA relics R01937 and R02091 put the Sealed Ironeye's Urn on top at 40.0, 0.1 ahead of the Ironeye's Goblet, and give curse-free swaps; the copies table's 0- and 2-copy rows rise to 50.8 / 47.7. Re-run 2026-11-28 with defensive stacking (damage negation, poise and max HP copies now multiply) and the data-tool sizes ([reference/stacking-data.md](../reference/stacking-data.md)): the 4-ISA loadouts are unchanged (they carry one copy of each defensive family at most), but the sustain-heavy low-ISA rows rise (0 copies 50.8 → 57.2) and at 5 copies the Sealed Urn now leads (31.4). Re-scored 2026-11-29 after the shared curse table (melee/ranged split): the 4-ISA picks are unchanged (their only curse is a stat curse), but `Lower Attack When Below Max HP` drops to −1 on ranged builds, so the R01257 loadouts rise: the Forgotten Goblet now leads at 3 copies (46.5) and the 0- and 2-copy rows reach 60.2 / 52.7. Character reference: [characters/ironeye.md](../characters/ironeye.md).
 
 **Goal:** stack `Improved Initial Standard Attack` (ISA: "damage of first light attack in a chain +15%", wiki.gg) and play a tap-fire bow, so most of your arrows open a fresh chain. **ISA copies stack** (confirmed by you) and multiply like other attack buffs: 4 copies = ×1.75 on chain-opening arrows.
 
@@ -18,18 +18,18 @@ Best vessel at each ISA floor:
 
 | ISA floor | Vessel | Total | Damage | Sustain | Curses |
 |---|---|---|---|---|---|
-| none (0 ISA picked) | Forgotten Ironeye's Goblet | 57.2 | 16.4 | 45.2 | 7 |
-| 2 | Forgotten Ironeye's Goblet | 50.7 | 24.6 | 26.5 | 4 |
-| 3 | Ironeye's Goblet | 44.1 | 22.2 | 17.9 | 1 |
+| none (0 ISA picked) | Forgotten Ironeye's Goblet | 60.2 | 16.4 | 45.2 | 7 |
+| 2 | Forgotten Ironeye's Goblet | 52.7 | 24.6 | 26.5 | 4 |
+| 3 | Forgotten Ironeye's Goblet | 46.5 | 32.2 | 12.8 | 4 |
 | **4** | **Sealed Ironeye's Urn** | **40.0** | **26.7** | **9.3** | **1** |
 | 5 | Sealed Ironeye's Urn | 31.4 | 20.7 | 11.7 | 1 |
 | 6 | — | — | — | — | impossible: the mandatory +1 skill relic has no ISA |
 
-At 3 copies the Forgotten Goblet edges the Ironeye's Goblet 44.5 to 44.1, with 4 curses against 1. At 4 copies the Ironeye's Goblet and the Forgotten Goblet both score 39.9; at 5 the two Goblets tie at 30.9, 0.5 behind the Sealed Urn (which adds R02067 Grand Luminous Scene: **Improved Initial Standard Attack**; Vigor +3; Mind +2, in place of R00156). The 0-copy row stacks three `Increased Maximum HP` copies (R00823, R01257, R00969) and two physical negation +2 copies (R01191, R00969), which now multiply; that's where its 45.2 sustain comes from, and why it carries 7 curses, including `All Resistances Down` and `Taking Damage Causes Frost Buildup`. The 2-copy row carries R01257's three curses plus R01171's.
+At 3 copies the Forgotten Goblet leads the Ironeye's Goblet 46.5 to 44.1, with 4 curses against 1 (it was 44.5 before the shared curse table cut `Lower Attack When Below Max HP` to −1 on ranged builds). At 4 copies the Ironeye's Goblet and the Forgotten Goblet both score 39.9; at 5 the two Goblets tie at 30.9, 0.5 behind the Sealed Urn (which adds R02067 Grand Luminous Scene: **Improved Initial Standard Attack**; Vigor +3; Mind +2, in place of R00156). The 0-copy row stacks three `Increased Maximum HP` copies (R00823, R01257, R00969) and two physical negation +2 copies (R01191, R00969), which now multiply; that's where its 45.2 sustain comes from, and why it carries 7 curses, including `All Resistances Down` and `Taking Damage Causes Frost Buildup`. The 2-copy row carries R01257's three curses plus R01171's.
 
 **Why the model doesn't stack ISA by itself:** one ISA copy is +15% on the ~45% of your damage that opens a chain, about +6.75% overall. `Physical Attack Up +3/+4` (+10.5/12%) covers every physical hit. None of your deep ISA relics also carries Physical Attack Up, so every ISA copy displaces a bigger physical buff. ISA catches up only if nearly every arrow opens a chain. At a 90% first-shot share (checked in the script before the 2026-11-01 update, under the old highest-tier-only defense rule), the 4-ISA Goblet scored 45.8 against 47.0 for the best unconstrained loadout. Now that max HP and negation copies multiply, the unconstrained loadout leans on sustain instead, and the gap is wider.
 
-**4 copies on the Ironeye's Goblet has the most damage of any row** (29.9, against 16.4 for the unconstrained loadout) with one curse; its only sustain is the thrusting-counter heal. The Sealed Urn trades 3.2 of that damage for flask healing and poise and comes out 0.1 ahead. Three copies plus R00823 is the balanced version (below).
+**4 copies on the Ironeye's Goblet carries 29.9 damage** (against 16.4 for the unconstrained loadout; only the 3-copy Forgotten Goblet, 32.2, has more) with one curse; its only sustain is the thrusting-counter heal. The Sealed Urn trades 3.2 of that damage for flask healing and poise and comes out 0.1 ahead. Three copies plus R00823 is the balanced version (below).
 
 ## Best: Sealed Ironeye's Urn (Normal G G Y / Deep B B R), 4 ISA
 
@@ -77,7 +77,7 @@ At 3 copies the Forgotten Goblet edges the Ironeye's Goblet 44.5 to 44.1, with 4
 | Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
 
 - **ISA copies: 3** (×1.52). **Curses: 1** (Reduced Intelligence and Dexterity, on R01171). With R02091 in place of R01171 it's curse-free at 42.0. **Dormant Powers:** none. **`unverified_effect` flags:** none.
-- **Forgotten Ironeye's Goblet** (Normal Y B R / Deep Y G W) scores 44.5 at 3 copies (R00156, R00499, R00826 / R00577, R01257, R01171), with 4 curses: R01257's Lower Attack When Below Max HP, Reduced Rune Acquisition and Reduced Strength and Intelligence, plus R01171's. R01257: Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)*.
+- **Forgotten Ironeye's Goblet** (Normal Y B R / Deep Y G W) scores 46.5 at 3 copies (R00156, R00499, R00826 / R00577, R01257, R01171), the top score at this floor and 2.4 ahead, with 4 curses: R01257's Lower Attack When Below Max HP, Reduced Rune Acquisition and Reduced Strength and Intelligence, plus R01171's. The extra curses are cheap on a ranged build (penalties −5.5 against −3.0), so take it if you don't mind carrying four. R01257: Physical Attack Up +4 *(curse: Lower Attack When Below Max HP)*; Increased Maximum HP *(curse: Reduced Rune Acquisition)*; Improved Affinity Damage Negation +1 *(curse: Reduced Strength and Intelligence)*.
 
 ## Gameplay loop
 
@@ -102,7 +102,7 @@ At 3 copies the Forgotten Goblet edges the Ironeye's Goblet 44.5 to 44.1, with 4
 | `[Ironeye] Boosts thrusting counterattacks after executing Art` | +20% × 0.4 window uptime × 0.3 counter share on bow damage | guesses; never picked |
 | Incoming damage mix | physical 0.6; fire, holy, lightning, magic 0.1 each | guess |
 | Fight HP budget / ally factor | 3.0 bars / 0.5 × 2 allies | guess |
-| Ultimate Art Charging Impaired | −10 | Single Shot is the revive |
+| Curses | shared table, ranged column: `Taking Damage` buildups −1.5, `When Below Max HP` curses −1, Ultimate Art Charging Impaired −3 | `scripts/scoring/curses.py`; stat curses, Near Death and Repeated Evasions from the Ironeye config |
 
 ## Sources
 

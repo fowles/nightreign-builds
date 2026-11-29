@@ -89,12 +89,15 @@ Scene relic names are from wiki.gg, partially garbled when fetched **(unverified
 
 ## Curse considerations
 
+> Scoring uses the shared curse table (`scripts/scoring/curses.py`, CLAUDE.md rule 3); the verdicts below are the character-specific reasoning behind it.
+
 | Verdict | Curses (owned text) | Why |
 |---|---|---|
 | Near-free | Reduced Faith and Strength, Reduced Strength and Intelligence | Str C, Int D, Fai D |
-| Mild | Reduced Rune Acquisition, Rot / Poison Buildup When Below Max HP (a ranged character takes fewer hits), Taking Damage Causes X Buildup (low hit frequency at range, but Death and Sleep are still the worst) | |
-| Costly | Reduced Intelligence and Dexterity, Reduced Dexterity and Faith (Dex A), Reduced Vigor and Arcane (low HP pool, Arc B), All Resistances Down, Near Death Reduces Max HP | |
-| Disqualifying | Ultimate Art Charging Impaired for the Poison archetype (charged Single Shot delivers poison and revives) | |
+| Mild | Reduced Rune Acquisition (one copy; two is bad), Rot / Poison Buildup When Below Max HP, Lower Attack When Below Max HP, Taking Damage Causes X Buildup, Death / Sleep / Madness included | A ranged character takes far fewer hits |
+| Costly | Reduced Intelligence and Dexterity, Reduced Dexterity and Faith (Dex A), Reduced Vigor and Arcane (low HP pool, Arc B), All Resistances Down (compounds with copies), Near Death Reduces Max HP | |
+| Costly | Ultimate Art Charging Impaired (−15% Art gauge gain) | Worst on the Poison archetype (charged Single Shot delivers poison and revives); scored −3 like every build |
+| Disqualifying | Reduced Damage Negation After Evading | +45% damage taken right after a dodge |
 
 ## Meta notes and patch history
 

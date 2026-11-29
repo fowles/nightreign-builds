@@ -90,13 +90,17 @@ wiki.gg gives both Scene relics the same name, which is probably a fetch or summ
 
 ## Curse considerations
 
+> Scoring uses the shared curse table (`scripts/scoring/curses.py`, CLAUDE.md rule 3); the verdicts below are the character-specific reasoning behind it.
+
 | Verdict | Curses (owned text) | Why |
 |---|---|---|
 | Near-free | Reduced Faith and Strength (Dex/Int builds only), Reduced Strength and Intelligence (Dex builds that don't use Int) | Str D |
 | Mild | Reduced Vigor and Arcane (Arc free, Vigor C hurts a fragile character), Reduced Rune Acquisition | |
-| Costly | Reduced Intelligence and Dexterity, Reduced Dexterity and Faith (Dex B core), Reduced Damage Negation After Evading, Repeated Evasions Lower Damage Negation | She double-dodges constantly |
-| Situational | Taking Damage Causes X Buildup, X Buildup When Below Max HP | Low HP pool makes Death buildup scarier. Prefer non-status curses. |
-| Disqualifying | Ultimate Art Charging Impaired for the Stealth archetype (Finale is the loop) | |
+| Costly | Reduced Intelligence and Dexterity, Reduced Dexterity and Faith (Dex B core), Repeated Evasions Lower Damage Negation | She double-dodges constantly |
+| Disqualifying | Reduced Damage Negation After Evading | +45% damage taken right after a dodge, and she dodges constantly |
+| Disqualifying | Taking Damage Causes Death / Sleep / Madness Buildup | Melee: a proc takes her out of the fight |
+| Costly | Taking Damage Causes Poison / Rot (moderate), Blood Loss / Frost (worse) Buildup; X Buildup When Below Max HP | Low HP pool. Prefer non-status curses. |
+| Costly | Ultimate Art Charging Impaired (−15% Art gauge gain) | Worse for the Stealth archetype, where Finale is the loop; scored −3 like every build |
 
 ## Meta notes and patch history
 
