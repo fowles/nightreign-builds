@@ -795,9 +795,31 @@ function filterControls(p, nightfarer, extra = "") {
     </div>`;
 }
 
+let redrawing = false; // redraw() is replacing the search box
+
+/**
+ * Replace root's contents. With keepFocus, the new search box gets the focus
+ * and caret back; losing the old box that way doesn't end a search.
+ */
+function redraw(root, html, keepFocus) {
+  const caret = keepFocus ? $("#picker-q")?.selectionStart : null;
+  redrawing = true;
+  try {
+    root.innerHTML = html;
+    if (keepFocus) {
+      const q = $("#picker-q");
+      q.focus();
+      if (caret != null) q.setSelectionRange(caret, caret);
+    }
+  } finally {
+    redrawing = false;
+  }
+}
+
 function bindControls(root, state, rerender) {
   const q = $("#picker-q", root);
   q.oninput = () => { state.q = q.value; state.limit = PAGE; rerender(true); syncUrl({ typing: true }); };
+  q.onblur = () => { if (!redrawing) commitTyping(); };
   for (const el of root.querySelectorAll("[data-k]")) {
     el.onchange = () => {
       state[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value;
@@ -855,14 +877,8 @@ function renderPicker(keepFocus = false) {
     </div>`).join("");
   const more = list.length > p.limit ? `<button id="more">Show ${Math.min(PAGE, list.length - p.limit)} more</button>` : "";
   const root = $("#picker");
-  const caret = keepFocus ? $("#picker-q")?.selectionStart : null;
-  root.innerHTML = `${head}<div class="cands">${rows}${more}</div>`;
+  redraw(root, `${head}<div class="cands">${rows}${more}</div>`, keepFocus);
   bindControls(root, p, (focus) => renderPicker(focus));
-  if (keepFocus) {
-    const q = $("#picker-q");
-    q.focus();
-    if (caret != null) q.setSelectionRange(caret, caret);
-  }
   $("#picker-close").onclick = closePicker;
   fetchDeltas();
   if ($("#more")) $("#more").onclick = () => { p.limit += PAGE; renderPicker(); };
@@ -923,21 +939,15 @@ function renderRelics(keepFocus = false) {
     }).join("");
     return `<div class="relic-row">${relicHtml(r, { nightfarer: v.nightfarer || null })}${used.length ? `<div class="used-in">Used in: ${links}</div>` : ""}</div>`;
   }).join("");
-  const caret = keepFocus ? $("#picker-q")?.selectionStart : null;
-  $("#main").innerHTML = `
+  redraw($("#main"), `
     <div class="relics-view">
       <h2>Relics <span class="muted">${S.relics.length} active</span></h2>
       <div class="filters">${filterControls(v, v.nightfarer || null, extra)}</div>
       <div class="count">${list.length} match${list.length === 1 ? "" : "es"}</div>
       <div class="relic-list">${rows}</div>
       ${list.length > v.limit ? '<button id="more">Show more</button>' : ""}
-    </div>`;
+    </div>`, keepFocus);
   bindControls($("#main"), v, (focus) => renderRelics(focus));
-  if (keepFocus) {
-    const q = $("#picker-q");
-    q.focus();
-    if (caret != null) q.setSelectionRange(caret, caret);
-  }
   if ($("#more")) $("#more").onclick = () => { v.limit += PAGE; renderRelics(); };
   for (const t of document.querySelectorAll(".relics-view .etext")) {
     t.onclick = () => { v.q = `e:"${t.dataset.family}"`; v.limit = PAGE; renderRelics(true); syncUrl(); };
@@ -1058,18 +1068,24 @@ function currentHash() {
   return `${path}?${encodeOpts(params, S.picker, PICKER_DEFAULTS)}`;
 }
 
-let typingUntil = 0;
+// True while the search box's edits share one history entry: from the first
+// keystroke until the box loses focus or anything else changes the URL.
+let typing = false;
+
+/** End the current search's history entry, so the next keystroke starts a new one. */
+function commitTyping() {
+  typing = false;
+}
 
 /**
- * Write the page's state to the URL as a new history entry. Keystrokes less
- * than a second apart replace the entry instead, so one search is one step back.
+ * Write the page's state to the URL as a new history entry. Keystrokes in the
+ * search box replace their own entry instead, so one search is one step back.
  */
-function syncUrl({ typing = false } = {}) {
+function syncUrl({ typing: keystroke = false } = {}) {
   const h = currentHash();
   $("#nav-relics").href = relicsHash();
-  const now = Date.now();
-  const replace = typing && now < typingUntil;
-  typingUntil = typing ? now + 1000 : 0;
+  const replace = keystroke && typing;
+  typing = keystroke;
   if (h === location.hash) return;
   history[replace ? "replaceState" : "pushState"](null, "", h);
   S.routed = h;
@@ -1078,7 +1094,7 @@ function syncUrl({ typing = false } = {}) {
 /** Show what the URL names. */
 async function route() {
   hidePopover();
-  typingUntil = 0;
+  commitTyping();
   const { path, params } = parseHash();
   const [kind, ...rest] = path.split("/");
   const arg = rest.join("/");
