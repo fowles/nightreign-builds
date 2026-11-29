@@ -5,14 +5,14 @@
    "text": "[Duchess] Reprise events upon nearby enemies by landing the final blow of a chain attack with dagger",
    "kind": "standard",
    "category": "Character-Specific",
-   "evidence": "17 relics in mfk-relicdb.json (16 standard Scene relics and Crown Medal), read independently by scan_relics.py and gideon from mfk-relic-v2.mp4; not in the 2025-12-29 game export."
+   "evidence": "Confirmed by eye: mfk-relic-v2.mp4 at 8.27 s (Polished Tranquil Scene). 17 relics in mfk-relicdb.json (16 standard Scene relics and Crown Medal); not in the 2025-12-29 game export."
   }
  ],
  "replace": [
   {
    "old": "[Executor] Character Skill Boosts Attack but Attacking Drains HP",
    "new": "[Executor] Character Skill Boosts Attack but Lowers Damage Negation While Attacking",
-   "evidence": "12 standard relics in mfk-relicdb.json carry the new text, read independently by scan_relics.py and gideon from mfk-relic-v2.mp4; none carries the old one."
+   "evidence": "Confirmed by eye: mfk-relic-v2.mp4 at 45.85 s (Polished Tranquil Scene). 12 standard relics in mfk-relicdb.json carry the new text; none carries the old one."
   }
  ]
 }
