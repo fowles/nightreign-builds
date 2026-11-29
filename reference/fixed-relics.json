@@ -2349,7 +2349,7 @@
       "kind": "standard",
       "effects": [
         {
-          "text": "HP Restored when using medicinal boluses, etc.",
+          "text": "HP restored when using medicinal boluses, etc.",
           "curse": null
         },
         {
@@ -2371,7 +2371,7 @@
       "kind": "standard",
       "effects": [
         {
-          "text": "Max HP increased for each great enemy defeated at a Great Church",
+          "text": "Max HP increased for each great enemy defeated at a Great Church.",
           "curse": null
         },
         {

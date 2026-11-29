@@ -1,0 +1,4500 @@
+{
+ "version": 1,
+ "source": {
+  "repo": "https://github.com/ParaphrazeTutorials/nightreign-data-tools",
+  "commit": "dafcb2de9837b58cef64960b672d21e3841b0abe",
+  "game_files_date": "2025-12-29"
+ },
+ "effects": [
+  {
+   "text": "Acid Spraymist in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Arcane +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Arcane +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Arcane +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Arcane increased for each great enemy defeated at a Ruin",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power increased for each Night Invader defeated",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power increased for each evergaol prisoner defeated",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power up when facing frostbite-afflicted enemy",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power up when facing frostbite-afflicted enemy +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power up when facing frostbite-afflicted enemy +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power up when facing poison-afflicted enemy",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power up when facing poison-afflicted enemy +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power up when facing poison-afflicted enemy +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power up when facing scarlet rot-afflicted enemy",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power up when facing scarlet rot-afflicted enemy +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attack power up when facing scarlet rot-afflicted enemy +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Attacks Inflict Rot when Damage is Taken",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Bewitching Branches in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Bloodboil Aromatic in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Boosts Attack Power of Added Affinity Attacks",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Cerulean Crystal Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Cerulean Hidden Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's incantation to Beast Claw at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's incantation to Dragonfire at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's incantation to Lightning Spear at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's incantation to O, Flame! at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's incantation to Wrath of Gold at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Blood Blade at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Chilling Mist at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Determination at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Endure at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Eruption at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Flaming Strike at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Glintblade Phalanx at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Gravitas at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Hoarfrost Stomp at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Lightning Slash at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Poison Moth Flight at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Poisonous Mist at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Prayerful Strike at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Quickstep at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Rain of Arrows at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Sacred Blade at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Seppuku at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Storm Stomp at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to Thunderbolt at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's skill to White Shadow's Lure at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's sorcery to Briars of Punishment at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's sorcery to Carian Greatsword at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's sorcery to Magic Glintblade at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's sorcery to Magma Shot at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Changes compatible armament's sorcery to Night Shard at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments (Skills/Spells)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Character Skill Cooldown Reduction +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Character Skill Cooldown Reduction +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Character Skill Cooldown Reduction +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Continuous FP Recovery",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Continuous HP Recovery",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Crimson Bubbletear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Crimson Crystal Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Crimsonburst Crystal Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Crimsonspill Crystal Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Crimsonwhorl Bubbletear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Critical Hit Boosts Stamina Recovery Speed",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Critical Hit Boosts Stamina Recovery Speed +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Critical Hits Earn Runes",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Critical hits fill more of the Art gauge",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Critical hits fill more of the Art gauge +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Crystal Darts in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Defeating enemies fills more of the Art gauge",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Defeating enemies fills more of the Art gauge +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Defeating enemies near Totem Stela restores HP",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Defeating enemies restores HP for allies but not for self",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Team Members",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dexterity +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dexterity +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dexterity +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Axes",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Ballistas",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Bows",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Claws",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Colossal Swords",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Colossal Weapons",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Crossbows",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Curved Greatswords",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Curved Swords",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Daggers",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Fists",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Flails",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Great Hammers",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Great Spears",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Greataxes",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Greatbows",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Greatshields",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Greatswords",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Halberds",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Hammers",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Heavy Thrusting Swords",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Katana",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Medium Shields",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Reapers",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Sacred Seals",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Small Shields",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Spears",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Staves",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Straight Swords",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Thrusting Swords",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Twinblades",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Dormant Power Helps Discover Whips",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Discovery",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Draw enemy attention while guarding",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Endurance +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Endurance +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Endurance +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Extended Spell Duration",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Axe Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Bow Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Claw Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Colossal Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Colossal Weapon Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Curved Greatsword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Curved Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Dagger Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Fist Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Flail Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Great Hammer Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Great Spear Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Greataxe Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Greatsword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Halberd Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Hammer Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Heavy Thrusting Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Katana Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Reaper Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Spear Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Straight Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Successive Attacks",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Thrusting Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Twinblade Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "FP Restoration upon Whip Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Faith +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Faith +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Faith +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Fire Attack Power Up",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Fire Attack Power Up +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Fire Attack Power Up +2",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Fire Attack Power Up +3",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Fire Attack Power Up +4",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Fire Damage Negation Up",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Fire Grease in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Fire Pots in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Flame-Shrouding Cracked Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Flask Also Heals Allies",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Team Members",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Frostbite in Vicinity Conceals Self",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Gesture \"Crossed Legs\" Builds Up Madness",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Glintstone Scraps in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Gravity Stone Chunks in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Greenburst Crystal Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Greenspill Crystal Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Guard counter is given a boost based on current HP",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Recovery From Successful Guarding",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Actions",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Axe Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Bow Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Claw Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Colossal Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Colossal Weapon Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Curved Greatsword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Curved Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Dagger Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Fist Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Flail Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Great Hammer Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Great Spear Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Greataxe Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Greatsword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Halberd Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Hammer Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Heavy Thrusting Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Katana Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Reaper Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Spear Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Straight Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Thrusting Counterattack",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Thrusting Counterattack +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Thrusting Sword Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Twinblade Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP Restoration upon Whip Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP restored when using medicinal boluses, etc.",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "HP restored when using medicinal boluses, etc. +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Holy Attack Power Up",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Holy Attack Power Up +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Holy Attack Power Up +2",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Holy Attack Power Up +3",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Holy Attack Power Up +4",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Holy Damage Negation Up",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Holy Grease in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Holy Water Pots in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Holy-Shrouding Cracked Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Huge rune discount for shop purchases while on expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Improved Affinity Attack Power",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Affinity Attack Power +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Affinity Attack Power +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Affinity Damage Negation",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Affinity Damage Negation +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Affinity Damage Negation +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Axes Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Bows Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Claws Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Colossal Swords Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Colossal Weapons Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Curved Greatswords Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Curved Swords Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Daggers Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Fists Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Flails Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Great Hammers Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Great Spears Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Greataxes Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Greatswords Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Halberds Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Hammers Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Heavy Thrusting Swords Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Katana Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Reapers Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Spears Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Straight Swords Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Thrusting Swords Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Twinblades Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Attack Power with 3+ Whips Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Axe Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Bestial Incantations",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Blood Loss Resistance",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Blood Loss Resistance +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Bow Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Carian Sword Sorcery",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Claw Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Colossal Sword Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Colossal Weapon Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Critical Hits",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Critical Hits +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Improved Crystalian sorcery",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Curved Greatsword Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Curved Sword Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Dagger Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Damage Negation at Low HP",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Death Blight Resistance",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Death Blight Resistance +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Dragon Communion Incantations",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Dragon Cult Incantations",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Fire Damage Negation +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Fire Damage Negation +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Fist Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Flail Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Flask HP Restoration",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Frenzied Flame Incantations",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Frost Resistance",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Frost Resistance +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Fundamentalist Incantations",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Giants' Flame Incantations",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Glintblade Sorcery",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Glintstone and Gravity Stone Damage",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Glintstone and Gravity Stone Damage +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Godslayer Incantations",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Gravity Sorcery",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Great Hammer Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Great Spear Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Greataxe Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Greatsword Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Guard Counters",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Guard Counters +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Guard Counters +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Halberd Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Hammer Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Heavy Thrusting Sword Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Holy Damage Negation +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Holy Damage Negation +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Incantations",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Incantations +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Incantations +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Initial Standard Attack",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Invisibility Sorcery",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Katana Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Lightning Damage Negation +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Lightning Damage Negation +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Madness Resistance",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Madness Resistance +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Magic Damage Negation +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Magic Damage Negation +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Melee Attack Power",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Improved Perfuming Arts",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Perfuming Arts +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Physical Damage Negation",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Improved Physical Damage Negation +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Physical Damage Negation +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Poise & Damage Negation When Knocked Back by Damage",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Poise Near Totem Stela",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Poison Resistance",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Poison Resistance +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Reaper Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Roar & Breath Attacks",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Rot Resistance",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Rot Resistance +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Skill Attack Power",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Improved Sleep Resistance",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Sleep Resistance +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Status Ailment Resistances",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Sorceries",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Sorceries +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Sorceries +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Spear Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Stance-Breaking when Two-Handing",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Stance-Breaking when Wielding Two Armaments",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Stonedigger Sorcery",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Straight Sword Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Thorn Sorcery",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Sorceries / Incantations",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Throwing Knife Damage",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Throwing Knife Damage +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Throwing Pot Damage",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Throwing Pot Damage +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Thrusting Sword Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Twinblade Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Improved Whip Attack Power",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Increased Maximum FP",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Increased Maximum HP",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Increased Maximum Stamina",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Increased rune acquisition for self and allies",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Team Members",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Intelligence +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Intelligence +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Intelligence +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Ironjar Aromatic in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Items confer effect to all nearby allies",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Team Members",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Leaden Hardtear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Lightning Attack Power Up",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Lightning Attack Power Up +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Lightning Attack Power Up +2",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Lightning Attack Power Up +3",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Lightning Attack Power Up +4",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Lightning Damage Negation Up",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Lightning Grease in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Lightning Pots in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Lightning-Shrouding Cracked Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Madness Continually Recovers FP",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Madness in Vicinity Improves Attack Power",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Madness in Vicinity Improves Attack Power +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Magic Attack Power Up",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Magic Attack Power Up +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Magic Attack Power Up +2",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Magic Attack Power Up +3",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Magic Attack Power Up +4",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Magic Damage Negation Up",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Damage Negation",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Magic Grease in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Magic Pots in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Magic-Shrouding Cracked Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Max FP Up with 3+ Sacred Seals Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Max FP Up with 3+ Staves Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Max FP increased for each Sorcerer's Rise unlocked",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Max HP Up with 3+ Greatshields Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Max HP Up with 3+ Medium Shields Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Max HP Up with 3+ Small Shields Equipped",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Weapon Specific",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Max HP increased for each great enemy defeated at a Great Church.",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Max stamina increased for each great enemy defeated at a Great Encampment",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Mind +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Mind +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Mind +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Occasionally Nullify Attacks When Damage Negation is Lowered",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Opaline Bubbletear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Opaline Hardtear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Partial HP Restoration upon Post-Damage Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Partial HP Restoration upon Post-Damage Attacks +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Partial HP Restoration upon Post-Damage Attacks +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Physical Attack Up",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Physical Attack Up +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Physical Attack Up +2",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Physical Attack Up +3",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Physical Attack Up +4",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Physical attack power increases after using grease items",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Physical attack power increases after using grease items +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Physical attack power increases after using grease items +2",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Poise +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Poise +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Poise +3",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Poison & Rot in Vicinity Increases Attack Power",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Poison Spraymist in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Poisonbone Darts in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Raised stamina recovery for nearby allies, but not for self",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Team Members",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Reduced FP Consumption",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Rot in Vicinity Causes Continuous HP Recovery",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Rune discount for shop purchases while on expedition",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Environment",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Runes and Item Discovery increased for each great enemy defeated at a Fort",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Ruptured Crystal Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Shield Grease in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Sleep in Vicinity Improves Attack Power",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Sleep in Vicinity Improves Attack Power +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Slowly restore HP for self and nearby allies when HP is low",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Team Members",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Small Pouch in possession at start of expedition",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Spark Aromatic in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Speckled Hardtear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Spiked Cracked Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Stamina Recovery upon Landing Attacks",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Restoration",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Stamina Recovery upon Landing Attacks +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Starlight Shards in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Starting armament deals fire damage",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments(Imbue)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Starting armament deals holy damage",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments(Imbue)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Starting armament deals lightning damage",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments(Imbue)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Starting armament deals magic damage",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments(Imbue)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Starting armament inflicts blood loss",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments(Imbue)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Starting armament inflicts frost",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments(Imbue)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Starting armament inflicts poison",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Armaments(Imbue)",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Status Ailment Gauges Slowly Increase Attack Power",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Stonebarb Cracked Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Stonesword Key in possession at start of expedition",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Strength +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Strength +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Strength +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Successful guarding fills more of the Art gauge",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Successful guarding fills more of the Art gauge +1",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Successive Attacks Boost Attack Power",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Switching Weapons Adds an Affinity Attack",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Switching Weapons Boosts Attack Power",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": null,
+   "self_stacking": null,
+   "rollable": false,
+   "source": "game"
+  },
+  {
+   "text": "Taking attacks improves attack power",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attack Power",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Thorny Cracked Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Throwing Daggers in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Treasure marked upon map",
+   "kind": "both",
+   "nightfarer": null,
+   "category": "Environment",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Twiggy Cracked Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Ultimate Art Auto Charge +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Ultimate Art Auto Charge +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Ultimate Art Auto Charge +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Character Skills / Ultimate Arts",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Uplifting Aromatic in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Vigor +1",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Vigor +2",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Vigor +3",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Attributes",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Windy Crystal Tear in possession at start of expedition",
+   "kind": "deep",
+   "nightfarer": null,
+   "category": "Starting Item (Tear)",
+   "self_stacking": 1,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "Wraith Calling Bell in possession at start of expedition",
+   "kind": "standard",
+   "nightfarer": null,
+   "category": "Starting Item",
+   "self_stacking": 2,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Duchess] Become difficult to spot and silence footsteps after landing critical from behind",
+   "kind": "standard",
+   "nightfarer": "Duchess",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Duchess] Defeating enemies while Art is active ups attack power",
+   "kind": "standard",
+   "nightfarer": "Duchess",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Duchess] Improved Character Skill Attack Power",
+   "kind": "standard",
+   "nightfarer": "Duchess",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Duchess] Improved Mind and Faith, Reduced Intelligence",
+   "kind": "deep",
+   "nightfarer": "Duchess",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Duchess] Improved Vigor and Strength, Reduced Mind",
+   "kind": "deep",
+   "nightfarer": "Duchess",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Duchess] Reprise events upon nearby enemies by landing the final blow of a chain attack with dagger",
+   "kind": "standard",
+   "nightfarer": "Duchess",
+   "category": "Character-Specific",
+   "self_stacking": null,
+   "rollable": true,
+   "source": "patch"
+  },
+  {
+   "text": "[Duchess] Successive dagger attack reprises event upon nearby enemies",
+   "kind": "standard",
+   "nightfarer": "Duchess",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Duchess] Use Character Skill for Brief Invulnerability",
+   "kind": "deep",
+   "nightfarer": "Duchess",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Executor] Character Skill Boosts Attack but Lowers Damage Negation While Attacking",
+   "kind": "standard",
+   "nightfarer": "Executor",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "patch"
+  },
+  {
+   "text": "[Executor] Improved Dexterity and Arcane, Reduced Vigor",
+   "kind": "deep",
+   "nightfarer": "Executor",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Executor] Improved Vigor and Endurance, Reduced Arcane",
+   "kind": "deep",
+   "nightfarer": "Executor",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Executor] Roaring restores HP while Art is active",
+   "kind": "standard",
+   "nightfarer": "Executor",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Executor] Slowly Restore HP upon Ability Activation",
+   "kind": "deep",
+   "nightfarer": "Executor",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Executor] While Character Skill is active, unlocking use of cursed sword restores HP",
+   "kind": "standard",
+   "nightfarer": "Executor",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Guardian] Character Skill Boosts Damage Negation of Nearby Allies",
+   "kind": "deep",
+   "nightfarer": "Guardian",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Guardian] Creates whirlwind when charging halberd attacks",
+   "kind": "standard",
+   "nightfarer": "Guardian",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Guardian] Improved Mind and Faith, Reduced Vigor",
+   "kind": "deep",
+   "nightfarer": "Guardian",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Guardian] Improved Strength and Dexterity, Reduced Vigor",
+   "kind": "deep",
+   "nightfarer": "Guardian",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Guardian] Increased duration for Character Skill",
+   "kind": "standard",
+   "nightfarer": "Guardian",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Guardian] Slowly restores nearby allies' HP while Art is active",
+   "kind": "standard",
+   "nightfarer": "Guardian",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Guardian] Successful guards send out shockwaves while ability is active",
+   "kind": "standard",
+   "nightfarer": "Guardian",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Ironeye] +1 additional Character Skill use",
+   "kind": "standard",
+   "nightfarer": "Ironeye",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Ironeye] Art Charge Activation Adds Poison Effect",
+   "kind": "standard",
+   "nightfarer": "Ironeye",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Ironeye] Boosts thrusting counterattacks after executing Art",
+   "kind": "standard",
+   "nightfarer": "Ironeye",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies",
+   "kind": "deep",
+   "nightfarer": "Ironeye",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Ironeye] Extends duration of weak point",
+   "kind": "standard",
+   "nightfarer": "Ironeye",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Ironeye] Improved Arcane, Reduced Dexterity",
+   "kind": "deep",
+   "nightfarer": "Ironeye",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Ironeye] Improved Vigor and Strength, Reduced Dexterity",
+   "kind": "deep",
+   "nightfarer": "Ironeye",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Raider] Damage taken while using Character Skill improves attack power and stamina",
+   "kind": "standard",
+   "nightfarer": "Raider",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Raider] Duration of Ultimate Art extended",
+   "kind": "standard",
+   "nightfarer": "Raider",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Raider] Hit With Character Skill to Reduce Enemy Attack Power",
+   "kind": "deep",
+   "nightfarer": "Raider",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Raider] Improved Arcane, Reduced Vigor",
+   "kind": "deep",
+   "nightfarer": "Raider",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Raider] Improved Mind and Intelligence, Reduced Vigor and Endurance",
+   "kind": "deep",
+   "nightfarer": "Raider",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Recluse] Activating Ultimate Art raises Max HP",
+   "kind": "standard",
+   "nightfarer": "Recluse",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Recluse] Collect Affinity Residues to Negate Affinity",
+   "kind": "deep",
+   "nightfarer": "Recluse",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Recluse] Collecting affinity residue activates Terra Magica",
+   "kind": "standard",
+   "nightfarer": "Recluse",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Recluse] Improved Intelligence and Faith, Reduced Mind",
+   "kind": "deep",
+   "nightfarer": "Recluse",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Recluse] Improved Vigor, Endurance, and Dexterity, Reduced Intelligence and Faith",
+   "kind": "deep",
+   "nightfarer": "Recluse",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Recluse] Suffer blood loss and increase attack power upon Art activation",
+   "kind": "standard",
+   "nightfarer": "Recluse",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Revenant] Expend own HP to fully heal nearby allies when activating Art",
+   "kind": "standard",
+   "nightfarer": "Revenant",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Revenant] Improved Strength, Reduced Faith",
+   "kind": "deep",
+   "nightfarer": "Revenant",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Revenant] Improved Vigor and Endurance, Reduced Mind",
+   "kind": "deep",
+   "nightfarer": "Revenant",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Revenant] Increased Max FP upon Ability Activation",
+   "kind": "deep",
+   "nightfarer": "Revenant",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Revenant] Power up while fighting alongside family",
+   "kind": "standard",
+   "nightfarer": "Revenant",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Revenant] Strengthens family and allies when Ultimate Art is activated",
+   "kind": "standard",
+   "nightfarer": "Revenant",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Revenant] Trigger ghostflame explosion during Ultimate Art activation",
+   "kind": "standard",
+   "nightfarer": "Revenant",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Scholar] Allies targeted by Character Skill gain boosted attack",
+   "kind": "standard",
+   "nightfarer": "Scholar",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Scholar] Continuous damage inflicted on targets threaded by Ultimate Art",
+   "kind": "standard",
+   "nightfarer": "Scholar",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Scholar] Earn runes for each additional specimen acquired with Character Skill",
+   "kind": "standard",
+   "nightfarer": "Scholar",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Scholar] Improved Endurance and Dexterity, Reduced Intelligence and Arcane",
+   "kind": "deep",
+   "nightfarer": "Scholar",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Scholar] Improved Mind, Reduced Vigor",
+   "kind": "deep",
+   "nightfarer": "Scholar",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Scholar] Prevent slowing of Character Skill progress",
+   "kind": "standard",
+   "nightfarer": "Scholar",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Scholar] Reduced FP consumption when using Character Skill on self",
+   "kind": "deep",
+   "nightfarer": "Scholar",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Undertaker] Activating Ultimate Art increases attack power",
+   "kind": "standard",
+   "nightfarer": "Undertaker",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Undertaker] Attack power increased by landing the final blow of a chain attack",
+   "kind": "standard",
+   "nightfarer": "Undertaker",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Undertaker] Contact with allies restores their HP while Ultimate Art is activated",
+   "kind": "standard",
+   "nightfarer": "Undertaker",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Undertaker] Executing Art readies Character Skill",
+   "kind": "deep",
+   "nightfarer": "Undertaker",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Undertaker] Improved Dexterity, Reduced Vigor and Faith",
+   "kind": "deep",
+   "nightfarer": "Undertaker",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Undertaker] Improved Mind and Faith, Reduced Strength",
+   "kind": "deep",
+   "nightfarer": "Undertaker",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Undertaker] Physical attacks boosted while assist effect from incantation is active for self",
+   "kind": "standard",
+   "nightfarer": "Undertaker",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Wylder] +1 additional Character Skill use",
+   "kind": "standard",
+   "nightfarer": "Wylder",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Wylder] Art activation spreads fire in area",
+   "kind": "standard",
+   "nightfarer": "Wylder",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Wylder] Art gauge greatly filled when ability is activated",
+   "kind": "standard",
+   "nightfarer": "Wylder",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Wylder] Character Skill inflicts Blood Loss",
+   "kind": "deep",
+   "nightfarer": "Wylder",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Wylder] Improved Intelligence and Faith, Reduced Strength and Dexterity",
+   "kind": "deep",
+   "nightfarer": "Wylder",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Wylder] Improved Mind, Reduced Vigor",
+   "kind": "deep",
+   "nightfarer": "Wylder",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  },
+  {
+   "text": "[Wylder] Standard attacks enhanced with fiery follow-ups when using Character Skill (greatsword only)",
+   "kind": "standard",
+   "nightfarer": "Wylder",
+   "category": "Character-Specific",
+   "self_stacking": 0,
+   "rollable": true,
+   "source": "game"
+  }
+ ],
+ "curses": [
+  "All Resistances Down",
+  "Continuous HP Loss",
+  "Lower Attack When Below Max HP",
+  "Near Death Reduces Max HP",
+  "Poison Buildup When Below Max HP",
+  "Reduced Damage Negation After Evading",
+  "Reduced Damage Negation for Flask Usages",
+  "Reduced Dexterity and Faith",
+  "Reduced Faith and Strength",
+  "Reduced Flask HP Restoration",
+  "Reduced Intelligence and Dexterity",
+  "Reduced Rune Acquisition",
+  "Reduced Strength and Intelligence",
+  "Reduced Vigor and Arcane",
+  "Repeated Evasions Lower Damage Negation",
+  "Rot Buildup When Below Max HP",
+  "Taking Damage Causes Blood Loss Buildup",
+  "Taking Damage Causes Death Buildup",
+  "Taking Damage Causes Frost Buildup",
+  "Taking Damage Causes Madness Buildup",
+  "Taking Damage Causes Poison Buildup",
+  "Taking Damage Causes Rot Buildup",
+  "Taking Damage Causes Sleep Buildup",
+  "Ultimate Art Charging Impaired"
+ ]
+}
