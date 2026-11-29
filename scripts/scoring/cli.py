@@ -12,7 +12,6 @@ import buildfile
 from . import config_class
 from .model import RALLY
 from .relics import load_relics
-from .local import local_search
 from .search import search
 
 
@@ -25,11 +24,7 @@ def parser(cls):
     d = cls.search_defaults
     ap.add_argument("--top", type=int, default=d.get("top", 3))
     ap.add_argument("--vessel")
-    ap.add_argument("--per-slot", type=int, default=d.get("per_slot", 80))
-    ap.add_argument("--keep", type=int, default=d.get("keep", 2000))
     ap.add_argument("--max-curses", type=int, default=99, help="cap on total curses per loadout")
-    ap.add_argument("--algo", choices=("local", "split"), default="local",
-                    help="split: rank each side's triples, cross the best; local: joint six-slot local search")
     buildfile.add_args(ap)
     cls.add_args(ap)
     return ap
@@ -103,7 +98,7 @@ def run(config_name, argv=None):
         if opts is None:
             print(f"--- {name}  normal {normal}: can't hold the required relics")
             continue
-        res = (local_search if args.algo == "local" else search)(build, relics, normal, deep, opts)
+        res = search(build, relics, normal, deep, opts)
         if not res:
             print(f"=== {name}  normal {normal} / deep {deep}: no loadout meets the requirements\n")
             continue

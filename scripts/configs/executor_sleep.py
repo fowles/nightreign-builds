@@ -76,7 +76,6 @@ class Config(Build):
     nightfarer = "Executor"
     PARAMS = {"min_engine": 1}
     PARAM_ARGS = {"min_engine": {"help": "minimum Sleep + All Resistances Down curses"}}
-    search_defaults = {"per_slot": 60, "keep": 1500}
     dup_curse_exempt = frozenset({SLEEP, ARD})
 
     coverage = {
@@ -241,8 +240,6 @@ class Config(Build):
 
     def search_opts(self, args, relics, normal, deep):
         opts = super().search_opts(args, relics, normal, deep)
-        # Engine relics are always candidates, whatever their solo score.
-        opts.always = lambda r: r.has(REGEN) or SLEEP in r.curses or ARD in r.curses
         opts.require_deep = (self.engine_ok,)
         opts.shortfall = (lambda rs: max(0, self.params["min_engine"] - engine_count([r for r in rs if r.kind == "deep"])),)
         return opts

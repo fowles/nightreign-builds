@@ -25,7 +25,7 @@ class Config(Build):
         "no_rally": {"help": "exclude every rally relic"},
         "need_bleed": {"help": "require [Wylder] Character Skill inflicts Blood Loss"},
     }
-    search_defaults = {"top": 5, "per_slot": 0}
+    search_defaults = {"top": 5}
 
     stacking = frozenset({
         "Physical Attack Up",
@@ -122,8 +122,6 @@ class Config(Build):
             return None
         opts.fixed_normal = seated
         opts.curse_scope = "deep"  # the cap applies to the three deep relics (the base set has none)
-        opts.bucket = lambda combo: 0  # one ranking for every deep triple
-        opts.buckets = 1
         if self.params["no_rally"]:
             opts.exclude = frozenset(r.id for r in relics if self.has_rally([r]))
         if self.params["need_bleed"]:

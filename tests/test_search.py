@@ -1,10 +1,9 @@
-"""Tests for the joint six-slot local search (scripts/scoring/local.py).
+"""Tests for the six-slot loadout search (scripts/scoring/search.py).
 
-Each case runs local search on one committed build-file run and vessel, and
-checks it meets every requirement and scores at least the stored top loadout
-(found by the split search).
+Each case runs the search on one committed build-file run and vessel, and
+checks it meets every requirement and scores at least the stored top loadout.
 
-Run: uv run -m unittest tests.test_local_search -v
+Run: uv run -m unittest tests.test_search -v
 """
 import json
 import sys
@@ -16,7 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import scoring  # noqa: E402
 from scoring.cli import parser  # noqa: E402
-from scoring.local import local_search  # noqa: E402
+from scoring.search import search  # noqa: E402
 
 # (build file, variant, vessel): one per search feature worth covering.
 CASES = [
@@ -34,8 +33,8 @@ def stored_top(name, variant, vessel):
     return run, lo
 
 
-class LocalSearchTest(unittest.TestCase):
-    def test_matches_or_beats_split_search(self):
+class SearchTest(unittest.TestCase):
+    def test_meets_requirements_and_stored_score(self):
         relics = scoring.load_relics()
         for name, variant, vessel in CASES:
             with self.subTest(build=name, variant=variant, vessel=vessel):
@@ -45,7 +44,7 @@ class LocalSearchTest(unittest.TestCase):
                 build = cls.from_args(args)
                 normal, deep = build.vessels[vessel]
                 opts = build.search_opts(args, relics, normal, deep)
-                res = local_search(build, relics, normal, deep, opts)
+                res = search(build, relics, normal, deep, opts)
                 self.assertTrue(res, "no feasible loadout")
                 total, n, d = res[0]
                 six = list(n) + list(d)

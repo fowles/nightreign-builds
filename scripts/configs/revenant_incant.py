@@ -81,8 +81,6 @@ RALLY_FACTOR = 0.25  # guess: rally on claw hits only; whether spells trigger it
 CONVERTER_CONFLICT = -3  # per other spell fighting for the secondary incantation slot
 GENERAL_CONVERTER = 0.5  # hand-weighted: general build, a guaranteed spell beats Rejection
 
-FOCUS_PER_SLOT = 15
-
 
 
 def spell_tags(element, school):
@@ -163,7 +161,6 @@ class Config(Build):
         "min_focus": {"help": "minimum focus copies (see focus_count)"},
         "inventory": {"help": "count on-focus relics and exit"},
     }
-    search_defaults = {"per_slot": 30, "keep": 300}
     affinity = ELEMENTS
     rally = RALLY
     # Attack buffs: every copy counts, across tiers and duplicates (CLAUDE.md).
@@ -324,17 +321,6 @@ class Config(Build):
     def search_opts(self, args, relics, normal, deep):
         opts = super().search_opts(args, relics, normal, deep)
         build = self.params["build"]
-
-        def extra(rest):
-            # Up to FOCUS_PER_SLOT on-focus relics past the cut (attack buffs multiply each
-            # other but score low alone), plus the required converter.
-            focus = [r for r in rest if focus_count([r], build)][:FOCUS_PER_SLOT]
-            ids = {r.id for r in focus}
-            return focus + [r for r in rest if self.want and self.want in converters(r) and r.id not in ids]
-
-        opts.extra = extra
-        opts.bucket = lambda combo: (self.has_rally(combo), min(2, focus_count(combo, build)))
-        opts.buckets = 4
         if self.want:
             # Converters are all on standard relics, so the requirement is checked on the normal side.
             opts.require_normal = (lambda n: any(self.want in converters(r) for r in n),)

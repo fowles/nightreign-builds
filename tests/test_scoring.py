@@ -113,38 +113,16 @@ class GoldenTest(unittest.TestCase):
 
 
 class SearchTest(unittest.TestCase):
-    def test_search_stable_ties(self):
+    def test_search_deterministic(self):
         from scoring.search import SearchOpts, search
 
         build = scoring.get("raider_charged")
         relics = scoring.load_relics()
-        opts = SearchOpts(per_slot=15, keep=200)
-        a = search(build, relics, "RBY", "RBY", opts)
-        b = search(build, relics, "RBY", "RBY", opts)
+        run = lambda: search(build, relics, "RBY", "RBY", SearchOpts(), seeds=3, kicks=1)  # noqa: E731
+        a, b = run(), run()
         ids = lambda res: [[r.id for r in n + d] for _, n, d in res[:50]]  # noqa: E731
         self.assertEqual(ids(a), ids(b))
         self.assertGreaterEqual(a[0][0], a[-1][0])
-
-    def test_local_search_deterministic(self):
-        from scoring.local import local_search
-        from scoring.search import SearchOpts
-
-        build = scoring.get("raider_charged")
-        relics = scoring.load_relics()
-        run = lambda: local_search(build, relics, "RBY", "RBY", SearchOpts(), seeds=3, kicks=1)  # noqa: E731
-        ids = lambda res: [[r.id for r in n + d] for _, n, d in res[:50]]  # noqa: E731
-        self.assertEqual(ids(run()), ids(run()))
-
-    @unittest.skipUnless(os.environ.get("SLOW"), "full-size split search (~1 min); set SLOW=1")
-    def test_split_search_never_beats_build_file(self):
-        """The split search (--algo split) finds no better top loadout than the stored one (local search's)."""
-        from scoring.search import SearchOpts, search
-
-        b = json.loads((ROOT / "builds" / "raider-charged-sustain.json").read_text())
-        lo = next(x for x in b["loadouts"] if x["vessel"] == "Raider's Goblet" and x.get("rank", 1) == 1)
-        build = scoring.get("raider_charged")
-        res = search(build, scoring.load_relics(), lo["normal_colors"], lo["deep_colors"], SearchOpts())
-        self.assertLessEqual(res[0][0], lo["score"]["total"] + 0.01)
 
 
 if __name__ == "__main__":

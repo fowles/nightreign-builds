@@ -1,57 +1,55 @@
-"""Split six-slot loadout search (`--algo split`): shortlist relics per slot, score triples
-per side, cross them. The default search is scoring/local.py, a joint local search over
-all six slots; this one is kept for comparison, and for `seat` and SearchOpts.
+"""Six-slot loadout search: a joint local search over whole loadouts, scored exactly.
 
-Ordering is deterministic: relics keep DB order among equal ranks and triples
-keep generation order among equal scores (stable sorts), so the same input
-always gives the same result.
+1. Seeds: greedy fills (each slot takes the relic that most raises the
+   loadout's objective), one from empty and one started from each of the best
+   few relics, so the runs begin in different places.
+2. Climb: repeatedly take the best single-relic swap over every relic that
+   fits any slot (no shortlist); when none improves, try every two-slot swap
+   over each slot's best `pair_width` replacements by marginal gain, either
+   side. Stop at a loadout no such move improves.
+3. Perturb: from each local optimum, replace `kick` slots with random
+   good-marginal relics and climb again (`kicks` times, fixed RNG seed).
+
+Requirements and the curse cap aren't filters during the climb: each broken
+one costs INFEASIBLE in the objective, so the climb can pass through
+infeasible loadouts. A count requirement (N copies of something) should also
+give its distance via SearchOpts.shortfall, or the climb can't see progress
+toward it. Only feasible loadouts are returned, and every feasible loadout
+scored along the way competes for the top `results`, so runners-up are exact
+six-relic scores too. Not proven optimal.
+
+Deterministic: candidates keep DB order among ties and the RNG is seeded.
 """
 import heapq
 import itertools
+import random
 from dataclasses import dataclass, field
 from typing import Callable
 
 from .engine import DISQUALIFY
 
+PREFER = 100.0
+INFEASIBLE = 1000.0
+
 
 @dataclass
 class SearchOpts:
-    per_slot: int = 80  # shortlist size per slot, by rank; 0 = every relic
-    keep: int = 2000  # triples kept per side, split evenly across buckets
     max_curses: int = 99
     curse_scope: str = "all"  # "all": cap the six-relic total; "deep": cap the deep triple only
     fixed_normal: list | None = None  # normal side fixed (already seated in slot order)
-    lock: tuple = ()  # relics that must be in their side's triple
-    always: Callable | None = None  # relic -> bool: shortlisted even beyond per_slot
-    extra: Callable | None = None  # relics past the per-slot cut (ranked) -> the ones to add too
-    bucket: Callable | None = None  # triple -> key; default: carries rally (2 buckets)
-    buckets: int = 2  # keep // buckets triples per bucket
-    bucket_order: Callable | None = None  # groups dict -> key order (default: first seen)
+    lock: tuple = ()  # relics that must be in the loadout
     require_normal: tuple = ()  # predicates over the normal triple
     require_deep: tuple = ()
     require_all: tuple = ()  # predicates over all six relics
-    context_normal: tuple = ()  # relics scored alongside each normal triple when ranking triples
-    context_deep: tuple = ()  # same for deep triples (e.g. a relic locked on the normal side)
-    rank: Callable | None = None  # relic -> shortlist rank; default build.solo
+    # Functions over the relics placed so far giving how far a count requirement is from
+    # being met (0 = met), so the climb can see progress toward it.
+    shortfall: tuple = ()
+    rank: Callable | None = None  # relic -> rank, for the DISQUALIFY filter and seed order; default build.solo
     exclude: frozenset = field(default_factory=frozenset)  # relic ids never used
     results: int = 100  # loadouts returned
-    # Extra per-side selections on top of the buckets: (key, n) keeps the n triples with
-    # the highest (key(triple), score). Selections may overlap; the cross skips repeats.
-    also: tuple = ()
-    # Predicates that rank first: each one a relic or triple meets adds PREFER to its
-    # shortlist rank and triple rank (not to the reported score), so qualifying
-    # relics survive the per-slot and per-side cuts.
+    # Predicates over the loadout that rank first: each one met adds PREFER to the
+    # objective (not to the reported score).
     prefer: tuple = ()
-    # Local search only (scoring/local.py): functions over all six relics giving how far a
-    # count requirement is from being met (0 = met), so the climb can see progress toward it.
-    shortfall: tuple = ()
-
-
-PREFER = 100.0
-
-
-def curse_count(relics):
-    return sum(len(r.curses) for r in relics)
 
 
 def seat(relics, colors):
@@ -62,158 +60,211 @@ def seat(relics, colors):
     return None
 
 
-def _rank(build, opts):
-    rank = opts.rank or build.solo
-    if not opts.prefer:
-        return rank
-    return lambda r: rank(r) + PREFER * sum(p([r]) for p in opts.prefer)
+class _Top:
+    """Best `n` distinct feasible loadouts by score, ties in the order found."""
 
-
-def _shortlists(build, pool, colors, opts):
-    rank = _rank(build, opts)
-    lists = []
-    for c in colors:
-        fit = sorted((r for r in pool if r.fits(c)), key=lambda r: -rank(r))
-        short = fit[: opts.per_slot] if opts.per_slot else fit
-        if opts.per_slot and (opts.always or opts.extra):
-            rest = fit[opts.per_slot:]
-            add = [r for r in rest if opts.always(r)] if opts.always else []
-            if opts.extra:
-                add += opts.extra(rest)
-            ids = {r.id for r in short}
-            for r in add:
-                if r.id not in ids:
-                    short.append(r)
-                    ids.add(r.id)
-        lists.append(short)
-    return lists
-
-
-def _combos(lists, colors, locks):
-    """Slot-ordered triples from shortlists; with locks, every triple holds each locked relic.
-
-    With locks, `lists` are shortlisted from the pool without the locked relics.
-    """
-    if not locks:
-        yield from itertools.product(*lists)
-        return
-    free = lists
-    for slots in itertools.permutations(range(len(colors)), len(locks)):
-        if not all(lock.fits(colors[i]) for lock, i in zip(locks, slots)):
-            continue
-        trial = list(free)
-        for lock, i in zip(locks, slots):
-            trial[i] = [lock]
-        yield from itertools.product(*trial)
-
-
-class _Best:
-    """The best `per` items per bucket, ties broken by generation order (stable)."""
-
-    def __init__(self, per):
-        self.per = per
-        self.heaps = {}
+    def __init__(self, n):
+        self.n = n
+        self.heap = []  # (score, -seq, key, slots)
+        self.keys = set()
         self.seq = 0
 
-    def add(self, key, score, item):
+    def add(self, score, key, slots):
+        if key in self.keys:
+            return
         self.seq += 1
-        h = self.heaps.setdefault(key, [])
-        entry = (score, -self.seq, item)
-        if len(h) < self.per:
-            heapq.heappush(h, entry)
-        elif entry[:2] > h[0][:2]:
-            heapq.heapreplace(h, entry)
+        entry = (score, -self.seq, key, slots)
+        if len(self.heap) < self.n:
+            heapq.heappush(self.heap, entry)
+            self.keys.add(key)
+        elif entry[:2] > self.heap[0][:2]:
+            old = heapq.heapreplace(self.heap, entry)
+            self.keys.discard(old[2])
+            self.keys.add(key)
 
-    def ranked(self, key):
-        # Best score first; equal scores in generation order (-seq descending).
-        return [(s, item) for s, _, item in sorted(self.heaps.get(key, []), key=lambda e: e[:2], reverse=True)]
-
-    def keys_by_best(self):
-        return sorted(self.heaps, key=lambda k: max(e[:2] for e in self.heaps[k]), reverse=True)
+    def ranked(self):
+        return sorted(self.heap, key=lambda e: e[:2], reverse=True)
 
 
-def top_triples(build, pool, colors, opts, side_reqs, cap, context=()):
-    """Best triples for one side's slot colors, split evenly across buckets.
+class _Search:
+    def __init__(self, build, relics, normal, deep, opts, seeds, pair_width, kicks, kick):
+        self.build, self.opts = build, opts
+        self.colors = list(normal) + list(deep)
+        self.seeds, self.pair_width, self.kicks, self.kick = seeds, pair_width, kicks, kick
+        rank = opts.rank or build.solo
+        usable = [r for r in relics if r.id not in opts.exclude and rank(r) > DISQUALIFY / 2]
+        self.rank = {r.id: rank(r) for r in usable}
+        # Candidates per slot, in DB order.
+        self.cands = []
+        for i, c in enumerate(self.colors):
+            kind = "standard" if i < 3 else "deep"
+            self.cands.append([r for r in usable if r.kind == kind and r.fits(c)])
+        self.frozen = set()
+        self.fixed = {}
+        if opts.fixed_normal is not None:
+            for i, r in enumerate(opts.fixed_normal):
+                self.fixed[i] = r
+                self.frozen.add(i)
+        self.cache = {}
+        self.top = _Top(opts.results)
 
-    The default bucket is "carries rally": a side-only score credits rally fully
-    even when the other side has a better copy, so one list would fill with rally
-    triples and drop strong rally-less ones. `context` relics are scored with each
-    triple (e.g. a fixed normal side when searching the deep side).
-    """
-    pool = [r for r in pool if len(r.curses) <= cap]
-    pool_ids = {r.id for r in pool}
-    locks = [r for r in opts.lock if r.id in pool_ids]
-    lock_ids = {r.id for r in locks}
-    lists = _shortlists(build, [r for r in pool if r.id not in lock_ids], colors, opts)
-    context = list(context)
-    # Same-color slots draw from the same list: keep one order of each pair. A White
-    # slot can hold any relic, so sets can repeat in other orders: track them.
-    same = [(i, j) for i, j in itertools.combinations(range(3), 2) if colors[i] == colors[j]]
-    seen = set() if "W" in colors else None
-    default = opts.bucket is None
-    best = _Best(opts.keep // 2 if default else opts.keep // opts.buckets)
-    extra = [(key, _Best(n)) for key, n in opts.also]
-    for combo in _combos(lists, colors, locks):
-        a, b, c = combo
-        if a.id == b.id or a.id == c.id or b.id == c.id:
-            continue
-        if any(combo[i].id >= combo[j].id for i, j in same):
-            continue
-        if seen is not None:
-            ids = frozenset((a.id, b.id, c.id))
-            if ids in seen:
+    # ------------------------------------------------------------ objective
+
+    def evaluate(self, slots):
+        """Objective for a full or partial loadout (None = empty slot); records feasible full ones."""
+        rs = [r for r in slots if r is not None]
+        key = frozenset(r.id for r in rs)
+        hit = self.cache.get(key)
+        if hit is not None:
+            return hit
+        b, o = self.build, self.opts
+        score = b.score(rs)
+        bad = 0
+        if len(rs) == 6:
+            normal, deep = slots[:3], slots[3:]
+            curses = sum(len(r.curses) for r in (deep if o.curse_scope == "deep" else rs))
+            bad += max(0, curses - o.max_curses)
+            bad += sum(not req(normal) for req in o.require_normal)
+            bad += sum(not req(deep) for req in o.require_deep)
+            bad += sum(not req(rs) for req in o.require_all)
+            if not bad:
+                self.top.add(score, key, (tuple(normal), tuple(deep)))
+        bad += sum(f(rs) for f in o.shortfall)
+        obj = score - INFEASIBLE * bad + PREFER * sum(p(rs) for p in o.prefer)
+        self.cache[key] = obj
+        return obj
+
+    # ------------------------------------------------------------ moves
+
+    def options(self, slots, i):
+        """(objective, relic) for every relic that can go in slot i, best first."""
+        used = {r.id for j, r in enumerate(slots) if r is not None and j != i}
+        out = []
+        trial = list(slots)
+        for r in self.cands[i]:
+            if r.id in used:
                 continue
-            seen.add(ids)
-        if len(a.curses) + len(b.curses) + len(c.curses) > cap:
-            continue
-        if side_reqs and not all(req(combo) for req in side_reqs):
-            continue
-        key = build.has_rally(combo) if default else opts.bucket(combo)
-        s = build.score(list(combo) + context)
-        if opts.prefer:
-            s += PREFER * sum(p(combo) for p in opts.prefer)
-        best.add(key, s, combo)
-        for k, sel in extra:
-            sel.add(0, (k(combo), s), combo)
-    if default:
-        keys = [k for k in (True, False) if k in best.heaps]
-    elif opts.bucket_order:
-        keys = opts.bucket_order(best.heaps)
-    else:
-        keys = best.keys_by_best()
-    out = [t for k in keys for t in best.ranked(k)]
-    for _, sel in extra:
-        out += [(s, combo) for (_, s), combo in sel.ranked(0)]
-    return out
+            trial[i] = r
+            out.append((self.evaluate(trial), r))
+        out.sort(key=lambda t: -t[0])  # stable: DB order among ties
+        return out
 
+    def free(self):
+        return [i for i in range(6) if i not in self.frozen]
 
-def search(build, relics, normal, deep, opts=None):
-    """Ranked (total, normal triple, deep triple) for one vessel, best first (top `opts.results`)."""
-    opts = opts or SearchOpts()
-    rank = _rank(build, opts)
-    usable = [r for r in relics if r.id not in opts.exclude and rank(r) > DISQUALIFY / 2]
-    std = [r for r in usable if r.kind == "standard"]
-    dp = [r for r in usable if r.kind == "deep"]
-    if opts.fixed_normal is not None:
-        fixed = tuple(opts.fixed_normal)
-        nt = [(build.score(fixed), fixed)]
-        dt = top_triples(build, dp, deep, opts, opts.require_deep, opts.max_curses, context=fixed)
-    else:
-        nt = top_triples(build, std, normal, opts, opts.require_normal, opts.max_curses, opts.context_normal)
-        dt = top_triples(build, dp, deep, opts, opts.require_deep, opts.max_curses, opts.context_deep)
-    best = _Best(opts.results)
-    seen = set() if opts.also else None
-    for _, n in nt:
-        for _, d in dt:
-            six = list(n) + list(d)
-            if seen is not None:
-                ids = frozenset(r.id for r in six)
-                if ids in seen:
+    def climb(self, slots):
+        cur = self.evaluate(slots)
+        while True:
+            best, move = cur, None
+            opts = {}
+            for i in self.free():
+                opts[i] = self.options(slots, i)
+                if opts[i] and opts[i][0][0] > best + 1e-9:
+                    best, move = opts[i][0][0], ((i, opts[i][0][1]),)
+            if move is None:
+                move, best = self.pair_move(slots, opts, cur)
+            if move is None:
+                return slots, cur
+            for i, r in move:
+                slots[i] = r
+            cur = best
+
+    def pair_move(self, slots, opts, cur):
+        best, move = cur, None
+        free = self.free()
+        w = self.pair_width
+        for x, i in enumerate(free):
+            for j in free[x + 1:]:
+                for _, a in opts[i][:w]:
+                    for _, b in opts[j][:w]:
+                        if a.id == b.id or a.id == slots[j].id or b.id == slots[i].id:
+                            continue
+                        trial = list(slots)
+                        trial[i], trial[j] = a, b
+                        v = self.evaluate(trial)
+                        if v > best + 1e-9:
+                            best, move = v, ((i, a), (j, b))
+        return move, best
+
+    # ------------------------------------------------------------ seeds
+
+    def greedy(self, slots):
+        """Fill empty slots one at a time, each with the relic that most raises the objective."""
+        slots = list(slots)
+        while None in slots:
+            best = None
+            for i in range(6):
+                if slots[i] is not None:
                     continue
-                seen.add(ids)
-            if opts.curse_scope == "all" and curse_count(six) > opts.max_curses:
-                continue
-            if opts.require_all and not all(req(six) for req in opts.require_all):
-                continue
-            best.add(0, build.score(six), (n, d))
-    return [(s, n, d) for s, (n, d) in best.ranked(0)]
+                o = self.options(slots, i)
+                if o and (best is None or o[0][0] > best[0]):
+                    best = (o[0][0], i, o[0][1])
+            if best is None:
+                return None
+            slots[best[1]] = best[2]
+        return slots
+
+    def starts(self):
+        """Empty loadouts with fixed and locked relics seated, one per lock placement."""
+        bases = [[self.fixed.get(i) for i in range(6)]]
+        for lock in self.opts.lock:
+            nxt = []
+            for b in bases:
+                seen = set()
+                for i in range(6):
+                    side = "standard" if i < 3 else "deep"
+                    if b[i] is not None or lock.kind != side or not lock.fits(self.colors[i]):
+                        continue
+                    if (side, self.colors[i]) in seen:
+                        continue
+                    seen.add((side, self.colors[i]))
+                    t = list(b)
+                    t[i] = lock
+                    nxt.append(t)
+            bases = nxt
+        return bases
+
+    def run(self):
+        rng = random.Random(0)
+        lock_ids = {r.id for r in self.opts.lock}
+        for base in self.starts():
+            locked = {i for i, r in enumerate(base) if r is not None and r.id in lock_ids}
+            self.frozen |= locked
+            # Seeds: plain greedy, then greedy after forcing each of the best relics into its slot.
+            seeds = [base]
+            firsts = []
+            for i in (i for i in range(6) if base[i] is None):
+                firsts += [(self.rank[r.id], i, r) for r in self.cands[i]]
+            firsts.sort(key=lambda t: -t[0])
+            seen = set()
+            for _, i, r in firsts:
+                if len(seeds) >= self.seeds:
+                    break
+                if r.id in seen:
+                    continue
+                seen.add(r.id)
+                t = list(base)
+                t[i] = r
+                seeds.append(t)
+            for seed in seeds:
+                slots = self.greedy(seed)
+                if slots is None:
+                    continue
+                slots, cur = self.climb(slots)
+                for _ in range(self.kicks):
+                    trial = list(slots)
+                    free = self.free()
+                    for i in rng.sample(free, min(self.kick, len(free))):
+                        o = self.options(trial, i)[: max(self.pair_width, 1) * 2]
+                        if o:
+                            trial[i] = rng.choice(o)[1]
+                    trial, v = self.climb(trial)
+                    if v > cur + 1e-9:
+                        slots, cur = trial, v
+            self.frozen -= locked
+        return [(s, n, d) for s, _, _, (n, d) in self.top.ranked()]
+
+
+def search(build, relics, normal, deep, opts=None, seeds=16, pair_width=12, kicks=4, kick=3):
+    """Ranked (total, normal triple, deep triple) for one vessel, best first (top `opts.results`)."""
+    return _Search(build, relics, normal, deep, opts or SearchOpts(), seeds, pair_width, kicks, kick).run()

@@ -52,9 +52,6 @@ NIGHT_OF_THE_LORD = "R00860"
 
 
 
-# Computed per loadout in breakdown(): poison engine, cooldown, conditional buffs.
-ENGINE = {HEAVY_POISON, ART_POISON, CDR, VS_POISON, POISON_VICINITY, SWITCH_ADDS}
-
 START_CONFLICT = -4  # per starting-armament affinity beyond the one the build wants (they don't stack)
 START_OFF = -1  # a starting-armament affinity on a build that wants none
 
@@ -91,7 +88,6 @@ class Config(Build):
         "min_isa": {"help": "minimum Improved Initial Standard Attack copies"},
         "no_art_poison": {"help": "poison: don't require Art Charge poison"},
     }
-    search_defaults = {"per_slot": 40, "keep": 800}
     affinity = ELEMENTS
     # Attack buffs: every copy counts, across tiers and duplicates (CLAUDE.md).
     stacking = frozenset({
@@ -310,21 +306,10 @@ class Config(Build):
             reqs[f"{self.params['min_isa']}+ ISA"] = lambda rs: isa_copies(rs) >= self.params["min_isa"]
         return reqs
 
-    def is_key(self, r):
-        """Relics that are always search candidates: requirements, ISA, poison engine, starting armament."""
-        fams = {f for f, _, _ in r.parsed}
-        return bool(fams & ({SKILL_USE, ISA, SWITCH_ADDS} | ENGINE)) or bool(r.start)
-
     def search_opts(self, args, relics, normal, deep):
         opts = super().search_opts(args, relics, normal, deep)
         n, d, w = self.side_requirements()
         opts.require_normal, opts.require_deep, opts.require_all = tuple(n), tuple(d), tuple(w)
-        opts.always = self.is_key
-        # Best `keep` triples, plus the most ISA-heavy keep/4: ISA triples score low alone
-        # but multiply with each other.
-        opts.bucket = lambda combo: 0
-        opts.buckets = 1
-        opts.also = ((isa_copies, args.keep // 4),)
         if self.params["min_isa"]:
             opts.shortfall = (lambda rs: max(0, self.params["min_isa"] - isa_copies(rs)),)
         return opts

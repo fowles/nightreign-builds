@@ -263,8 +263,8 @@ class Config(Build):
             exclude |= {r.id for r in relics if ENGINE_CURSES & set(r.curses)}
         opts.exclude = frozenset(exclude)
         dregs = [r for r in relics if r.id == DREGS and r.id not in exclude]
-        # Rank relics by what they add next to Dregs, so engine curses and resistances
-        # make the per-slot cut.
+        # Rank relics by what they add next to Dregs, so seeds start from engine curses
+        # and resistances.
         base = self.score(dregs)
         marginal = {}
 
@@ -277,10 +277,7 @@ class Config(Build):
             return v
 
         opts.rank = rank
-        opts.always = lambda r: r.id == DREGS
         opts.require_normal = (lambda combo: any(r.id == DREGS for r in combo),)
-        # Deep triples are ranked with Dregs present, so engine curses get credit.
-        opts.context_deep = tuple(dregs)
         if self.params["min_rally"] >= 0:
             # Rally +2 only exists on deep relics, so --min-rally filters the deep side.
             opts.require_deep = (lambda combo: rally_tier(combo) >= self.params["min_rally"],)

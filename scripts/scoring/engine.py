@@ -103,7 +103,7 @@ class Build:
     # ---------------------------------------------------------- command line / search
 
     PARAM_ARGS = {}  # param -> extra argparse kwargs (help, choices, required, flag)
-    search_defaults = {}  # top / per_slot / keep defaults for the CLI
+    search_defaults = {}  # CLI defaults: top
 
     @classmethod
     def add_args(cls, ap):
@@ -135,7 +135,7 @@ class Build:
         """SearchOpts for one vessel, or None if the vessel can't hold a fixed side."""
         from .search import SearchOpts
 
-        return SearchOpts(per_slot=args.per_slot, keep=args.keep, max_curses=args.max_curses)
+        return SearchOpts(max_curses=args.max_curses)
 
     def summary_flags(self, relics):
         return "" if self.has_rally(relics) else "NO RALLY"

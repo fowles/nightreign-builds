@@ -49,7 +49,6 @@ class Config(Build):
         "weapon": {"choices": list(WEAPONS)},
         "no_necklace": {"help": "don't lock Glass Necklace in"},
     }
-    search_defaults = {"per_slot": 60, "keep": 1500}
     curse_maxhp = {"Reduced Vigor and Arcane": -5}  # guess: mirrors Vigor +3
 
     def configure(self):

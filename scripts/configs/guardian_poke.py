@@ -30,7 +30,6 @@ class Config(GuardianSustain):
         "initial": {"help": "share of damage from chain-opening pokes"},
         "base": {"help": "the three relics fixed in the normal slots"},
     }
-    search_defaults = {"per_slot": 60}
     stacking = GuardianSustain.stacking | {ISA}
 
     def configure(self):
@@ -72,13 +71,9 @@ class Config(GuardianSustain):
         if fixed is None:
             return None
         opts.fixed_normal = fixed
-        # Every shortlisted deep triple is crossed (no per-side cut); ISA and rally
-        # relics are always candidates.
-        opts.keep = 10**9
-        opts.bucket = lambda combo: 0
-        opts.buckets = 1
-        opts.always = lambda r: isa_copies([r]) > 0 or self.has_rally([r])
         opts.require_all = tuple(self.requirements().values())
+        if self.params["min_isa"]:
+            opts.shortfall = (lambda rs: max(0, self.params["min_isa"] - isa_copies(rs)),)
         return opts
 
     def summary_flags(self, relics):

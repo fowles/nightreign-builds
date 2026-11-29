@@ -21,7 +21,6 @@ def has_fists(relics):
 
 
 class Config(RaiderCharged):
-    search_defaults = {"per_slot": 60}
 
     # Share of this build's total damage each scope covers (CLAUDE.md "Coverage"). All guesses.
     coverage = {
@@ -89,9 +88,5 @@ class Config(RaiderCharged):
 
     def search_opts(self, args, relics, normal, deep):
         opts = super().search_opts(args, relics, normal, deep)
-        # Fists Dormant Power relics are always candidates, however low their solo score.
-        opts.always = lambda r: FISTS in r.dormant
-        opts.bucket = lambda combo: (self.has_rally(combo), has_fists(combo))
-        opts.buckets = 4
         opts.require_all = (has_fists,)
         return opts
