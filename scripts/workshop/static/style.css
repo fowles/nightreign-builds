@@ -202,3 +202,4 @@ body.picking .slots { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr
 .fact.bad { border-color: #6b2f2f; color: var(--bad); }
 .report { font-size: 12px; margin: 0 0 8px; }
 .score.error { color: var(--bad); }
+.score .total.pending { opacity: .45; }

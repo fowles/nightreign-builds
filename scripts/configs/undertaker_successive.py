@@ -226,6 +226,8 @@ class Config(Build):
 
     def requirements(self):
         reqs = {"rally": self.has_rally}  # non-negotiable for melee
+        if not self.params["no_necklace"]:
+            reqs["Glass Necklace"] = lambda rs: any(r.id == NECKLACE for r in rs)  # locked in by search
         if self.drop:
             plural = self.w["plural"]
             reqs[f"{plural} Dormant Power"] = lambda rs: any(plural in r.dormant for r in rs)
@@ -240,7 +242,7 @@ class Config(Build):
     def search_opts(self, args, relics, normal, deep):
         opts = super().search_opts(args, relics, normal, deep)
         reqs = self.requirements()
-        variant = [ok for name, ok in reqs.items() if name != "rally"]
+        variant = [ok for name, ok in reqs.items() if name not in ("rally", "Glass Necklace")]
         opts.prefer = tuple(variant)  # qualifying relics and triples rank first
         opts.require_all = tuple(reqs.values())
         if not self.params["no_necklace"]:

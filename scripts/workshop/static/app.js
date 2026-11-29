@@ -104,19 +104,27 @@ async function rescore(st) {
     st.live = null;
     return;
   }
+  // Only the newest request may update the editor; an older one can land later.
   const seq = ++S.scoreSeq;
+  const scorer = st.scorer;
+  const key = scorerKey(scorer);
+  st.pending = true;
+  if (S.cur === st && $("#summary .total")) $("#summary .total").classList.add("pending");
   try {
-    const jobs = [api("/api/score", { method: "POST", body: JSON.stringify({ scorer: st.scorer, loadout: loadoutBody(st) }) })];
-    if (!st.liveBase || st.liveBase.key !== scorerKey(st.scorer)) {
-      jobs.push(api("/api/score", { method: "POST", body: JSON.stringify({ scorer: st.scorer, loadout: loadoutBody(st, st.original) }) }));
+    const jobs = [api("/api/score", { method: "POST", body: JSON.stringify({ scorer, loadout: loadoutBody(st) }) })];
+    if (!st.liveBase || st.liveBase.key !== key) {
+      jobs.push(api("/api/score", { method: "POST", body: JSON.stringify({ scorer, loadout: loadoutBody(st, st.original) }) }));
     }
     const [live, base] = await Promise.all(jobs);
-    if (base) st.liveBase = { key: scorerKey(st.scorer), ...base };
-    if (seq !== S.scoreSeq && S.cur !== st) return;
+    // The original slots' score belongs to the scorer it was requested with.
+    if (base && st.scorer && scorerKey(st.scorer) === key) st.liveBase = { key, ...base };
+    if (seq !== S.scoreSeq) return;
     st.live = live;
   } catch (err) {
+    if (seq !== S.scoreSeq) return;
     st.live = { error: err.message };
   }
+  st.pending = false;
   if (S.cur === st && $("#summary")) $("#summary").innerHTML = summaryHtml(st);
 }
 
@@ -370,7 +378,7 @@ function summaryHtml(st) {
       ? ` · script file says ${fmt(st.score.total)}` : "";
     scoreHtml = `
       <div class="score">
-        <span class="total">${fmt(live.total)}</span>
+        <span class="total${st.pending ? " pending" : ""}" title="${st.pending ? "re-scoring…" : ""}">${fmt(live.total)}</span>
         ${Math.abs(d) >= 0.05 ? `<span class="delta big ${d > 0 ? "up" : "down"}" title="vs. the loadout as opened">${signed(d)}</span>` : ""}
         ${part("damage")}${part("sustain")}${part("utility")}${part("penalties")}
         <span class="muted" title="${esc(JSON.stringify(st.scorer.params))}">scored as ${esc(st.scorer.config)}${base && Math.abs(d) >= 0.05 ? ` · was ${fmt(base.total)}` : ""}${stored}</span>
@@ -691,7 +699,7 @@ function candidates() {
 function deltaKey() {
   const st = S.cur;
   if (!st || !st.scorer || !S.slot) return null;
-  return JSON.stringify([st.scorer, st.normal, st.deep, st.normal_colors, st.deep_colors, S.slot]);
+  return JSON.stringify([st.scorer, st.normal, st.deep, st.normal_colors, st.deep_colors, S.slot, S.picker.anyColor]);
 }
 
 /** Fetch the score change of every relic that fits the open slot, then re-render the picker. */

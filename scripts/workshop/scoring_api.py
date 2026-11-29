@@ -19,6 +19,21 @@ class ScoreError(ValueError):
     """A request the scorer can't handle (bad scorer or loadout)."""
 
 
+def _check_params(cls, params):
+    """Params must be known and of their default's type (an int may stand in for a float)."""
+    for k, v in params.items():
+        if k not in cls.PARAMS:
+            raise ScoreError(f"{cls.name}: unknown param {k!r}")
+        default = cls.PARAMS[k]
+        if default is None or v is None:
+            continue
+        ok = isinstance(v, type(default)) and not (isinstance(v, bool) and not isinstance(default, bool))
+        if isinstance(default, float) and isinstance(v, int) and not isinstance(v, bool):
+            ok = True
+        if not ok:
+            raise ScoreError(f"{cls.name}: param {k!r} must be {type(default).__name__}, not {type(v).__name__}")
+
+
 def build_for(scorer):
     """A cached Build for a {"config", "params"} scorer."""
     if not isinstance(scorer, dict) or scorer.get("config") not in scoring.CONFIGS:
@@ -26,31 +41,43 @@ def build_for(scorer):
     params = scorer.get("params") or {}
     if not isinstance(params, dict):
         raise ScoreError("scorer params must be an object")
+    relic_map()  # drops cached Builds if the relic DB changed
     key = json.dumps({"config": scorer["config"], "params": params}, sort_keys=True)
     with _lock:
         b = _builds.get(key)
         if b is None:
+            cls = scoring.config_class(scorer["config"])
+            _check_params(cls, params)
             try:
-                b = _builds[key] = scoring.get(scorer["config"], **params)
-            except (TypeError, ValueError) as e:
-                raise ScoreError(str(e)) from e
+                b = _builds[key] = cls(**params)
+            except (TypeError, ValueError, KeyError) as e:
+                raise ScoreError(f"{scorer['config']}: bad params {params}: {e}") from e
     return b
 
 
 def relic_map():
+    """id -> Relic for the current DB. A changed DB drops every cached Build, whose
+    per-relic caches are keyed by relic id (the scanner reuses ids)."""
     relics = scoring.load_relics()
-    if _relics["src"] is not relics:
-        _relics["src"], _relics["map"] = relics, {r.id: r for r in relics}
-    return _relics["map"]
+    with _lock:
+        if _relics["src"] is not relics:
+            _builds.clear()
+            _relics["map"] = {r.id: r for r in relics}
+            _relics["src"] = relics
+        return _relics["map"]
 
 
 def _slots(loadout):
     """[(side, slot color, relic id)] for the six slots, nulls included."""
+    if not isinstance(loadout, dict):
+        raise ScoreError("loadout must be an object")
     out = []
     for side in SIDES:
-        colors = loadout.get(f"{side}_colors") or "WWW"
-        ids = loadout.get(side) or [None] * 3
-        if not isinstance(ids, list) or len(ids) != 3:
+        colors = loadout.get(f"{side}_colors", "WWW")
+        if not isinstance(colors, str) or len(colors) != 3 or not set(colors) <= set("RGBYW"):
+            raise ScoreError(f"{side}_colors must be three of RGBYW")
+        ids = loadout.get(side, [None] * 3)
+        if not isinstance(ids, list) or len(ids) != 3 or not all(i is None or isinstance(i, str) for i in ids):
             raise ScoreError(f"{side} must list three relic ids (null for empty)")
         out += [(side, c, i) for c, i in zip(colors, ids)]
     return out
@@ -76,13 +103,17 @@ def score(scorer, loadout):
             dup.append(rid)
         seen.add(rid)
     report = {}
-    parts = build.breakdown(relics, report)
+    try:
+        parts = build.breakdown(relics, report)
+        broken = build.broken(relics)
+    except (TypeError, ValueError, KeyError) as e:
+        raise ScoreError(f"{build.name} couldn't score this loadout: {e}") from e
     return {
         **{k: round(v, 4) for k, v in parts.items()},
         "total": round(sum(parts.values()), 4),
         "report": report,
         "rally": build.has_rally(relics),
-        "broken": build.broken(relics),
+        "broken": broken,
         "unknown": unknown,
         "misfit": misfit,
         "duplicates": dup,
@@ -96,10 +127,13 @@ def candidates(scorer, loadout, slot, ids):
     """
     build = build_for(scorer)
     by_id = relic_map()
-    side, i = slot.get("side"), slot.get("i")
-    if side not in SIDES or i not in (0, 1, 2):
+    _slots(loadout)
+    if not isinstance(slot, dict) or slot.get("side") not in SIDES or slot.get("i") not in (0, 1, 2):
         raise ScoreError("slot must be {side: normal|deep, i: 0..2}")
-    current = {s: list(loadout.get(s) or [None] * 3) for s in SIDES}
+    if not isinstance(ids, list) or not all(isinstance(x, str) for x in ids):
+        raise ScoreError("ids must be a list of relic ids")
+    side, i = slot["side"], slot["i"]
+    current = {s: list(loadout.get(s, [None] * 3)) for s in SIDES}
 
     def total(state):
         return build.score([by_id[x] for s in SIDES for x in state[s] if x and x in by_id])

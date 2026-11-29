@@ -40,8 +40,19 @@ def scorer_from_run(run):
     if run.get("scorer"):
         return run["scorer"]
     cls = config_class(Path(run["script"]).stem)
-    args, _ = parser(cls).parse_known_args(run.get("args", []))
-    return cls.from_args(args).scorer()
+    ap = parser(cls)
+    ap.exit_on_error = False
+    ap.error = lambda message: (_ for _ in ()).throw(KeyError(f"{run['script']}: {message}"))
+    try:
+        args, extra = ap.parse_known_args(run.get("args", []))
+    except argparse.ArgumentError as e:
+        raise KeyError(f"{run['script']}: {e}") from e
+    if extra:
+        raise KeyError(f"{run['script']}: unknown args {extra}")
+    try:
+        return cls.from_args(args).scorer()
+    except (TypeError, ValueError) as e:
+        raise KeyError(f"{run['script']}: {e}") from e
 
 
 def describe(build, total, n, d, normal, deep):

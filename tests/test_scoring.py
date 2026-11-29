@@ -139,3 +139,12 @@ class SearchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RequirementTest(unittest.TestCase):
+    def test_undertaker_reports_missing_glass_necklace(self):
+        b = scoring.get("undertaker_successive")
+        relics = {r.id: r for r in scoring.load_relics()}
+        self.assertIn("Glass Necklace", b.broken([relics["R00823"]]))
+        self.assertNotIn("Glass Necklace", b.broken([relics["R01931"]]))
+        self.assertNotIn("Glass Necklace", scoring.get("undertaker_successive", no_necklace=True).broken([relics["R00823"]]))

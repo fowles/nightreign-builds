@@ -104,6 +104,9 @@ class Handler(BaseHTTPRequestHandler):
                     req.get("scorer"), req.get("loadout") or {}, req.get("slot") or {}, req.get("ids") or []))
             except scoring_api.ScoreError as e:
                 return self.error(HTTPStatus.BAD_REQUEST, str(e))
+            except Exception as e:  # backstop: answer with JSON rather than drop the connection
+                self.log_error("scoring failed: %r", e)
+                return self.error(HTTPStatus.INTERNAL_SERVER_ERROR, f"scoring failed: {e}")
         if url.path == "/api/saved":
             build = self.read_json()
             if not isinstance(build, dict):

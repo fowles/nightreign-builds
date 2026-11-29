@@ -255,3 +255,87 @@ class GeneratedBuildsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScoringApiTest(unittest.TestCase):
+    """Bad input becomes ScoreError (HTTP 400), and DB edits reach cached Builds."""
+
+    def setUp(self):
+        from workshop import scoring_api
+        self.api = scoring_api
+        b = json.loads((data.BUILDS / "raider-charged-sustain.json").read_text())
+        self.lo = b["loadouts"][0]
+        self.scorer = b["runs"][0]["scorer"]
+
+    def test_bad_params_are_score_errors(self):
+        for scorer in ({"config": "undertaker_successive", "params": {"weapon": "nope"}},
+                       {"config": "guardian_poke", "params": {"min_isa": "2"}},
+                       {"config": "raider_charged", "params": {"nonsense": 1}},
+                       {"config": "nope", "params": {}}):
+            with self.subTest(scorer=scorer), self.assertRaises(self.api.ScoreError):
+                self.api.score(scorer, self.lo)
+
+    def test_bad_loadouts_are_score_errors(self):
+        bad = [
+            "not a dict",
+            dict(self.lo, normal=[["R00001"], None, None]),
+            dict(self.lo, normal=[None]),
+            dict(self.lo, normal_colors="R"),
+        ]
+        for lo in bad:
+            with self.subTest(loadout=lo), self.assertRaises(self.api.ScoreError):
+                self.api.score(self.scorer, lo)
+        with self.assertRaises(self.api.ScoreError):
+            self.api.candidates(self.scorer, dict(self.lo, normal=[None]), {"side": "normal", "i": 0}, ["R00001"])
+        with self.assertRaises(self.api.ScoreError):
+            self.api.candidates(self.scorer, self.lo, {"side": "normal", "i": 0}, {"R00001": 1})
+
+    def test_unparseable_legacy_run_has_no_scorer(self):
+        from scoring.cli import scorer_from_run
+        for args in ([], ["--build", "nope"]):
+            with self.subTest(args=args), self.assertRaises(KeyError):
+                scorer_from_run({"script": "scripts/ironeye.py", "args": args})
+        self.assertIsNone(self.api.loadout_scorer({"runs": [{"variant": None, "script": "scripts/ironeye.py", "args": []}]},
+                                                  {"variant": None}))
+
+    def test_db_edit_reaches_cached_builds(self):
+        import copy
+
+        import scoring
+        from scoring.relics import Relic
+        before = self.api.score(self.scorer, self.lo)["total"]
+        rid = self.lo["deep"][0]
+        raw = json.loads(data.DB.read_text())
+        edited = []
+        for r in raw["relics"]:
+            if r["status"] != "active":
+                continue
+            r = copy.deepcopy(r)
+            if r["relic_id"] == rid:
+                r["relic"]["effects"] = [{"text": "Physical Attack Up +4", "curse": None}]
+            edited.append(Relic(r))
+        with mock.patch.object(scoring, "load_relics", lambda: edited), \
+             mock.patch.object(self.api.scoring, "load_relics", lambda: edited):
+            after = self.api.score(self.scorer, self.lo)["total"]
+            fresh = scoring.get("raider_charged").score([r for r in edited if r.id in self.lo["normal"] + self.lo["deep"]])
+        self.assertNotAlmostEqual(before, after, places=3)
+        self.assertAlmostEqual(after, fresh, places=4)
+        self.api.score(self.scorer, self.lo)  # back on the real DB
+
+
+class ServerErrorTest(unittest.TestCase):
+    def test_bad_score_request_is_400_json(self):
+        httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            url = f"http://127.0.0.1:{httpd.server_address[1]}/api/score"
+            req = urllib.request.Request(url, data=json.dumps({"scorer": {"config": "guardian_poke", "params": {"min_isa": "2"}},
+                                                               "loadout": "x"}).encode(), method="POST")
+            with self.assertRaises(urllib.error.HTTPError) as cm:
+                urllib.request.urlopen(req)
+            self.assertEqual(cm.exception.code, 400)
+            self.assertIn("error", json.loads(cm.exception.read()))
+            cm.exception.close()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
