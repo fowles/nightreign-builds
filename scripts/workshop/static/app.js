@@ -437,7 +437,7 @@ function summaryHtml(st) {
       ${repeated.length ? `<span class="fact warn" title="same curse more than once">Repeated: ${esc(repeated.map(([c, n]) => `${c} ×${n}`).join(", "))}</span>` : ""}
       <span class="fact ${dormant.length ? "warn" : "ok"}">Dormant: ${dormant.length ? esc(dormant.join(", ")) : "none"}</span>
       ${dormant.length > 1 ? '<span class="fact warn">Several Dormant Powers dilute each other</span>' : ""}
-      <span class="fact ${unverified.length ? "warn" : "ok"}" title="${esc(unverified.join("\n"))}">Unverified: ${unverified.length}</span>
+      ${unverified.length ? `<span class="fact bad" title="${esc(unverified.join("\n"))}">Unverified: ${unverified.length}</span>` : ""}
       ${wasted.length ? `<span class="fact" title="${esc(wasted.join("\n"))}">Wasted tags: ${wasted.length}</span>` : ""}
       ${empty ? `<span class="fact warn">Empty slots: ${empty}</span>` : ""}
       <span class="fact">${relics.length} relics</span>
