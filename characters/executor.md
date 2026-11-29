@@ -105,9 +105,10 @@ Golden Sprout's "HP Recovery From Successful Guarding" should trigger on Cursed 
 | Reduced Vigor and Arcane | bad for bleed, acceptable for deflect | |
 | Ultimate Art Charging Impaired | bad | Beast is his emergency heal and second life bar |
 | Taking Damage Causes Death Buildup | **disqualifying** | Melee duelist who takes lots of hits |
-| Taking Damage Causes Sleep / Madness Buildup | **disqualifying** (melee), **except Sleep on the sleep-engine build** | Sleep and Madness trigger Tenacity immediately. A dedicated build takes Sleep + All Resistances Down on purpose to farm Tenacity and the stacking deep regen: see [builds/executor-sleep.md](../builds/executor-sleep.md). Madness also burns FP and HP, so it stays bad. |
-| Taking Damage Causes Blood Loss Buildup | costly (shared melee value), partly offset by Tenacity **(unverified)** | Bleed procs instantly trigger Tenacity (+20% attack) and the deep regen. Each proc still deals % HP damage. My inference, not a community-tested result. |
-| Taking Damage Causes Poison / Rot / Frost Buildup | costly (shared melee value), partly offset by Tenacity | Tenacity triggers when the ailment expires; the sleep build's ailment model credits it on top |
+| Taking Damage Causes Sleep / Madness Buildup | **disqualifying** (melee), **except on the sleep-engine build**: Sleep is the engine, Madness is costly (−6) | Sleep and Madness trigger Tenacity immediately. A dedicated build takes Sleep + All Resistances Down on purpose to farm Tenacity and the stacking deep regen: see [builds/executor-sleep.md](../builds/executor-sleep.md). Madness spikes damage and burns FP, so it stays riskier than poison or rot. |
+| Taking Damage Causes Blood Loss Buildup | costly: an instant damage spike; Tenacity only partly offsets it (×0.75 of the melee value on the sleep build) **(unverified)** | Bleed procs instantly trigger Tenacity (+20% attack) and the deep regen. Each proc still deals % HP damage. My inference, not a community-tested result. |
+| Taking Damage Causes Poison / Rot Buildup | mild: Tenacity's regen heavily offsets the damage over time (×0.25 of the melee value on the sleep build) | Tenacity triggers when the ailment expires; the ailment model credits it on top |
+| Taking Damage Causes Frost Buildup | costly: an instant damage spike plus the damage-taken debuff (×0.75 on the sleep build) | |
 | Repeated Evasions Lower Damage Negation | acceptable | Executor mostly deflects rather than rolls; the Cursed Sword uses a dash |
 | Reduced Damage Negation After Evading | very bad | A mistimed dodge costs extra damage (CLAUDE.md curse rules) |
 

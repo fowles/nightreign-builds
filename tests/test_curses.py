@@ -95,6 +95,15 @@ class CurseRulesTest(unittest.TestCase):
         self.assertGreater(pen(dregs, "Taking Damage Causes Rot Buildup"), -1)
         self.assertEqual(pen(dregs, "Taking Damage Causes Madness Buildup"), DISQUALIFY)
 
+    def test_executor_tenacity_offsets_dot_more_than_spikes(self):
+        ex, std = scoring.get("executor_sleep"), scoring.get("raider_charged")
+        dot = pen(ex, "Taking Damage Causes Poison Buildup")
+        spike = pen(ex, "Taking Damage Causes Frost Buildup")
+        self.assertGreater(dot, pen(std, "Taking Damage Causes Poison Buildup"))
+        self.assertGreater(dot, spike)
+        self.assertGreater(pen(ex, "Taking Damage Causes Madness Buildup"), DISQUALIFY)
+        self.assertLessEqual(pen(ex, "Taking Damage Causes Madness Buildup"), spike)
+
     def test_dregs_softens_non_rot_buildup_with_the_shared_shape(self):
         dregs, std = scoring.get("raider_dregs"), scoring.get("raider_charged")
         curses = [f"Taking Damage Causes {a} Buildup" for a in ("Poison", "Blood Loss", "Frost")]

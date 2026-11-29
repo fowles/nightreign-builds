@@ -55,6 +55,19 @@ AILMENT_GAUGE = 16  # guess: average stacks over a fight with constant buildup (
 SKILL_NEGATION_COST = -4  # hand-weighted: -40% negation for 5 s after Cursed Sword attacks
 
 
+# Tenacity's stacking regen (HoT) on every proc: poison and rot ticks are heavily offset;
+# frost, blood loss and madness spike damage at once, so they stay riskier. Multiplies
+# the shared melee value (scoring/curses.py). Guesses.
+TENACITY_SOFTEN = {
+    "Taking Damage Causes Poison Buildup": 0.25,
+    "Taking Damage Causes Rot Buildup": 0.25,
+    "Poison Buildup When Below Max HP": 0.25,
+    "Rot Buildup When Below Max HP": 0.25,
+    "Taking Damage Causes Frost Buildup": 0.75,
+    "Taking Damage Causes Blood Loss Buildup": 0.75,
+}
+
+
 def engine_count(relics):
     return sum(r.curses.count(SLEEP) + r.curses.count(ARD) for r in relics)
 
@@ -89,6 +102,7 @@ class Config(Build):
     curse_penalty = {
         SLEEP: 0,  # costed per proc (SLEEP_COST)
         ARD: -1,  # costed through the ailment model; -1 for ailments it lets enemies land
+        "Taking Damage Causes Madness Buildup": -6,  # spikes damage and burns FP, but procs Tenacity: like frost/blood here
         "Reduced Intelligence and Dexterity": -3,  # Dex S
         "Reduced Dexterity and Faith": -3,
         "Reduced Strength and Intelligence": -0.5,
@@ -99,6 +113,9 @@ class Config(Build):
     }
 
     curse_maxhp = {"Reduced Vigor and Arcane": -5}  # guess: mirrors Vigor +3
+
+    def curse_penalty_for(self, curse, n, ctx):
+        return super().curse_penalty_for(curse, n, ctx) * TENACITY_SOFTEN.get(curse, 1)
 
     def make_categories(self):
         # Engine families are scored per loadout in hook_effects(), not through the tables.
