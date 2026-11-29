@@ -6,6 +6,12 @@ const COLOR_NAMES = { R: "Red", G: "Green", B: "Blue", Y: "Yellow", W: "White" }
 const SIDES = ["normal", "deep"];
 const SIDE_KIND = { normal: "standard", deep: "deep" };
 const PAGE = 120;
+// Filter defaults. The URL carries only the values that differ from these.
+const PICKER_DEFAULTS = {
+  q: "", tags: "hide-others", maxCurses: "any", hideDormant: false, hideUnverified: false,
+  hideUsed: true, anyColor: false, sort: "score",
+};
+const RELIC_DEFAULTS = { q: "", color: "", kind: "", tags: "all", maxCurses: "any", sort: "id", nightfarer: "" };
 
 const S = {
   relics: [],
@@ -18,11 +24,10 @@ const S = {
   drafts: new Map(), // loadout id -> editor state
   cur: null, // editor state
   slot: null, // {side, i} being picked
-  picker: {
-    q: "", tags: "hide-others", maxCurses: "any", hideDormant: false, hideUnverified: false,
-    hideUsed: true, anyColor: false, sort: "score", limit: PAGE,
-  },
-  relicView: { q: "", color: "", kind: "", tags: "all", maxCurses: "any", sort: "id", limit: PAGE, nightfarer: "" },
+  picker: { ...PICKER_DEFAULTS, limit: PAGE },
+  relicView: { ...RELIC_DEFAULTS, limit: PAGE },
+  view: { kind: "home", arg: null }, // what the URL's path names
+  routed: null, // the hash the page last showed or wrote
   scorers: new Map(), // nightfarer -> [{label, scorer}]
   deltas: { key: null, map: null }, // picker: score change per candidate id
   scoreSeq: 0,
@@ -680,18 +685,23 @@ function openPicker(side, i, query) {
   S.slot = { side, i };
   S.picker.limit = PAGE;
   if (query !== undefined) S.picker.q = query;
+  showPickerPane();
+  $("#picker-q").focus();
+  syncUrl();
+}
+
+/** Show the picker for S.slot (already set) beside the editor. */
+function showPickerPane() {
   $("#picker").hidden = false;
   document.body.classList.add("picking");
   renderEditor(S.vessels.get(S.cur.nightfarer) || []);
   renderPicker();
-  $("#picker-q").focus();
 }
 
 function closePicker() {
-  S.slot = null;
-  $("#picker").hidden = true;
-  document.body.classList.remove("picking");
+  closePickerQuiet();
   if (S.cur) renderEditor(S.vessels.get(S.cur.nightfarer) || []);
+  syncUrl();
 }
 
 function candidates() {
@@ -787,12 +797,13 @@ function filterControls(p, nightfarer, extra = "") {
 
 function bindControls(root, state, rerender) {
   const q = $("#picker-q", root);
-  q.oninput = () => { state.q = q.value; state.limit = PAGE; rerender(true); };
+  q.oninput = () => { state.q = q.value; state.limit = PAGE; rerender(true); syncUrl({ typing: true }); };
   for (const el of root.querySelectorAll("[data-k]")) {
     el.onchange = () => {
       state[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value;
       state.limit = PAGE;
       rerender(false);
+      syncUrl();
     };
   }
 }
@@ -858,10 +869,10 @@ function renderPicker(keepFocus = false) {
   for (const el of root.querySelectorAll(".cand")) {
     el.querySelector(".use").onclick = () => useRelic(el.dataset.rid);
     for (const b of el.querySelectorAll(".delta[data-sort]")) {
-      b.onclick = () => { p.sort = b.dataset.sort; p.limit = PAGE; renderPicker(); };
+      b.onclick = () => { p.sort = b.dataset.sort; p.limit = PAGE; renderPicker(); syncUrl(); };
     }
     for (const t of el.querySelectorAll(".etext")) {
-      t.onclick = () => { p.q = `e:"${t.dataset.family}"`; p.limit = PAGE; renderPicker(true); };
+      t.onclick = () => { p.q = `e:"${t.dataset.family}"`; p.limit = PAGE; renderPicker(true); syncUrl(); };
     }
   }
 }
@@ -929,7 +940,7 @@ function renderRelics(keepFocus = false) {
   }
   if ($("#more")) $("#more").onclick = () => { v.limit += PAGE; renderRelics(); };
   for (const t of document.querySelectorAll(".relics-view .etext")) {
-    t.onclick = () => { v.q = `e:"${t.dataset.family}"`; v.limit = PAGE; renderRelics(true); };
+    t.onclick = () => { v.q = `e:"${t.dataset.family}"`; v.limit = PAGE; renderRelics(true); syncUrl(); };
   }
   renderSidebar();
 }
@@ -996,24 +1007,122 @@ document.addEventListener("mouseout", (ev) => {
 
 // ------------------------------------------------------------------ routing
 
+// The hash is "#/<path>?<params>". Paths: relics, writeup/<stem>, l/<loadout id>,
+// new/<nightfarer>. Params hold the relics view's filters, or the editor's open
+// slot (slot=deep-2) and the picker's filters, so back/forward steps through
+// searches and focus changes. Slot edits aren't in the URL.
+
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, "");
+  const qi = raw.indexOf("?");
+  return {
+    path: decodeURIComponent(qi < 0 ? raw : raw.slice(0, qi)),
+    params: new URLSearchParams(qi < 0 ? "" : raw.slice(qi + 1)),
+  };
+}
+
+/** Params for the filters in state that differ from defaults. */
+function encodeOpts(params, state, defaults) {
+  for (const [k, d] of Object.entries(defaults)) {
+    const v = state[k];
+    if (String(v) === String(d)) continue;
+    params.set(k, typeof d === "boolean" ? (v ? "1" : "0") : v);
+  }
+  return params;
+}
+
+/** Set state's filters from params; a filter the URL leaves out goes back to its default. */
+function applyOpts(state, params, defaults) {
+  for (const [k, d] of Object.entries(defaults)) {
+    const v = params.get(k);
+    state[k] = v === null ? d : typeof d === "boolean" ? v === "1" : v;
+  }
+  state.limit = PAGE;
+}
+
+const isEditorView = (v) => v.kind === "l" || v.kind === "new";
+
+function relicsHash() {
+  const q = encodeOpts(new URLSearchParams(), S.relicView, RELIC_DEFAULTS).toString();
+  return `#/relics${q ? "?" + q : ""}`;
+}
+
+/** The hash for what the page shows now. */
+function currentHash() {
+  const v = S.view;
+  if (v.kind === "home") return "#/";
+  if (v.kind === "relics") return relicsHash();
+  const path = `#/${v.kind}/${encodeURIComponent(v.arg)}`;
+  if (!isEditorView(v) || !S.slot) return path;
+  const params = new URLSearchParams({ slot: `${S.slot.side}-${S.slot.i + 1}` });
+  return `${path}?${encodeOpts(params, S.picker, PICKER_DEFAULTS)}`;
+}
+
+let typingUntil = 0;
+
+/**
+ * Write the page's state to the URL as a new history entry. Keystrokes less
+ * than a second apart replace the entry instead, so one search is one step back.
+ */
+function syncUrl({ typing = false } = {}) {
+  const h = currentHash();
+  $("#nav-relics").href = relicsHash();
+  const now = Date.now();
+  const replace = typing && now < typingUntil;
+  typingUntil = typing ? now + 1000 : 0;
+  if (h === location.hash) return;
+  history[replace ? "replaceState" : "pushState"](null, "", h);
+  S.routed = h;
+}
+
+/** Show what the URL names. */
 async function route() {
   hidePopover();
-  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-  if (h === "relics") return renderRelics();
-  if (h.startsWith("writeup/")) return renderWriteup(h.slice(8));
-  if (h.startsWith("l/")) {
-    const st = editorFromLoadout(h.slice(2));
-    if (st) {
-      if (S.slot && S.cur !== st) closePickerQuiet();
-      return showEditor(st);
+  typingUntil = 0;
+  const { path, params } = parseHash();
+  const [kind, ...rest] = path.split("/");
+  const arg = rest.join("/");
+  const canonical = () => {
+    const h = currentHash();
+    if (h !== location.hash) history.replaceState(null, "", h);
+    S.routed = h;
+    $("#nav-relics").href = relicsHash();
+  };
+  if (kind === "relics") {
+    S.view = { kind, arg: null };
+    applyOpts(S.relicView, params, RELIC_DEFAULTS);
+    canonical();
+    return renderRelics();
+  }
+  if (kind === "writeup" && arg) {
+    S.view = { kind, arg };
+    canonical();
+    return renderWriteup(arg);
+  }
+  if ((kind === "l" || kind === "new") && arg) {
+    const st = kind === "l" ? editorFromLoadout(arg) : blankEditor(arg);
+    if (!st) {
+      S.view = { kind, arg };
+      S.cur = null;
+      closePickerQuiet();
+      $("#main").innerHTML = `<p class="error">No loadout ${esc(arg)}.</p>`;
+      return;
     }
-    $("#main").innerHTML = `<p class="error">No loadout ${esc(h.slice(2))}.</p>`;
+    S.view = { kind, arg };
+    const m = /^(normal|deep)-([123])$/.exec(params.get("slot") || "");
+    if (m) {
+      S.slot = { side: m[1], i: +m[2] - 1 };
+      applyOpts(S.picker, params, PICKER_DEFAULTS);
+    } else {
+      closePickerQuiet();
+    }
+    canonical();
+    await showEditor(st);
+    if (S.slot && S.cur === st) showPickerPane();
     return;
   }
-  if (h.startsWith("new/")) {
-    closePickerQuiet();
-    return showEditor(blankEditor(h.slice(4)));
-  }
+  S.view = { kind: "home", arg: null };
+  canonical();
   S.cur = null;
   closePickerQuiet();
   $("#main").innerHTML = `
@@ -1024,6 +1133,11 @@ async function route() {
       <p><a href="#/relics">Browse all relics</a></p>
     </div>`;
   renderSidebar();
+}
+
+/** Route on a history step or link click; browsers fire both events for some, so route once per hash. */
+function onUrlChange() {
+  if (location.hash !== S.routed) route();
 }
 
 function newBuildDialog() {
@@ -1048,7 +1162,8 @@ window.addEventListener("beforeunload", (ev) => {
 (async function init() {
   $("#build-filter").oninput = renderSidebar;
   $("#new-build").onclick = newBuildDialog;
-  window.addEventListener("hashchange", route);
+  window.addEventListener("popstate", onUrlChange);
+  window.addEventListener("hashchange", onUrlChange);
   try {
     await loadAll();
   } catch (err) {
