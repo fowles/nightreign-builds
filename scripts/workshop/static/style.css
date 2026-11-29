@@ -9,6 +9,7 @@
   --ok: #6fbf8a;
   --warn: #e0a64e;
   --bad: #e06c6c;
+  --curse: #6fa8ef; /* the game shows curses in blue */
   --c-R: #c4483d;
   --c-G: #3f9d63;
   --c-B: #3d72c4;
@@ -120,7 +121,7 @@ body.picking .slots { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr
 .etext { cursor: pointer; }
 .etext:hover { color: var(--accent); }
 .effect.wasted .etext { color: var(--muted); text-decoration: line-through; }
-.curse { color: var(--bad); font-size: 12px; padding-left: 12px; }
+.curse { color: var(--curse); font-size: 12px; padding-left: 12px; }
 .badge { font-size: 10.5px; border-radius: 8px; padding: 0 6px; margin-left: 5px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .badge.dormant { color: var(--warn); border-color: #6b5226; }
 .badge.unverified { color: var(--warn); border-style: dashed; }
