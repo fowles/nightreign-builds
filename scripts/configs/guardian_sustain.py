@@ -67,7 +67,7 @@ class Config(Build):
 
     def damage_table(self):
         return {
-    "Improved Guard Counters": self.pct([23, 25, 29], "guard_counter"),  # wiki.gg, post-1.03; tier labels unverified
+    "Improved Guard Counters": self.pct([18, 25, 29], "guard_counter"),  # data tool (reference/stacking-data.md)
     "Guard counter is given a boost based on current HP": self.pct([18], "guard_counter"),  # guess; wiki.gg: +0.045-0.065 dmg per 1 HP
     "[Guardian] Successful guards send out shockwaves while ability is active": [7],
     "Physical Attack Up": self.pct([4, 5, 6, 10.5, 12]),  # wiki.gg, post-1.03
@@ -94,7 +94,7 @@ class Config(Build):
     "HP Restoration upon Halberd Attacks": self.heal([0.3]),  # guess
     "Continuous HP Recovery": self.heal([0.25]),  # guess
     "Slowly restore HP for self and nearby allies when HP is low": self.heal([0.25]),  # guess
-    "Increased Maximum HP": self.ehp([10]),  # guess: size unsourced
+    "Increased Maximum HP": self.ehp([10]),  # data tool
     "Max HP increased for each great enemy defeated at a Great Church.": self.ehp([2.5]),  # guess: ~5% x 0.5 availability
     "Vigor": self.ehp([0, 2, 3.5, 5]),  # guess: % max HP per relic tier
     "Improved Flask HP Restoration": self.heal([0.1]),  # +10% of ~1 bar of flask healing

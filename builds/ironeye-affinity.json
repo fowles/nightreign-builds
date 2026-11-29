@@ -11,7 +11,7 @@
         "--build",
         "affinity"
       ],
-      "generated_at": "2026-11-28T23:50:40Z",
+      "generated_at": "2026-11-29T01:13:38Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "ironeye",
@@ -51,26 +51,26 @@
     },
     {
       "variant": "default",
-      "vessel": "Ironeye's Goblet",
+      "vessel": "Decrepit Ironeye's Goblet",
       "rank": 1,
-      "normal_colors": "RBY",
-      "deep_colors": "RBY",
+      "normal_colors": "BBG",
+      "deep_colors": "BBG",
       "normal": [
-        "R00826",
+        "R00823",
         "R00860",
-        "R00156"
+        "R00066"
       ],
       "deep": [
-        "R00851",
-        "R00449",
-        "R01191"
+        "R00538",
+        "R00969",
+        "R01257"
       ],
       "score": {
-        "damage": 17.68,
-        "sustain": 20.03,
-        "utility": 7.0,
-        "penalties": -5.0,
-        "total": 39.71
+        "damage": 10.54,
+        "sustain": 41.1,
+        "utility": 2.0,
+        "penalties": -10.5,
+        "total": 43.13
       }
     },
     {
@@ -87,38 +87,62 @@
       "deep": [
         "R00243",
         "R00851",
-        "R02075"
+        "R01257"
       ],
       "score": {
-        "damage": 28.02,
-        "sustain": 15.67,
+        "damage": 28.81,
+        "sustain": 19.16,
         "utility": 2.0,
-        "penalties": -6.5,
-        "total": 39.19
+        "penalties": -9.0,
+        "total": 40.97
       }
     },
     {
       "variant": "default",
-      "vessel": "Decrepit Ironeye's Goblet",
+      "vessel": "Ironeye's Goblet",
       "rank": 1,
-      "normal_colors": "BBG",
-      "deep_colors": "BGG",
+      "normal_colors": "RBY",
+      "deep_colors": "RBY",
       "normal": [
+        "R00826",
         "R00860",
-        "R01299",
-        "R00066"
+        "R00156"
       ],
       "deep": [
-        "R01719",
-        "R01257",
-        "R02075"
+        "R00851",
+        "R00969",
+        "R02158"
       ],
       "score": {
-        "damage": 25.46,
-        "sustain": 17.48,
+        "damage": 23.72,
+        "sustain": 19.98,
+        "utility": 7.0,
+        "penalties": -10.5,
+        "total": 40.19
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R00823",
+        "R00842",
+        "R00860"
+      ],
+      "deep": [
+        "R00538",
+        "R00969",
+        "R01877"
+      ],
+      "score": {
+        "damage": 3.52,
+        "sustain": 36.73,
         "utility": 2.0,
-        "penalties": -6.5,
-        "total": 38.44
+        "penalties": -7.0,
+        "total": 35.25
       }
     },
     {
@@ -134,39 +158,15 @@
       ],
       "deep": [
         "R00969",
-        "R00185",
-        "R02158"
+        "R01191",
+        "R01946"
       ],
       "score": {
-        "damage": 22.98,
-        "sustain": 15.89,
+        "damage": 12.24,
+        "sustain": 22.76,
         "utility": 7.0,
-        "penalties": -11.0,
-        "total": 34.87
-      }
-    },
-    {
-      "variant": "default",
-      "vessel": "Giant's Cradle Grail",
-      "rank": 1,
-      "normal_colors": "BBB",
-      "deep_colors": "BBB",
-      "normal": [
-        "R00842",
-        "R00860",
-        "R01299"
-      ],
-      "deep": [
-        "R00449",
-        "R00969",
-        "R01719"
-      ],
-      "score": {
-        "damage": 12.22,
-        "sustain": 21.87,
-        "utility": 2.0,
-        "penalties": -3.0,
-        "total": 33.09
+        "penalties": -7.0,
+        "total": 35.0
       }
     }
   ]

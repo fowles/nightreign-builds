@@ -13,7 +13,7 @@
         "--min-focus",
         "3"
       ],
-      "generated_at": "2026-11-28T23:50:19Z",
+      "generated_at": "2026-11-29T01:19:43Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "revenant_incant",
@@ -29,6 +29,30 @@
   "loadouts": [
     {
       "variant": "3 focus",
+      "vessel": "Sealed Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "YBB",
+      "deep_colors": "GGR",
+      "normal": [
+        "R00156",
+        "R00823",
+        "R01883"
+      ],
+      "deep": [
+        "R00531",
+        "R01257",
+        "R00851"
+      ],
+      "score": {
+        "damage": 16.71,
+        "sustain": 33.52,
+        "utility": 12.35,
+        "penalties": -15.0,
+        "total": 47.57
+      }
+    },
+    {
+      "variant": "3 focus",
       "vessel": "Revenant's Chalice",
       "rank": 1,
       "normal_colors": "BGW",
@@ -36,19 +60,91 @@
       "normal": [
         "R00823",
         "R01143",
-        "R00156"
+        "R01299"
       ],
       "deep": [
         "R00125",
         "R00128",
-        "R02075"
+        "R01257"
       ],
       "score": {
-        "damage": 18.88,
-        "sustain": 22.76,
-        "utility": 9.53,
-        "penalties": -9.94,
-        "total": 41.23
+        "damage": 19.45,
+        "sustain": 29.83,
+        "utility": 7.57,
+        "penalties": -12.99,
+        "total": 43.86
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "RRG",
+      "deep_colors": "RRG",
+      "normal": [
+        "R00813",
+        "R01915",
+        "R01143"
+      ],
+      "deep": [
+        "R00249",
+        "R00851",
+        "R01257"
+      ],
+      "score": {
+        "damage": 7.17,
+        "sustain": 36.27,
+        "utility": 7.22,
+        "penalties": -7.5,
+        "total": 43.17
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Forgotten Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "GRR",
+      "deep_colors": "YGW",
+      "normal": [
+        "R01143",
+        "R00813",
+        "R01915"
+      ],
+      "deep": [
+        "R00128",
+        "R01257",
+        "R00851"
+      ],
+      "score": {
+        "damage": 8.97,
+        "sustain": 38.89,
+        "utility": 7.34,
+        "penalties": -12.24,
+        "total": 42.96
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Decrepit Revenant's Goblet",
+      "rank": 1,
+      "normal_colors": "RRY",
+      "deep_colors": "RRY",
+      "normal": [
+        "R00813",
+        "R01080",
+        "R00156"
+      ],
+      "deep": [
+        "R00851",
+        "R02115",
+        "R00128"
+      ],
+      "score": {
+        "damage": 15.52,
+        "sustain": 21.05,
+        "utility": 13.85,
+        "penalties": -9.35,
+        "total": 41.07
       }
     },
     {
@@ -77,62 +173,14 @@
     },
     {
       "variant": "3 focus",
-      "vessel": "Sealed Revenant's Urn",
-      "rank": 1,
-      "normal_colors": "YBB",
-      "deep_colors": "GGR",
-      "normal": [
-        "R00156",
-        "R00823",
-        "R01883"
-      ],
-      "deep": [
-        "R01257",
-        "R02075",
-        "R00249"
-      ],
-      "score": {
-        "damage": 16.18,
-        "sustain": 23.32,
-        "utility": 9.0,
-        "penalties": -8.5,
-        "total": 40.0
-      }
-    },
-    {
-      "variant": "3 focus",
-      "vessel": "Decrepit Revenant's Goblet",
-      "rank": 1,
-      "normal_colors": "RRY",
-      "deep_colors": "RRY",
-      "normal": [
-        "R01080",
-        "R01915",
-        "R00156"
-      ],
-      "deep": [
-        "R00851",
-        "R02115",
-        "R00128"
-      ],
-      "score": {
-        "damage": 15.52,
-        "sustain": 19.77,
-        "utility": 13.35,
-        "penalties": -9.49,
-        "total": 39.15
-      }
-    },
-    {
-      "variant": "3 focus",
       "vessel": "Soot-Covered Revenant's Urn",
       "rank": 1,
       "normal_colors": "RYY",
       "deep_colors": "RYY",
       "normal": [
-        "R01080",
+        "R00813",
         "R00156",
-        "R02183"
+        "R01762"
       ],
       "deep": [
         "R00851",
@@ -141,58 +189,10 @@
       ],
       "score": {
         "damage": 15.52,
-        "sustain": 17.87,
-        "utility": 10.79,
-        "penalties": -5.59,
-        "total": 38.58
-      }
-    },
-    {
-      "variant": "3 focus",
-      "vessel": "Forgotten Revenant's Goblet",
-      "rank": 1,
-      "normal_colors": "GRR",
-      "deep_colors": "YGW",
-      "normal": [
-        "R01143",
-        "R01041",
-        "R01915"
-      ],
-      "deep": [
-        "R00128",
-        "R02075",
-        "R00851"
-      ],
-      "score": {
-        "damage": 16.63,
-        "sustain": 23.29,
-        "utility": 7.38,
-        "penalties": -8.96,
-        "total": 38.33
-      }
-    },
-    {
-      "variant": "3 focus",
-      "vessel": "Revenant's Goblet",
-      "rank": 1,
-      "normal_colors": "RRG",
-      "deep_colors": "RRG",
-      "normal": [
-        "R01041",
-        "R01915",
-        "R01143"
-      ],
-      "deep": [
-        "R00249",
-        "R00851",
-        "R02075"
-      ],
-      "score": {
-        "damage": 14.5,
-        "sustain": 21.22,
-        "utility": 7.23,
-        "penalties": -5.0,
-        "total": 37.95
+        "sustain": 20.57,
+        "utility": 9.85,
+        "penalties": -5.83,
+        "total": 40.11
       }
     },
     {
@@ -202,21 +202,21 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
-        "R00910",
-        "R01041",
-        "R01080"
+        "R00813",
+        "R01080",
+        "R02060"
       ],
       "deep": [
+        "R00249",
         "R00851",
-        "R01686",
         "R02115"
       ],
       "score": {
-        "damage": 18.35,
-        "sustain": 11.32,
-        "utility": 13.62,
-        "penalties": -7.5,
-        "total": 35.79
+        "damage": 5.87,
+        "sustain": 22.97,
+        "utility": 13.17,
+        "penalties": -5.5,
+        "total": 36.5
       }
     },
     {
@@ -280,15 +280,15 @@
       ],
       "deep": [
         "R00125",
-        "R00688",
-        "R01950"
+        "R00969",
+        "R01306"
       ],
       "score": {
-        "damage": 9.58,
-        "sustain": 20.83,
-        "utility": 5.88,
-        "penalties": -5.5,
-        "total": 30.79
+        "damage": 6.91,
+        "sustain": 27.37,
+        "utility": 5.67,
+        "penalties": -7.5,
+        "total": 32.44
       }
     }
   ]

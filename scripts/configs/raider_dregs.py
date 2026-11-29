@@ -177,7 +177,7 @@ class Config(Build):
     "Slowly restore HP for self and nearby allies when HP is low": self.heal([0.3]),  # guess; Raider lives low
     "Improved Flask HP Restoration": self.heal([0.1]),  # +10% of ~1 bar of flask healing
     "HP restored when using medicinal boluses, etc.": self.heal([0.03, 0.05]),  # guess
-    "Increased Maximum HP": self.ehp([10]),  # guess: size unsourced
+    "Increased Maximum HP": self.ehp([10]),  # data tool
     "Max HP increased for each great enemy defeated at a Great Church.": self.ehp([2.5]),  # guess: ~5% x 0.5 availability
     "Vigor": self.ehp([0, 2, 3.5, 5]),  # guess: % max HP per relic tier
     # Team

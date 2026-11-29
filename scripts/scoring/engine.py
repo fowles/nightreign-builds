@@ -6,7 +6,7 @@ needs logic that tables can't express. Instances never share mutable state,
 so any number of builds (and variants) can score side by side.
 """
 from .damage import coverage_slices, damage_points
-from .model import CATEGORIES, POINTS_PER_PCT, RALLY, Pct
+from .model import CATEGORIES, DEFENSE_STACKING, POINTS_PER_PCT, RALLY, Pct
 from .sustain import sustain_points
 from .vessels import load_vessels
 
@@ -215,8 +215,9 @@ class Build:
         for fam, tier, text in relic.parsed:
             tiers.append((fam, tier))
             for cat, v in self.weights(fam, tier, text):
-                # Attack buffs and negative values (stat swaps) always apply; other positives take the max.
-                if fam in self.stacking or v < 0:
+                # Attack buffs, stacking defenses and negative values (stat swaps) always apply;
+                # other positives take the max.
+                if fam in self.stacking or fam in DEFENSE_STACKING or v < 0:
                     always.append((cat, v))
                 elif v > 0:
                     best.append(((fam, cat), v))

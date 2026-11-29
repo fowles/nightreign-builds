@@ -11,7 +11,7 @@
         "--weapon",
         "fist"
       ],
-      "generated_at": "2026-11-28T23:43:29Z",
+      "generated_at": "2026-11-29T01:21:28Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "undertaker_successive",
@@ -51,30 +51,6 @@
       "variant": "default",
       "vessel": "Sealed Undertaker's Urn",
       "rank": 1,
-      "normal_colors": "GBB",
-      "deep_colors": "YRR",
-      "normal": [
-        "R01931",
-        "R00823",
-        "R01299"
-      ],
-      "deep": [
-        "R01151",
-        "R00162",
-        "R00370"
-      ],
-      "score": {
-        "damage": 14.44,
-        "sustain": 53.55,
-        "utility": 4.5,
-        "penalties": -0.5,
-        "total": 71.99
-      }
-    },
-    {
-      "variant": "default",
-      "vessel": "Sealed Undertaker's Urn (Fextralife colors)",
-      "rank": 1,
       "normal_colors": "GGB",
       "deep_colors": "YRR",
       "normal": [
@@ -83,16 +59,16 @@
         "R00823"
       ],
       "deep": [
-        "R01151",
-        "R00162",
-        "R00370"
+        "R00128",
+        "R00370",
+        "R00851"
       ],
       "score": {
-        "damage": 16.44,
-        "sustain": 50.52,
+        "damage": 26.63,
+        "sustain": 49.14,
         "utility": 4.5,
-        "penalties": -0.5,
-        "total": 70.96
+        "penalties": -8.46,
+        "total": 71.81
       }
     },
     {

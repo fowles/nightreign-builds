@@ -11,7 +11,7 @@
         "--min-engine",
         "3"
       ],
-      "generated_at": "2026-11-28T23:52:08Z",
+      "generated_at": "2026-11-29T01:12:01Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "executor_sleep",
@@ -27,7 +27,7 @@
         "--min-engine",
         "4"
       ],
-      "generated_at": "2026-11-28T23:53:04Z",
+      "generated_at": "2026-11-29T01:12:56Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "executor_sleep",
@@ -93,21 +93,45 @@
       "normal_colors": "GBR",
       "deep_colors": "YGW",
       "normal": [
-        "R01042",
+        "R01101",
         "R00823",
         "R00880"
       ],
       "deep": [
-        "R01191",
-        "R02046",
-        "R00162"
+        "R01684",
+        "R01257",
+        "R02046"
       ],
       "score": {
-        "damage": 4.57,
-        "sustain": 105.94,
+        "damage": 19.9,
+        "sustain": 95.14,
+        "utility": 3.0,
+        "penalties": -16.17,
+        "total": 101.87
+      }
+    },
+    {
+      "variant": "3 engine curses",
+      "vessel": "Soot-Covered Executor's Urn",
+      "rank": 1,
+      "normal_colors": "RRB",
+      "deep_colors": "RRB",
+      "normal": [
+        "R00813",
+        "R00880",
+        "R00823"
+      ],
+      "deep": [
+        "R00260",
+        "R01478",
+        "R00521"
+      ],
+      "score": {
+        "damage": 4.77,
+        "sustain": 106.86,
         "utility": 0.0,
-        "penalties": -10.14,
-        "total": 100.36
+        "penalties": -11.92,
+        "total": 99.72
       }
     },
     {
@@ -132,30 +156,6 @@
         "utility": 0.0,
         "penalties": -9.47,
         "total": 98.21
-      }
-    },
-    {
-      "variant": "3 engine curses",
-      "vessel": "Soot-Covered Executor's Urn",
-      "rank": 1,
-      "normal_colors": "RRB",
-      "deep_colors": "RRB",
-      "normal": [
-        "R00844",
-        "R00880",
-        "R00823"
-      ],
-      "deep": [
-        "R01478",
-        "R01605",
-        "R00521"
-      ],
-      "score": {
-        "damage": 22.15,
-        "sustain": 85.07,
-        "utility": 0.0,
-        "penalties": -11.0,
-        "total": 96.22
       }
     },
     {
@@ -232,6 +232,30 @@
     },
     {
       "variant": "4 engine curses",
+      "vessel": "Executor's Chalice",
+      "rank": 1,
+      "normal_colors": "BYW",
+      "deep_colors": "YYG",
+      "normal": [
+        "R00823",
+        "R01255",
+        "R00880"
+      ],
+      "deep": [
+        "R00191",
+        "R01684",
+        "R02046"
+      ],
+      "score": {
+        "damage": 4.77,
+        "sustain": 106.53,
+        "utility": 3.0,
+        "penalties": -19.22,
+        "total": 95.08
+      }
+    },
+    {
+      "variant": "4 engine curses",
       "vessel": "Executor's Goblet",
       "rank": 1,
       "normal_colors": "RBG",
@@ -252,30 +276,6 @@
         "utility": 0.0,
         "penalties": -11.6,
         "total": 94.59
-      }
-    },
-    {
-      "variant": "4 engine curses",
-      "vessel": "Executor's Chalice",
-      "rank": 1,
-      "normal_colors": "BYW",
-      "deep_colors": "YYG",
-      "normal": [
-        "R00823",
-        "R01255",
-        "R00880"
-      ],
-      "deep": [
-        "R01191",
-        "R01684",
-        "R02046"
-      ],
-      "score": {
-        "damage": 4.77,
-        "sustain": 107.36,
-        "utility": 3.0,
-        "penalties": -20.6,
-        "total": 94.54
       }
     },
     {

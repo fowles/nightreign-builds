@@ -98,7 +98,7 @@ class Config(Build):
                 BLOOD_LOSS: pct([self.params["bleed"]]),
                 "Improved Greatsword Attack Power": pct([9], "greatsword"),  # wiki.gg
                 "Improved Attack Power with 3+ Greatswords Equipped": pct([1.5], "greatsword"),  # guess: ~10% x 0.15 availability
-                "Fire Attack Power Up": pct([4, 5, 6, 10.5, 12], "fire"),  # sizes assumed equal to physical (unverified)
+                "Fire Attack Power Up": pct([4.5, 5.5, 6.5, 10.5, 12], "fire"),  # data tool (reference/stacking-data.md)
                 "Improved Affinity Attack Power": pct([5, 8, 10], "fire"),  # wiki.gg, per ironeye.py
                 "Improved Critical Hits": pct([18, 23], "crit"),  # +1 = 23% per wiki.gg; base guessed
                 "Improved Initial Standard Attack": pct([15], "initial"),  # +15% first light attack (wiki.gg)

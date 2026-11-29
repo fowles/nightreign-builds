@@ -11,7 +11,7 @@
         "--max-curses",
         "0"
       ],
-      "generated_at": "2026-11-28T23:55:09Z",
+      "generated_at": "2026-11-29T01:14:50Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "guardian_sustain",
@@ -25,7 +25,7 @@
         "--max-curses",
         "1"
       ],
-      "generated_at": "2026-11-29T00:00:13Z",
+      "generated_at": "2026-11-29T01:19:59Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "guardian_sustain",
@@ -60,30 +60,6 @@
     },
     {
       "variant": "0 curses",
-      "vessel": "Guardian's Urn",
-      "rank": 1,
-      "normal_colors": "RYY",
-      "deep_colors": "RYY",
-      "normal": [
-        "R01908",
-        "R00156",
-        "R00901"
-      ],
-      "deep": [
-        "R01176",
-        "R00211",
-        "R01966"
-      ],
-      "score": {
-        "damage": 23.62,
-        "sustain": 50.45,
-        "utility": 18.0,
-        "penalties": 0.0,
-        "total": 92.07
-      }
-    },
-    {
-      "variant": "0 curses",
       "vessel": "Forgotten Guardian's Goblet",
       "rank": 1,
       "normal_colors": "GBB",
@@ -104,6 +80,30 @@
         "utility": 12.0,
         "penalties": 0.0,
         "total": 90.35
+      }
+    },
+    {
+      "variant": "0 curses",
+      "vessel": "Guardian's Urn",
+      "rank": 1,
+      "normal_colors": "RYY",
+      "deep_colors": "RYY",
+      "normal": [
+        "R01908",
+        "R00156",
+        "R00901"
+      ],
+      "deep": [
+        "R01176",
+        "R00211",
+        "R01966"
+      ],
+      "score": {
+        "damage": 21.59,
+        "sustain": 50.45,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 90.05
       }
     },
     {
@@ -156,30 +156,6 @@
     },
     {
       "variant": "0 curses",
-      "vessel": "Soot-Covered Guardian's Urn",
-      "rank": 1,
-      "normal_colors": "RGG",
-      "deep_colors": "RGG",
-      "normal": [
-        "R01041",
-        "R01182",
-        "R01898"
-      ],
-      "deep": [
-        "R01176",
-        "R01502",
-        "R01867"
-      ],
-      "score": {
-        "damage": 22.58,
-        "sustain": 45.41,
-        "utility": 18.0,
-        "penalties": 0.0,
-        "total": 85.99
-      }
-    },
-    {
-      "variant": "0 curses",
       "vessel": "Giant's Cradle Grail",
       "rank": 1,
       "normal_colors": "BBB",
@@ -204,26 +180,26 @@
     },
     {
       "variant": "0 curses",
-      "vessel": "Sacred Erdtree Grail",
+      "vessel": "Soot-Covered Guardian's Urn",
       "rank": 1,
-      "normal_colors": "YYY",
-      "deep_colors": "YYY",
+      "normal_colors": "RGG",
+      "deep_colors": "RGG",
       "normal": [
-        "R00151",
-        "R00156",
-        "R00901"
+        "R01041",
+        "R01182",
+        "R01898"
       ],
       "deep": [
-        "R00211",
-        "R01054",
-        "R01966"
+        "R01176",
+        "R01502",
+        "R01867"
       ],
       "score": {
-        "damage": 21.98,
-        "sustain": 45.01,
+        "damage": 21.59,
+        "sustain": 45.41,
         "utility": 18.0,
         "penalties": 0.0,
-        "total": 84.99
+        "total": 85.0
       }
     },
     {
@@ -252,6 +228,30 @@
     },
     {
       "variant": "0 curses",
+      "vessel": "Sacred Erdtree Grail",
+      "rank": 1,
+      "normal_colors": "YYY",
+      "deep_colors": "YYY",
+      "normal": [
+        "R00151",
+        "R00156",
+        "R00901"
+      ],
+      "deep": [
+        "R00211",
+        "R01054",
+        "R01966"
+      ],
+      "score": {
+        "damage": 21.09,
+        "sustain": 45.01,
+        "utility": 18.0,
+        "penalties": 0.0,
+        "total": 84.1
+      }
+    },
+    {
+      "variant": "0 curses",
       "vessel": "Scadutree Grail",
       "rank": 1,
       "normal_colors": "RRR",
@@ -267,11 +267,11 @@
         "R01176"
       ],
       "score": {
-        "damage": 21.98,
+        "damage": 21.09,
         "sustain": 44.11,
         "utility": 18.0,
         "penalties": 0.0,
-        "total": 84.08
+        "total": 83.19
       }
     },
     {
@@ -363,11 +363,11 @@
         "R01966"
       ],
       "score": {
-        "damage": 25.27,
+        "damage": 24.33,
         "sustain": 52.01,
         "utility": 18.0,
         "penalties": -1.5,
-        "total": 93.79
+        "total": 92.84
       }
     },
     {
@@ -387,11 +387,11 @@
         "R01176"
       ],
       "score": {
-        "damage": 23.62,
+        "damage": 21.59,
         "sustain": 62.23,
         "utility": 9.0,
         "penalties": -1.5,
-        "total": 93.35
+        "total": 91.33
       }
     },
     {

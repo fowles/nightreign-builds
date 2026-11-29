@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_charged.py",
       "args": [],
-      "generated_at": "2026-11-28T23:48:28Z",
+      "generated_at": "2026-11-29T01:20:53Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_charged",
@@ -26,19 +26,19 @@
       "normal": [
         "R00156",
         "R00823",
-        "R00783"
+        "R00813"
       ],
       "deep": [
-        "R01860",
-        "R01060",
-        "R00162"
+        "R00851",
+        "R01257",
+        "R02012"
       ],
       "score": {
-        "damage": 11.0,
-        "sustain": 63.03,
-        "utility": 5.0,
-        "penalties": -1.0,
-        "total": 78.03
+        "damage": 16.99,
+        "sustain": 82.76,
+        "utility": 5.5,
+        "penalties": -14.5,
+        "total": 90.74
       }
     },
     {
@@ -48,45 +48,21 @@
       "normal_colors": "RBY",
       "deep_colors": "RBY",
       "normal": [
-        "R01915",
+        "R00813",
         "R00823",
         "R00156"
       ],
       "deep": [
-        "R00162",
-        "R00698",
-        "R00266"
-      ],
-      "score": {
-        "damage": 8.0,
-        "sustain": 64.03,
-        "utility": 5.0,
-        "penalties": -1.0,
-        "total": 76.03
-      }
-    },
-    {
-      "variant": "default",
-      "vessel": "Soot-Covered Raider's Urn",
-      "rank": 1,
-      "normal_colors": "BBG",
-      "deep_colors": "BBG",
-      "normal": [
-        "R00823",
-        "R01299",
-        "R00890"
-      ],
-      "deep": [
+        "R01860",
         "R01437",
-        "R01951",
-        "R02012"
+        "R00128"
       ],
       "score": {
-        "damage": 13.04,
-        "sustain": 57.4,
-        "utility": 10.0,
-        "penalties": -4.5,
-        "total": 75.94
+        "damage": 19.4,
+        "sustain": 62.67,
+        "utility": 5.5,
+        "penalties": -5.93,
+        "total": 81.64
       }
     },
     {
@@ -98,19 +74,19 @@
       "normal": [
         "R00813",
         "R01915",
-        "R00156"
+        "R00823"
       ],
       "deep": [
         "R00162",
-        "R00266",
-        "R01954"
+        "R00191",
+        "R00266"
       ],
       "score": {
-        "damage": 8.0,
-        "sustain": 63.37,
-        "utility": 5.5,
-        "penalties": -1.0,
-        "total": 75.87
+        "damage": 0.0,
+        "sustain": 83.33,
+        "utility": 0.5,
+        "penalties": -4.0,
+        "total": 79.83
       }
     },
     {
@@ -125,16 +101,64 @@
         "R01101"
       ],
       "deep": [
-        "R01287",
+        "R00851",
         "R01257",
         "R02012"
       ],
       "score": {
-        "damage": 21.4,
-        "sustain": 56.49,
+        "damage": 18.99,
+        "sustain": 64.66,
         "utility": 8.0,
-        "penalties": -11.5,
-        "total": 74.4
+        "penalties": -14.5,
+        "total": 77.14
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R00813",
+        "R01041",
+        "R01915"
+      ],
+      "deep": [
+        "R00162",
+        "R00851",
+        "R01860"
+      ],
+      "score": {
+        "damage": 10.88,
+        "sustain": 69.49,
+        "utility": 0.5,
+        "penalties": -4.5,
+        "total": 76.37
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Soot-Covered Raider's Urn",
+      "rank": 1,
+      "normal_colors": "BBG",
+      "deep_colors": "BBG",
+      "normal": [
+        "R00823",
+        "R01299",
+        "R00890"
+      ],
+      "deep": [
+        "R00467",
+        "R01093",
+        "R01257"
+      ],
+      "score": {
+        "damage": 19.4,
+        "sustain": 62.91,
+        "utility": 10.0,
+        "penalties": -16.0,
+        "total": 76.32
       }
     },
     {
@@ -211,30 +235,6 @@
     },
     {
       "variant": "default",
-      "vessel": "Scadutree Grail",
-      "rank": 1,
-      "normal_colors": "RRR",
-      "deep_colors": "RRR",
-      "normal": [
-        "R00813",
-        "R01041",
-        "R02060"
-      ],
-      "deep": [
-        "R00162",
-        "R00857",
-        "R01860"
-      ],
-      "score": {
-        "damage": 8.0,
-        "sustain": 56.47,
-        "utility": 5.5,
-        "penalties": -0.5,
-        "total": 69.47
-      }
-    },
-    {
-      "variant": "default",
       "vessel": "Giant's Cradle Grail",
       "rank": 1,
       "normal_colors": "BBB",
@@ -265,8 +265,8 @@
       "deep_colors": "YYY",
       "normal": [
         "R00156",
-        "R01016",
-        "R01925"
+        "R01925",
+        "R02183"
       ],
       "deep": [
         "R00128",
@@ -274,11 +274,11 @@
         "R00266"
       ],
       "score": {
-        "damage": 22.4,
-        "sustain": 43.8,
+        "damage": 19.4,
+        "sustain": 46.95,
         "utility": 7.0,
-        "penalties": -7.54,
-        "total": 65.66
+        "penalties": -7.35,
+        "total": 66.01
       }
     }
   ]

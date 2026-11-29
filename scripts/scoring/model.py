@@ -4,6 +4,15 @@ import re
 POINTS_PER_PCT = 0.4  # per 1% of total damage or of effective HP (CLAUDE.md)
 RALLY = "Partial HP Restoration upon Post-Damage Attacks"  # non-negotiable for melee (CLAUDE.md)
 CATEGORIES = ("damage", "sustain", "utility", "penalties")
+# Defensive families whose copies stack (multiply), per the data tool's SelfStacking = 1
+# (reference/stacking-data.md). Other non-attack families count their best copy only.
+DEFENSE_STACKING = frozenset({
+    *(f"{e} Damage Negation Up" for e in ("Fire", "Holy", "Lightning", "Magic")),
+    *(f"Improved {e} Damage Negation" for e in ("Fire", "Holy", "Lightning", "Magic", "Physical", "Affinity")),
+    "Improved Damage Negation at Low HP",
+    "Increased Maximum HP",
+    "Poise",
+})
 
 TIER_RE = re.compile(r"^(.*?) \+(\d+)$")
 DORMANT_RE = re.compile(r"^Dormant Power Helps Discover (.+)$")

@@ -65,7 +65,7 @@ Ratings: **Ret** = Retaliate bruiser, **Totem** = Totem support, **Break** = sta
 | Night of the Fathom | Red | Increased Maximum HP; Flask Also Heals Allies; Items confer effect to all nearby allies | Common guide pick (no tag) | **R00813** |
 | The Night of Dregs | Red | Status Ailment Gauges Slowly Increase Attack Power; Attacks Inflict Rot when Damage is Taken; Rot in Vicinity Causes Continuous HP Recovery | Traitorous Straghess (Dreglord). Pairs with `Rot Buildup When Below Max HP` (see builds/raider-dregs.md) | **R00844** |
 
-Scene relic name is from wiki.gg, partially garbled when fetched **(unverified)**. Other owned no-tag relics carrying "Taking attacks improves attack power": **R00829** Dark Night of the Beast (Yellow) and **R00771** Dark Night of the Demon (Blue, which also has two Madness effects). **Taking attacks improves attack power** is a conditional attack buff, so per CLAUDE.md assume copies don't stack: highest tier only **(unverified)**.
+Scene relic name is from wiki.gg, partially garbled when fetched **(unverified)**. Other owned no-tag relics carrying "Taking attacks improves attack power": **R00829** Dark Night of the Beast (Yellow) and **R00771** Dark Night of the Demon (Blue, which also has two Madness effects). **Taking attacks improves attack power** is a conditional attack buff, so copies don't stack (data tool): highest tier only.
 
 ## Key universal effects
 

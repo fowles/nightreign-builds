@@ -1,6 +1,6 @@
 # Revenant: Fire Incantations
 
-> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build {dragonfire,oflame} --min-focus 3`; re-run 2026-11-28 on the new relic DB. R00242 and R00350 are gone, so the Dragonfire Urn and the Sealed Urn loadouts drop out: the Chalice is now the Dragonfire best, and O, Flame! rises to 40.4 with the new R02165. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
+> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build {dragonfire,oflame} --min-focus 3`; re-run 2026-11-28 on the new relic DB, and again on 2026-11-28 with defensive stacking (damage negation, poise and max HP copies now multiply instead of counting only the highest tier) and the data-tool effect sizes. The Sealed Revenant's Urn keeps its Dragonfire loadout and rises 34.7 → 40.4, past the Chalice (37.8, unchanged), because its two `Increased Maximum HP` copies (R00823, R02165) now multiply. The O, Flame! Goblet is unchanged at 40.4. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
 >
 > **Requirements:** the matching spell relic, plus at least 3 copies of `Fire Attack Power Up` or the spell's school buff.
 >
@@ -8,7 +8,7 @@
 
 **Goal:** a spell relic puts a fire spell on the starting Finger Seal, so you have it from the first minute. wiki.gg says it changes the *secondary* incantation slot and only works on Revenant's initial Finger Seal.
 
-**Which spell:** O, Flame! now scores higher, at 40.4 with 3 curses (38.6 with 1) against 37.8 with 1 curse for Dragonfire. You also own more O, Flame! relics (6 against 2), so it fits more vessels. Only one spell relic fits the slot, so a loadout with both takes a penalty.
+**Which spell:** the two now tie at the top, 40.4 each, both with a `Taking Damage Causes Rot Buildup` curse on R02165. Without it, O, Flame! scores 38.6 with 1 curse against 37.8 with 1 curse for Dragonfire. You also own more O, Flame! relics (6 against 2), so it fits more vessels. Only one spell relic fits the slot, so a loadout with both takes a penalty.
 
 | Model input | Dragonfire | O, Flame! | Note |
 |---|---|---|---|
@@ -19,9 +19,28 @@
 | Rally | 25% of the melee anchor | same | Guess. Spell triggers **unverified** |
 | Incoming mix / HP budget / ally factor | physical 0.6, elements 0.1 each / 3.0 / 0.5 × 2 | same | Guess |
 
-## Best Dragonfire: Revenant's Chalice (Normal B G W / Deep B Y G)
+## Best Dragonfire by score: Sealed Revenant's Urn (Normal Y B B / Deep G G R)
 
-**Score 37.8:** damage 18.6, sustain 6.1, utility 14.0, penalties −1.0. Lots of damage and FP, little sustain. Unlocks through Revenant Remembrance 2.
+**Score 40.4:** damage 18.4, sustain 22.5, utility 6.0, penalties −6.5. Costs 4 Sovereign Sigils. Same relics as the previous run; only the score moved (34.7 → 40.4).
+
+| Slot | Relic | Effects (curse attached) |
+|---|---|---|
+| Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
+| Normal B | **R00797** Grand Drizzly Scene | [Scholar] Continuous damage inflicted on targets threaded by Ultimate Art *(wasted on Revenant)*; Partial HP Restoration upon Post-Damage Attacks; **Changes compatible armament's incantation to Dragonfire at start of expedition** |
+| Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
+| Deep G | **R00309** Deep Polished Tranquil Scene | Fire Attack Power Up +4 *(curse: Near Death Reduces Max HP)*; Improved Death Blight Resistance |
+| Deep G | **R01312** Deep Grand Tranquil Scene | Arcane increased for each great enemy defeated at a Ruin *(scored 0)*; Fire Attack Power Up +4 *(curse: Repeated Evasions Lower Damage Negation)*; Improved Sleep Resistance |
+| Deep R | **R02165** Deep Grand Burning Scene | Fire Attack Power Up +3 *(curse: Reduced Intelligence and Dexterity)*; Improved Death Blight Resistance +1; Increased Maximum HP *(curse: Taking Damage Causes Rot Buildup)* |
+
+- **Curses: 4.** **Taking Damage Causes Rot Buildup** is the real cost (see the O, Flame! Goblet below). Near Death Reduces Max HP and Repeated Evasions Lower Damage Negation are mild; Reduced Intelligence and Dexterity is near-free.
+- **Dormant Powers:** none.
+- **`unverified_effect` flags:** none.
+- **Rally:** R00797 (base).
+- Every other top-6 loadout on this vessel keeps the same deep side, R02165 included, and scores 36.0 or less. I'd take the Chalice below unless the rot curse doesn't bother you.
+
+## Dragonfire pick: Revenant's Chalice (Normal B G W / Deep B Y G)
+
+**Score 37.8:** damage 18.6, sustain 6.1, utility 14.0, penalties −1.0. Lots of damage and FP, little sustain. 2.6 points behind the Sealed Urn, for 1 curse instead of 4 and no `Taking Damage` buildup. Unlocks through Revenant Remembrance 2. Unchanged by the stacking rule: it carries one negation effect and no max HP.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -39,7 +58,7 @@
 
 ## Dragonfire alternative: Revenant's Urn (Normal B B Y / Deep B B Y)
 
-**Score 33.0:** damage 9.8, sustain 18.3, utility 6.0, penalties −1.0. The starter vessel, with three times the Chalice's sustain. The Sealed Revenant's Urn (34.7) and Soot-Covered Revenant's Urn (33.5) score a little higher, but the Sealed Urn carries 4 curses, including `Taking Damage Causes Rot Buildup` on R02165, and neither is a starter vessel.
+**Score 33.0:** damage 9.8, sustain 18.3, utility 6.0, penalties −1.0. The starter vessel, with three times the Chalice's sustain. The search's best here now scores 33.03 by swapping R01969 and R00475 for **R00969** Deep Grand Drizzly Scene ([Duchess] Use Character Skill for Brief Invulnerability *(wasted on Revenant)*; Increased Maximum HP *(curse: Rot Buildup When Below Max HP)*; Improved Physical Damage Negation +2 *(curse: Taking Damage Causes Frost Buildup)*) and **R01288** Deep Grand Luminous Scene (FP Restoration upon Halberd Attacks *(scored 0)*; Crimsonspill Crystal Tear in possession at start of expedition; Fire Attack Power Up +2). That's a tie on score with 2 curses, one of them a `Taking Damage` buildup, so I keep the 1-curse loadout below. The Soot-Covered Revenant's Urn (33.5) scores a little higher, but it isn't a starter vessel.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -54,11 +73,11 @@
 - **Dormant Powers:** none.
 - **`unverified_effect` flags:** none.
 - **Rally:** R00797 (base).
-- **No Night Invader buff:** R00808 holds the only yellow normal slot because the Urn needs its `Fire Attack Power Up` to reach 3 focus buffs. Swapping in R00156 scores 42.2 (hand-scored) but leaves only 2 focus buffs, so it falls outside this build's rule. If you'll accept that, it's the better loadout.
+- **No Night Invader buff:** R00808 holds the only yellow normal slot because the Urn needs its `Fire Attack Power Up` to reach 3 focus buffs. Swapping in R00156 scores 42.2 (hand-scored, unchanged by the new rules) but leaves only 2 focus buffs, so it falls outside this build's rule. If you'll accept that, it's the better loadout.
 
 ## O, Flame! on Decrepit Revenant's Goblet (Normal R R Y / Deep R R Y)
 
-**Score 40.4:** damage 14.8, sustain 15.8, utility 13.8, penalties −4.0. The highest-scoring fire loadout. Costs 4 Sovereign Sigils. **Its normal slot colors are unverified:** wiki.gg says R R Y, and Fextralife's text says R R G. Check in game.
+**Score 40.4:** damage 14.8, sustain 15.8, utility 13.8, penalties −4.0. Tied with the Dragonfire Sealed Urn for the highest-scoring fire loadout, and unchanged by the new rules. Costs 4 Sovereign Sigils.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -73,11 +92,11 @@
 - **Dormant Powers:** none.
 - **`unverified_effect` flags:** none.
 - **Rally:** R00873 (base).
-- **Near tie without the on-hit curse (38.6):** swap R02165 for **R01937** Deep Polished Burning Scene (Improved Initial Standard Attack; Improved Giants' Flame Incantations). Damage 14.3, sustain 11.0, utility 13.8, penalties −0.5, and only 1 curse (Reduced Strength and Intelligence). Take this if rot buildup worries you. The previous pick (R01250 in that slot, 38.2) still works too.
+- **Near tie without the on-hit curse (38.6):** swap R02165 for **R01937** Deep Polished Burning Scene (Improved Initial Standard Attack; Improved Giants' Flame Incantations). Damage 14.3, sustain 11.0, utility 13.8, penalties −0.5 (unchanged), and only 1 curse (Reduced Strength and Intelligence). Take this if rot buildup worries you. The previous pick (R01250 in that slot, 38.2) still works too.
 
 ## O, Flame! alternative: Soot-Covered Revenant's Urn (Normal R Y Y / Deep R Y Y)
 
-**Score 36.7:** damage 17.6, sustain 8.0, utility 12.6, penalties −1.5. The second-best O, Flame! vessel: more damage than the Goblet from two Giants' Flame buffs, much less sustain.
+**Score 36.7:** damage 17.6, sustain 8.0, utility 12.6, penalties −1.5. Unchanged. More damage than the Goblet from two Giants' Flame buffs, much less sustain. The Scadutree Grail now edges it at 37.0 (damage 8.1, sustain 26.4) on stacked max HP, but all of its top 6 loadouts carry R02165's Taking Damage Causes Rot Buildup, so this stays the 2-curse alternative.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -100,4 +119,4 @@
 **Trade-offs:**
 - Some enemies will resist fire, and the scoring doesn't account for enemy weaknesses. wiki.gg says the spell choice depends on the target's weakness.
 - The school buffs only pay out on that school. `Fire Attack Power Up` also covers fire seals from other schools.
-- Highest-damage options: `--build dragonfire --min-focus 4` reaches damage 21.4 on Revenant's Chalice, at a total of 33.9.
+- Highest-damage options: `--build dragonfire --min-focus 4` reaches damage 21.4 on Revenant's Chalice, at a total of 33.9 (unchanged).

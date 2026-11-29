@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_dregs.py",
       "args": [],
-      "generated_at": "2026-11-28T23:53:45Z",
+      "generated_at": "2026-11-29T01:19:15Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",
@@ -25,7 +25,7 @@
         "--min-rally",
         "2"
       ],
-      "generated_at": "2026-11-28T23:55:40Z",
+      "generated_at": "2026-11-29T01:21:04Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",
@@ -49,16 +49,16 @@
         "R00844"
       ],
       "deep": [
-        "R01860",
-        "R00531",
-        "R01209"
+        "R00288",
+        "R01257",
+        "R00128"
       ],
       "score": {
-        "damage": 34.14,
-        "sustain": 68.97,
+        "damage": 43.03,
+        "sustain": 69.2,
         "utility": 5.0,
-        "penalties": -25.47,
-        "total": 82.64
+        "penalties": -30.17,
+        "total": 87.06
       }
     },
     {
@@ -92,8 +92,8 @@
       "normal_colors": "RRW",
       "deep_colors": "RYY",
       "normal": [
+        "R00813",
         "R00844",
-        "R01915",
         "R00156"
       ],
       "deep": [
@@ -103,10 +103,10 @@
       ],
       "score": {
         "damage": 38.59,
-        "sustain": 66.73,
-        "utility": 5.0,
-        "penalties": -31.14,
-        "total": 79.18
+        "sustain": 66.26,
+        "utility": 5.5,
+        "penalties": -30.8,
+        "total": 79.54
       }
     },
     {
@@ -135,6 +135,30 @@
     },
     {
       "variant": "default",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R00813",
+        "R00844",
+        "R01915"
+      ],
+      "deep": [
+        "R00162",
+        "R00851",
+        "R01860"
+      ],
+      "score": {
+        "damage": 6.21,
+        "sustain": 73.45,
+        "utility": 0.5,
+        "penalties": -4.5,
+        "total": 75.67
+      }
+    },
+    {
+      "variant": "default",
       "vessel": "Sealed Raider's Urn",
       "rank": 1,
       "normal_colors": "GGR",
@@ -158,30 +182,6 @@
       }
     },
     {
-      "variant": "default",
-      "vessel": "Scadutree Grail",
-      "rank": 1,
-      "normal_colors": "RRR",
-      "deep_colors": "RRR",
-      "normal": [
-        "R00844",
-        "R01041",
-        "R01915"
-      ],
-      "deep": [
-        "R00162",
-        "R00288",
-        "R00851"
-      ],
-      "score": {
-        "damage": 30.17,
-        "sustain": 62.39,
-        "utility": 0.0,
-        "penalties": -20.6,
-        "total": 71.96
-      }
-    },
-    {
       "variant": "rally +2",
       "vessel": "Forgotten Raider's Goblet",
       "rank": 1,
@@ -194,15 +194,15 @@
       ],
       "deep": [
         "R00288",
-        "R01065",
+        "R01257",
         "R00128"
       ],
       "score": {
         "damage": 43.03,
-        "sustain": 55.21,
-        "utility": 8.0,
-        "penalties": -23.65,
-        "total": 82.59
+        "sustain": 69.2,
+        "utility": 5.0,
+        "penalties": -30.17,
+        "total": 87.06
       }
     },
     {
@@ -236,8 +236,8 @@
       "normal_colors": "RRW",
       "deep_colors": "RYY",
       "normal": [
+        "R00813",
         "R00844",
-        "R01915",
         "R00156"
       ],
       "deep": [
@@ -247,10 +247,34 @@
       ],
       "score": {
         "damage": 38.59,
-        "sustain": 66.73,
-        "utility": 5.0,
-        "penalties": -31.14,
-        "total": 79.18
+        "sustain": 66.26,
+        "utility": 5.5,
+        "penalties": -30.8,
+        "total": 79.54
+      }
+    },
+    {
+      "variant": "rally +2",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R00813",
+        "R00844",
+        "R01915"
+      ],
+      "deep": [
+        "R00162",
+        "R00851",
+        "R01860"
+      ],
+      "score": {
+        "damage": 6.21,
+        "sustain": 73.45,
+        "utility": 0.5,
+        "penalties": -4.5,
+        "total": 75.67
       }
     },
     {
@@ -299,30 +323,6 @@
         "utility": 0.0,
         "penalties": -17.2,
         "total": 73.28
-      }
-    },
-    {
-      "variant": "rally +2",
-      "vessel": "Scadutree Grail",
-      "rank": 1,
-      "normal_colors": "RRR",
-      "deep_colors": "RRR",
-      "normal": [
-        "R00844",
-        "R01041",
-        "R01915"
-      ],
-      "deep": [
-        "R00162",
-        "R00288",
-        "R00851"
-      ],
-      "score": {
-        "damage": 30.17,
-        "sustain": 62.39,
-        "utility": 0.0,
-        "penalties": -20.6,
-        "total": 71.96
       }
     }
   ]

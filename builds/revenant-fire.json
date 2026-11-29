@@ -13,7 +13,7 @@
         "--min-focus",
         "3"
       ],
-      "generated_at": "2026-11-28T23:50:29Z",
+      "generated_at": "2026-11-29T01:19:53Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "revenant_incant",
@@ -34,7 +34,7 @@
         "--min-focus",
         "3"
       ],
-      "generated_at": "2026-11-28T23:50:42Z",
+      "generated_at": "2026-11-29T01:20:06Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "revenant_incant",
@@ -48,6 +48,30 @@
     }
   ],
   "loadouts": [
+    {
+      "variant": "Dragonfire",
+      "vessel": "Sealed Revenant's Urn",
+      "rank": 1,
+      "normal_colors": "YBB",
+      "deep_colors": "GGR",
+      "normal": [
+        "R00156",
+        "R00797",
+        "R00823"
+      ],
+      "deep": [
+        "R00309",
+        "R01312",
+        "R02165"
+      ],
+      "score": {
+        "damage": 18.39,
+        "sustain": 22.52,
+        "utility": 6.0,
+        "penalties": -6.5,
+        "total": 40.41
+      }
+    },
     {
       "variant": "Dragonfire",
       "vessel": "Revenant's Chalice",
@@ -74,26 +98,26 @@
     },
     {
       "variant": "Dragonfire",
-      "vessel": "Sealed Revenant's Urn",
+      "vessel": "Giant's Cradle Grail",
       "rank": 1,
-      "normal_colors": "YBB",
-      "deep_colors": "GGR",
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
       "normal": [
-        "R00156",
         "R00797",
-        "R00823"
+        "R00823",
+        "R01612"
       ],
       "deep": [
-        "R00309",
-        "R01312",
-        "R02165"
+        "R00546",
+        "R00969",
+        "R01969"
       ],
       "score": {
-        "damage": 18.39,
-        "sustain": 16.83,
-        "utility": 6.0,
-        "penalties": -6.5,
-        "total": 34.73
+        "damage": 7.28,
+        "sustain": 29.05,
+        "utility": 4.0,
+        "penalties": -5.5,
+        "total": 34.83
       }
     },
     {
@@ -157,39 +181,15 @@
       ],
       "deep": [
         "R00546",
-        "R01969",
-        "R00475"
+        "R00969",
+        "R01288"
       ],
       "score": {
-        "damage": 9.75,
-        "sustain": 18.25,
-        "utility": 5.99,
-        "penalties": -1.0,
-        "total": 33.0
-      }
-    },
-    {
-      "variant": "Dragonfire",
-      "vessel": "Giant's Cradle Grail",
-      "rank": 1,
-      "normal_colors": "BBB",
-      "deep_colors": "BBB",
-      "normal": [
-        "R00797",
-        "R00823",
-        "R01612"
-      ],
-      "deep": [
-        "R00546",
-        "R01950",
-        "R01969"
-      ],
-      "score": {
-        "damage": 10.11,
-        "sustain": 22.25,
-        "utility": 4.0,
-        "penalties": -3.5,
-        "total": 32.86
+        "damage": 8.48,
+        "sustain": 29.05,
+        "utility": 0.0,
+        "penalties": -4.5,
+        "total": 33.03
       }
     },
     {
@@ -223,20 +223,20 @@
       "normal_colors": "RRG",
       "deep_colors": "RRG",
       "normal": [
+        "R01022",
         "R01238",
-        "R02060",
         "R00837"
       ],
       "deep": [
-        "R01184",
+        "R00851",
         "R02165",
         "R00454"
       ],
       "score": {
-        "damage": 11.96,
-        "sustain": 15.09,
-        "utility": 7.11,
-        "penalties": -5.0,
+        "damage": 10.98,
+        "sustain": 19.57,
+        "utility": 5.62,
+        "penalties": -7.0,
         "total": 29.17
       }
     },
@@ -290,6 +290,30 @@
     },
     {
       "variant": "O, Flame!",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R00813",
+        "R00873",
+        "R02060"
+      ],
+      "deep": [
+        "R01263",
+        "R01937",
+        "R02165"
+      ],
+      "score": {
+        "damage": 8.1,
+        "sustain": 26.42,
+        "utility": 6.5,
+        "penalties": -4.0,
+        "total": 37.02
+      }
+    },
+    {
+      "variant": "O, Flame!",
       "vessel": "Soot-Covered Revenant's Urn",
       "rank": 1,
       "normal_colors": "RYY",
@@ -334,30 +358,6 @@
         "utility": 6.0,
         "penalties": -5.0,
         "total": 35.32
-      }
-    },
-    {
-      "variant": "O, Flame!",
-      "vessel": "Scadutree Grail",
-      "rank": 1,
-      "normal_colors": "RRR",
-      "deep_colors": "RRR",
-      "normal": [
-        "R00873",
-        "R01041",
-        "R02060"
-      ],
-      "deep": [
-        "R01263",
-        "R01937",
-        "R02165"
-      ],
-      "score": {
-        "damage": 16.13,
-        "sustain": 16.74,
-        "utility": 6.0,
-        "penalties": -4.0,
-        "total": 34.87
       }
     },
     {

@@ -1,6 +1,6 @@
 # Ironeye: Initial Standard Attack Stack
 
-> Generated 2026-11-01 with `uv run scripts/ironeye.py --build isa --min-isa 4`; re-run 2026-11-28 on the new relic DB. New ISA relics R01937 and R02091 put the Sealed Ironeye's Urn on top at 40.0, 0.1 ahead of the Ironeye's Goblet, and give curse-free swaps; the copies table's 0- and 2-copy rows rise to 50.8 / 47.7. Character reference: [characters/ironeye.md](../characters/ironeye.md).
+> Generated 2026-11-01 with `uv run scripts/ironeye.py --build isa --min-isa 4`; re-run 2026-11-28 on the new relic DB. New ISA relics R01937 and R02091 put the Sealed Ironeye's Urn on top at 40.0, 0.1 ahead of the Ironeye's Goblet, and give curse-free swaps; the copies table's 0- and 2-copy rows rise to 50.8 / 47.7. Re-run 2026-11-28 with defensive stacking (damage negation, poise and max HP copies now multiply) and the data-tool sizes ([reference/stacking-data.md](../reference/stacking-data.md)): the 4-ISA loadouts are unchanged (they carry one copy of each defensive family at most), but the sustain-heavy low-ISA rows rise (0 copies 50.8 → 57.2) and at 5 copies the Sealed Urn now leads (31.4). Character reference: [characters/ironeye.md](../characters/ironeye.md).
 
 **Goal:** stack `Improved Initial Standard Attack` (ISA: "damage of first light attack in a chain +15%", wiki.gg) and play a tap-fire bow, so most of your arrows open a fresh chain. **ISA copies stack** (confirmed by you) and multiply like other attack buffs: 4 copies = ×1.75 on chain-opening arrows.
 
@@ -18,18 +18,18 @@ Best vessel at each ISA floor:
 
 | ISA floor | Vessel | Total | Damage | Sustain | Curses |
 |---|---|---|---|---|---|
-| none (0 ISA picked) | Forgotten Ironeye's Goblet | 50.8 | 29.9 | 21.9 | 6 |
-| 2 | Forgotten Ironeye's Goblet | 47.7 | 23.8 | 21.9 | 2 |
+| none (0 ISA picked) | Forgotten Ironeye's Goblet | 57.2 | 16.4 | 45.2 | 7 |
+| 2 | Forgotten Ironeye's Goblet | 50.7 | 24.6 | 26.5 | 4 |
 | 3 | Ironeye's Goblet | 44.1 | 22.2 | 17.9 | 1 |
 | **4** | **Sealed Ironeye's Urn** | **40.0** | **26.7** | **9.3** | **1** |
-| 5 | Ironeye's Goblet (Forgotten Goblet ties) | 30.9 | 23.6 | 8.3 | 1 |
+| 5 | Sealed Ironeye's Urn | 31.4 | 20.7 | 11.7 | 1 |
 | 6 | — | — | — | — | impossible: the mandatory +1 skill relic has no ISA |
 
-At 3 copies the Forgotten Goblet edges the Ironeye's Goblet 44.5 to 44.1, with 4 curses against 1. At 4 copies the Ironeye's Goblet and the Forgotten Goblet both score 39.9. The 0- and 2-copy Forgotten Goblet rows carry new R02075's `Taking Damage Causes Rot Buildup`; the 0-copy row also carries R02158's `Taking Damage Causes Poison Buildup` and `Reduced Dexterity and Faith`.
+At 3 copies the Forgotten Goblet edges the Ironeye's Goblet 44.5 to 44.1, with 4 curses against 1. At 4 copies the Ironeye's Goblet and the Forgotten Goblet both score 39.9; at 5 the two Goblets tie at 30.9, 0.5 behind the Sealed Urn (which adds R02067 Grand Luminous Scene: **Improved Initial Standard Attack**; Vigor +3; Mind +2, in place of R00156). The 0-copy row stacks three `Increased Maximum HP` copies (R00823, R01257, R00969) and two physical negation +2 copies (R01191, R00969), which now multiply; that's where its 45.2 sustain comes from, and why it carries 7 curses, including `All Resistances Down` and `Taking Damage Causes Frost Buildup`. The 2-copy row carries R01257's three curses plus R01171's.
 
-**Why the model doesn't stack ISA by itself:** one ISA copy is +15% on the ~45% of your damage that opens a chain, about +6.75% overall. `Physical Attack Up +3/+4` (+10.5/12%) covers every physical hit. None of your deep ISA relics also carries Physical Attack Up, so every ISA copy displaces a bigger physical buff. ISA catches up only if nearly every arrow opens a chain. At a 90% first-shot share (checked in the script before the 2026-11-01 update), the 4-ISA Goblet scored 45.8 against 47.0 for the best unconstrained loadout.
+**Why the model doesn't stack ISA by itself:** one ISA copy is +15% on the ~45% of your damage that opens a chain, about +6.75% overall. `Physical Attack Up +3/+4` (+10.5/12%) covers every physical hit. None of your deep ISA relics also carries Physical Attack Up, so every ISA copy displaces a bigger physical buff. ISA catches up only if nearly every arrow opens a chain. At a 90% first-shot share (checked in the script before the 2026-11-01 update, under the old highest-tier-only defense rule), the 4-ISA Goblet scored 45.8 against 47.0 for the best unconstrained loadout. Now that max HP and negation copies multiply, the unconstrained loadout leans on sustain instead, and the gap is wider.
 
-**4 copies on the Ironeye's Goblet matches the unconstrained loadout's damage** (29.9) with one curse; its only sustain is the thrusting-counter heal. The Sealed Urn trades 3.2 of that damage for flask healing and poise and comes out 0.1 ahead. Three copies plus R00823 is the balanced version (below).
+**4 copies on the Ironeye's Goblet has the most damage of any row** (29.9, against 16.4 for the unconstrained loadout) with one curse; its only sustain is the thrusting-counter heal. The Sealed Urn trades 3.2 of that damage for flask healing and poise and comes out 0.1 ahead. Three copies plus R00823 is the balanced version (below).
 
 ## Best: Sealed Ironeye's Urn (Normal G G Y / Deep B B R), 4 ISA
 

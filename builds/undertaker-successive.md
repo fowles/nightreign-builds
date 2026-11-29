@@ -1,6 +1,6 @@
 # Undertaker: Successive Attacks / Survivability
 
-> Run 2026-11-19 with `scripts/undertaker_successive.py --weapon hammer|dual`; re-run 2026-11-28 on the new relic DB. The best loadout is unchanged (76.5 now that the Necklace's scanner flag is gone); the starter Urn picks up the new rally +2 relic R01949, and the Chalice replaces the sold R00186 with R02003. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights, curse, Dormant Power and vessel tables at the top of the script. Every vessel with a normal Green or White slot was searched with **Glass Necklace (R01931) locked in**. The other two normal slots use the top 60 relics per slot, and the deep side keeps the best 1500 triples. Every loadout must carry rally.
+> Run 2026-11-19 with `scripts/undertaker_successive.py --weapon hammer|dual`; re-run 2026-11-28 on the new relic DB, then re-run again 2026-11-28 with defensive stacking (damage negation, poise and max HP copies now multiply), the data tool's effect sizes and the game's own vessel colors (`reference/vessels.json`). The Sealed Urn's normal row is **G G B** in the game's chalice table, so the old wiki.gg/Fextralife split is gone, and its best loadout changed: R01101 carries Night Invader in the second Green slot, and R00851's `Increased Maximum HP` (now stacking with R00823's) replaces R00224's `Physical Attack Up +4`. It scores 80.4 (was 76.5). The Chalice, Urn and Spirit Shelter loadouts are unchanged. `Attack power increased for each Night Invader defeated` is ×1.07 per kill, up to 4 stacks (`reference/stacking-data.md`); the config still scores the +20% anchor. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights, curse, Dormant Power and vessel tables at the top of the script. Every vessel with a normal Green or White slot was searched with **Glass Necklace (R01931) locked in**. The other two normal slots use the top 60 relics per slot, and the deep side keeps the best 1500 triples. Every loadout must carry rally.
 >
 > **Build as I read it:** Undertaker lives inside Trance (30% negation, hyperarmor) and keeps light-attack chains going. That keeps up Glass Necklace's `Successive Attacks Boost Attack Power`, the only copy you own. Trance tanks hits, and rally heals them back on the next chain. Loathsome Hex closes gaps and triggers the Art attack buff. The deep `Executing Art readies Character Skill` puts her straight back into Trance after Hex.
 >
@@ -29,40 +29,42 @@ Best loadout per vessel with the Glass Necklace locked in (single hammer). All c
 
 | Vessel | Total | Damage | Sustain | Utility | Penalties |
 |---|---|---|---|---|---|
-| Sealed Undertaker's Urn (wiki.gg colors G B B / Y R R) | **76.5** | 21.0 | 53.5 | 5.0 | −3.0 |
-| Sealed Undertaker's Urn (Fextralife colors G G B / Y R R) | 75.5 | 23.0 | 50.5 | 5.0 | −3.0 |
+| Sealed Undertaker's Urn (G G B / Y R R) | **80.4** | 19.7 | 59.2 | 5.0 | −3.5 |
 | Undertaker's Chalice | 74.7 | 44.8 | 29.3 | 11.5 | −11.0 |
 | Undertaker's Urn | 71.8 | 17.3 | 51.6 | 4.0 | −1.0 |
 | Spirit Shelter Grail | 67.9 | 17.3 | 41.2 | 10.0 | −0.5 |
 
-The other vessels have no normal Green or White slot, so the Necklace can't go in. **What the Necklace lock costs:** the best loadout without it is the Undertaker's Goblet at 77.8 (sustain 51.2). That is only 1.3 points more, so locking the Necklace is close to free.
+The other vessels have no normal Green or White slot, so the Necklace can't go in. **What the Necklace lock costs:** the best loadout without it is the Sealed Urn itself at 80.9 (sustain 66.9), with **R00891** Grand Tranquil Scene ([Undertaker] Activating Ultimate Art increases attack power; Improved Damage Negation at Low HP; Vigor +3) in the Necklace's slot. That is only 0.5 points more, so locking the Necklace is close to free.
 
 Utility (Art gauge, cooldowns), poise and flat curse penalties are still hand-weighted.
 
-## Best: Sealed Undertaker's Urn (Normal G B B / Deep Y R R)
+## Best: Sealed Undertaker's Urn (Normal G G B / Deep Y R R)
 
-**Score 76.5:** damage 21.0, sustain 53.5, utility 5.0, penalties −3.0. This is the highest sustain of any Necklace loadout.
+**Score 80.4:** damage 19.7, sustain 59.2, utility 5.0, penalties −3.5. This is the highest sustain of any Necklace loadout.
+
+**Why it changed:** the game's chalice table gives the Sealed Urn one Blue normal slot, not two, so R01299 (Blue Night Invader) and R00823 (Blue) no longer fit together. R01101 brings Night Invader in Green instead (Strength +2 in place of Vigor +2). With max HP copies now stacking, R00851's `Increased Maximum HP` multiplies with R00823's and beats R00224's `Physical Attack Up +4` (the old loadout, re-seated in G G B, scores 75.5).
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
+| Normal G | **R01101** Grand Tranquil Scene | Improved Frenzied Flame Incantations *(off-focus, 0)*; Attack power increased for each Night Invader defeated; Strength +2 |
 | Normal G | **R01931** Glass Necklace | [Undertaker] Activating Ultimate Art increases attack power; Successive Attacks Boost Attack Power; Ultimate Art Auto Charge +3 |
 | Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
-| Normal B | **R01299** Grand Drizzly Scene | [Raider] Duration of Ultimate Art extended *(wasted on Undertaker)*; Attack power increased for each Night Invader defeated; Vigor +2 |
 | Deep Y | **R01151** Deep Grand Luminous Scene | [Undertaker] Executing Art readies Character Skill; FP Restoration upon Hammer Attacks; Flask Also Heals Allies |
 | Deep R | **R00162** Deep Polished Burning Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Repeated Evasions Lower Damage Negation)*; Max HP increased for each great enemy defeated at a Great Church. |
-| Deep R | **R00224** Deep Polished Burning Scene | Physical Attack Up +4 *(curse: Reduced Damage Negation for Flask Usages)*; Improved Poison Resistance *(scored 0)* |
+| Deep R | **R00851** Deep Grand Burning Scene | [Revenant] Increased Max FP upon Ability Activation *(wasted on Undertaker)*; Increased Maximum HP *(curse: Near Death Reduces Max HP)*; Physical Attack Up +2 |
 
-- **Damage:** Night Invader (+20%) × Physical Attack Up +4 (+10.5%) × Art buff (~+7%) × Successive Attacks (~+6%) ≈ +50%.
-- **Sustain:** rally +2 (≈2 bars healed per fight), max HP +10% / Vigor +2 / Great Church max HP, continuous regen, low-HP team regen, an extra Trance after every Hex, and Flask Also Heals Allies.
-- **Curses: 2, both mild.** Repeated Evasions Lower Damage Negation: Trance replaces the roll with a dash, and she tanks more than she dodges. Reduced Damage Negation for Flask Usages: drink between enemy strings, not in them.
+- **Damage:** Night Invader (+20%) × Art buff (~+7%) × Successive Attacks (~+6%) × Physical Attack Up +2 (+6%), plus Strength +2 ≈ +49%.
+- **Sustain:** rally +2 (≈2 bars healed per fight), two `Increased Maximum HP` copies (R00823 and R00851, which now stack) plus Great Church max HP, continuous regen, low-HP team regen, an extra Trance after every Hex, and Flask Also Heals Allies.
+- **Curses: 2.** Repeated Evasions Lower Damage Negation is mild: Trance replaces the roll with a dash, and she tanks more than she dodges. **Near Death Reduces Max HP** is a real cost on a build that lets Trance soak hits and rallies back from low HP (scored −3): don't sit at low HP waiting for the next chain.
 - **Dormant Powers:** none.
-- **`unverified_effect` flags:** none. (The previous scan flagged R01931's `Successive Attacks Boost Attack Power`; the new scan reads it cleanly.)
+- **`unverified_effect` flags:** none.
 - **Rally:** R00162 (+2).
-- **Slot colors are disputed** for the Sealed Urn's normal row (wiki.gg G B B, Fextralife G G B). The deep side is the same either way. Under Fextralife's colors, swap **R01299 → R01101** Grand Tranquil Scene (Improved Frenzied Flame Incantations *(off-focus, 0)*; Attack power increased for each Night Invader defeated; Strength +2) into the second Green slot. That scores 75.5, and you lose Vigor +2 for Strength +2. Check the Relic Rites screen.
 - **Unlock:** 4 Sovereign Sigils.
-- **Near-ties (76.1):**
-  - swap R00224 for **R01349** Deep Grand Burning Scene (Acid Spraymist in possession at start of expedition *(0)*; Improved Lightning Damage Negation +1 *(curse: Reduced Rune Acquisition)*; Physical Attack Up +2). That trades damage for lightning negation and a flask-curse-free loadout.
-  - swap R00224 for **R00857** Deep Grand Burning Scene (Improved Flask HP Restoration; Improved Death Blight Resistance +1 *(0)*; Poise +3). Damage 14.4, sustain 57.2, and only 1 curse: the most defensive version.
+- **Near-ties:**
+  - 79.5: swap R01101 for **R00871** Grand Tranquil Scene (Changes compatible armament's skill to Flaming Strike at start of expedition *(0)*; Vigor +3; Character Skill Cooldown Reduction +3). Drops Night Invader for Vigor and Trance cooldown: damage 8.1, sustain 63.9, utility 11.0.
+  - 77.7: swap R01151 for **R00191** Deep Polished Luminous Scene ([Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies *(wasted)*; Increased Maximum HP *(curse: All Resistances Down)*). A third max HP copy, but you lose Hex → Trance and the team flask, and it adds `All Resistances Down` (3 curses).
+  - 77.3: swap R01101 for **R01557** Grand Tranquil Scene (Defeating enemies restores HP for allies but not for self; Strength +3; Character Skill Cooldown Reduction +2).
+  - **1 curse (75.0):** swap R00851 for **R00857** Deep Grand Burning Scene (Improved Flask HP Restoration; Improved Death Blight Resistance +1 *(0)*; Poise +3). Damage 16.4, sustain 54.1. Take it if `Near Death Reduces Max HP` bothers you in play.
 
 **Loop:** open with Hex to close the gap. That starts the +14% Art buff, and the deep relic hands you Trance at once. Inside Trance, chain light attacks without stopping: each hit ramps Successive Attacks, and hyperarmor and 30% negation carry you through the boss's string. Every hit you took gets paid back by rally +2 on the next chain. When Trance ends, back off and let the regen effects tick until it's back up (14 s). Auto Charge +3 keeps Hex coming, and Night Invader kills bank +20% for the rest of the run.
 
@@ -70,14 +72,14 @@ Utility (Art gauge, cooldowns), poise and flat curse penalties are still hand-we
 
 | Swap tested (Sealed Urn) | Score | Sustain |
 |---|---|---|
-| R00793 (chain-finisher) for R01299 (Night Invader) | 69.2 | 50.5 |
-| R00793 for R00823 (max HP + regen) | 67.9 | 38.0 |
+| **R00804** Grand Tranquil Scene ([Undertaker] Attack power increased by landing the final blow of a chain attack; Strength +2; Faith +2) for R01101 (Night Invader) | 76.9 | 59.2 |
+| **R00793** Grand Drizzly Scene ([Undertaker] Attack power increased by landing the final blow of a chain attack; Critical hits fill more of the Art gauge; Dexterity +1) for R00823 (max HP + regen) | 70.4 | 42.7 |
 
-If you'd rather feel the chain bonus, take the first swap: −7.3 points, almost all of it damage.
+If you'd rather feel the chain bonus, take the first swap: −3.5 points, all of it damage.
 
 ## Alternative: Undertaker's Urn (Normal B G G / Deep B G G), starter vessel, colors verified
 
-**Score 71.8:** damage 17.3, sustain 51.6, utility 4.0, penalties −1.0. Sustain is close to the Sealed Urn's, and the new R01949 brings rally +2. It gives up `Physical Attack Up` for physical negation.
+**Score 71.8:** damage 17.3, sustain 51.6, utility 4.0, penalties −1.0. Unchanged by the re-run. R01949 brings rally +2, and it gives up `Physical Attack Up` for physical negation.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -96,7 +98,7 @@ If you'd rather feel the chain bonus, take the first swap: −7.3 points, almost
   - 71.4: swap R01097 and R01060 for **R00545** Deep Polished Drizzly Scene (Opaline Hardtear in possession at start of expedition *(0)*; Physical Attack Up +4 *(curse: Reduced Damage Negation for Flask Usages)*) and **R01836** Deep Grand Tranquil Scene ([Undertaker] Executing Art readies Character Skill; Cerulean Hidden Tear in possession at start of expedition *(0)*; Improved Affinity Damage Negation). More damage (23.9), less sustain (46.5).
   - 71.3: swap R01060 for **R01421** Deep Grand Tranquil Scene (HP Restoration upon Hammer Attacks; Critical hits fill more of the Art gauge; Improved Sleep Resistance *(0)*). Only 1 curse.
 
-**Trade-offs:** about 6% less total damage than the Sealed Urn (×1.43 vs ×1.53). Use it until you have the Sigils.
+**Trade-offs:** about 4% less total damage than the Sealed Urn (×1.43 vs ×1.49) and 7.6 less sustain: the Sealed Urn's second max HP copy is what the starter Urn can't match. Use it until you have the Sigils.
 
 ## Weapon variants
 
@@ -104,16 +106,16 @@ Weapon-drop variants (twinblade, curved sword, fists) each have their own file. 
 
 | Weapon | Fit | Best result | Notes |
 |---|---|---|---|
-| **Single hammer** (Undertaker's Hammer, Marika's Hammer) | Best | Sealed Urn 76.5 | Meta pick. Light chains on hammers are what the chain tags were tuned for. |
-| **Dual hammers** (power-stanced) | Good, **same relics** | Sealed Urn 76.5 (identical loadout); Chalice 76.7 | Paired light chains hit more often, so Successive Attacks ramps faster. Two-Armaments stance-breaking and `3+ Hammers` gain value but still don't make the cut, so the Sealed Urn and Urn loadouts are unchanged. The Chalice rises to 76.7, the highest total here, but with 5 curses and 24 less sustain (damage-leaning, below). |
-| **Twinblade** | Workable | Sealed Urn 72.0 (sustain 53.5, 1 curse) | Hammer loadout with a Twinblades Dormant Power (R02144) in place of `Physical Attack Up +4`. See [undertaker-successive-twinblade.md](undertaker-successive-twinblade.md). |
-| **Curved sword**, Dex swap required | **Weakest** | Sealed Urn 63.9 (sustain 51.2, 1 curse) | The Dormant Power and the Dex swap together push out Night Invader and Hex → Trance. The Chalice (69.3) and Urn (68.3) score higher only with 5–6 curses. See [undertaker-successive-curved.md](undertaker-successive-curved.md). |
-| **Paired fists** (Caestus, Spiked Caestus, Katar, etc.) | Good | Sealed Urn 72.0 (sustain 53.5, 1 curse); Chalice 73.5 (4 curses) | Hammer loadout with a Fists Dormant Power in place of `Physical Attack Up +4`. See [undertaker-successive-fist.md](undertaker-successive-fist.md). |
+| **Single hammer** (Undertaker's Hammer, Marika's Hammer) | Best | Sealed Urn 80.4 | Meta pick. Light chains on hammers are what the chain tags were tuned for. |
+| **Dual hammers** (power-stanced) | Good, **same relics** | Sealed Urn 80.4 (identical loadout); Chalice 76.7 | Paired light chains hit more often, so Successive Attacks ramps faster. Two-Armaments stance-breaking and `3+ Hammers` gain value but still don't make the cut, so the Sealed Urn and Urn loadouts are unchanged. The Chalice rises to 76.7, with 5 curses and 30 less sustain (damage-leaning, below). |
+| **Twinblade** | Workable | Sealed Urn 71.0 (sustain 50.5, 1 curse) | Hammer loadout with a Twinblades Dormant Power (R02144) in place of R00851. The starter Urn scores 71.9, but with 4 curses. See [undertaker-successive-twinblade.md](undertaker-successive-twinblade.md). |
+| **Curved sword**, Dex swap required | **Weakest** | Sealed Urn 64.6 (sustain 39.3, 2 curses) | The Dormant Power and the Dex swap together push out R00823 and Hex → Trance. The Chalice (69.3) and Urn (68.3) score higher only with 5–6 curses. See [undertaker-successive-curved.md](undertaker-successive-curved.md). |
+| **Paired fists** (Caestus, Spiked Caestus, Katar, etc.) | Good | Sealed Urn 71.0 (sustain 50.5, 1 curse); Chalice 73.5 (4 curses) | Hammer loadout with a Fists Dormant Power (R00370) in place of R00851. See [undertaker-successive-fist.md](undertaker-successive-fist.md). |
 | Great hammers | Not scored | — | Too slow to keep Successive Attacks up. The character file flags them as off-kit **(unverified)**. |
 
 ### Damage-leaning option: Undertaker's Chalice (Normal G Y W / Deep B G Y), dual hammers
 
-**Score 76.7 with dual hammers (74.7 single):** damage 46.8, sustain 29.3, utility 11.5, penalties −11.0. It's now the highest total of any Undertaker loadout here, 0.2 above the Sealed Urn, and has about 42% more total damage (×2.17 vs ×1.53). But it has 24 points less sustain and 5 curses, so it isn't the survivability pick. It's here because it carries the chain-finisher tag and fits dual hammers best.
+**Score 76.7 with dual hammers (74.7 single):** damage 46.8, sustain 29.3, utility 11.5, penalties −11.0. Unchanged by the re-run, but now 3.7 below the Sealed Urn, which gained from stacking max HP. It has about 46% more total damage (×2.17 vs ×1.49), but 30 points less sustain and 5 curses, so it isn't the survivability pick. It's here because it carries the chain-finisher tag and fits dual hammers best.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -130,11 +132,11 @@ Weapon-drop variants (twinblade, curved sword, fists) each have their own file. 
 - **Near-ties (76.6):**
   - swap R00545 for **R01437** Deep Grand Drizzly Scene (Increased rune acquisition for self and allies *(0)*; Physical Attack Up +3 *(curse: Reduced Dexterity and Faith)*; Improved Death Blight Resistance *(0)*). Drops one of the two flask curses for a Dex/Faith cut, which costs some Faith scaling.
   - swap R02003 for **R02075** Deep Grand Tranquil Scene ([Scholar] Improved Endurance and Dexterity, Reduced Intelligence and Arcane *(wasted)*; Flask Also Heals Allies; Physical Attack Up +3 *(curse: Taking Damage Causes Rot Buildup)*). **Avoid it:** `Taking Damage Causes Rot Buildup` on a build that tanks hits on purpose.
-- Chalice normal colors are disputed: Fextralife says R Y Y, which has no slot for the Necklace. Check the game before you build it.
 
 ## Unknowns
 
 - **Post-1.03.2 size of `Successive Attacks Boost Attack Power`.** wiki.gg's +5/+6.5/+9% may be pre-nerf. It's in every loadout here because it's locked, so its size moves damage scores, not rankings.
 - Whether duplicate `[Undertaker]` chain-finisher or Art-buff copies stack. The model assumes they don't. If they do, the chain tag gains value.
 - Trance uptime gained from Hex → Trance and from cooldown reduction (Trance cooldown 14 s; reduction tier sizes unpublished).
-- Sealed Urn and Chalice normal-slot colors (see above).
+- Whether max HP copies really stack. The engine now follows the data tool's `SelfStacking = 1`, a community annotation with no source (`reference/stacking-data.md`). If they don't, R00851 is worth far less and the old R00224 loadout (75.5) is back near the top.
+- Night Invader's real size: ×1.07 per kill, up to 4 stacks (×1.31 at the cap). The config still scores the +20% anchor (about 3 kills).

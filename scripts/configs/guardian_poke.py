@@ -46,7 +46,7 @@ class Config(GuardianSustain):
         pct = self.pct
         table.update({
             ISA: pct([15], "initial"),  # wiki.gg; copies stack (confirmed by you). Game8 says ~12-13%
-            "Improved Guard Counters": pct([23, 25, 29], "guard_counter"),  # rescoped to the smaller share
+            "Improved Guard Counters": pct([18, 25, 29], "guard_counter"),  # rescoped to the smaller share
             "Guard counter is given a boost based on current HP": pct([18], "guard_counter"),  # guess
             "Improved Skill Attack Power": pct([15], "skill"),
             "Improved Critical Hits": pct([18, 23], "crit"),

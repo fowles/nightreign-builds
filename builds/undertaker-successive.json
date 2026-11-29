@@ -11,7 +11,7 @@
         "--weapon",
         "hammer"
       ],
-      "generated_at": "2026-11-28T23:43:29Z",
+      "generated_at": "2026-11-29T01:21:10Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "undertaker_successive",
@@ -28,7 +28,7 @@
         "--weapon",
         "dual"
       ],
-      "generated_at": "2026-11-28T23:44:40Z",
+      "generated_at": "2026-11-29T01:22:01Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "undertaker_successive",
@@ -44,30 +44,6 @@
       "variant": "hammer",
       "vessel": "Sealed Undertaker's Urn",
       "rank": 1,
-      "normal_colors": "GBB",
-      "deep_colors": "YRR",
-      "normal": [
-        "R01931",
-        "R00823",
-        "R01299"
-      ],
-      "deep": [
-        "R01151",
-        "R00162",
-        "R00224"
-      ],
-      "score": {
-        "damage": 20.97,
-        "sustain": 53.55,
-        "utility": 5.0,
-        "penalties": -3.0,
-        "total": 76.52
-      }
-    },
-    {
-      "variant": "hammer",
-      "vessel": "Sealed Undertaker's Urn (Fextralife colors)",
-      "rank": 1,
       "normal_colors": "GGB",
       "deep_colors": "YRR",
       "normal": [
@@ -78,14 +54,14 @@
       "deep": [
         "R01151",
         "R00162",
-        "R00224"
+        "R00851"
       ],
       "score": {
-        "damage": 22.97,
-        "sustain": 50.52,
+        "damage": 19.71,
+        "sustain": 59.17,
         "utility": 5.0,
-        "penalties": -3.0,
-        "total": 75.49
+        "penalties": -3.5,
+        "total": 80.38
       }
     },
     {
@@ -162,6 +138,30 @@
     },
     {
       "variant": "dual hammers",
+      "vessel": "Sealed Undertaker's Urn",
+      "rank": 1,
+      "normal_colors": "GGB",
+      "deep_colors": "YRR",
+      "normal": [
+        "R01101",
+        "R01931",
+        "R00823"
+      ],
+      "deep": [
+        "R01151",
+        "R00162",
+        "R00851"
+      ],
+      "score": {
+        "damage": 19.71,
+        "sustain": 59.17,
+        "utility": 5.0,
+        "penalties": -3.5,
+        "total": 80.38
+      }
+    },
+    {
+      "variant": "dual hammers",
       "vessel": "Undertaker's Chalice",
       "rank": 1,
       "normal_colors": "GYW",
@@ -182,54 +182,6 @@
         "utility": 11.5,
         "penalties": -10.97,
         "total": 76.71
-      }
-    },
-    {
-      "variant": "dual hammers",
-      "vessel": "Sealed Undertaker's Urn",
-      "rank": 1,
-      "normal_colors": "GBB",
-      "deep_colors": "YRR",
-      "normal": [
-        "R01931",
-        "R00823",
-        "R01299"
-      ],
-      "deep": [
-        "R01151",
-        "R00162",
-        "R00224"
-      ],
-      "score": {
-        "damage": 20.97,
-        "sustain": 53.55,
-        "utility": 5.0,
-        "penalties": -3.0,
-        "total": 76.52
-      }
-    },
-    {
-      "variant": "dual hammers",
-      "vessel": "Sealed Undertaker's Urn (Fextralife colors)",
-      "rank": 1,
-      "normal_colors": "GGB",
-      "deep_colors": "YRR",
-      "normal": [
-        "R01101",
-        "R01931",
-        "R00823"
-      ],
-      "deep": [
-        "R01151",
-        "R00162",
-        "R00224"
-      ],
-      "score": {
-        "damage": 22.97,
-        "sustain": 50.52,
-        "utility": 5.0,
-        "penalties": -3.0,
-        "total": 75.49
       }
     },
     {

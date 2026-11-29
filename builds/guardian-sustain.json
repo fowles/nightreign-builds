@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/guardian_sustain.py",
       "args": [],
-      "generated_at": "2026-11-28T23:55:48Z",
+      "generated_at": "2026-11-29T01:15:32Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "guardian_sustain",
@@ -29,16 +29,16 @@
         "R00823"
       ],
       "deep": [
-        "R00437",
-        "R01755",
-        "R00211"
+        "R00162",
+        "R00306",
+        "R01527"
       ],
       "score": {
-        "damage": 15.0,
-        "sustain": 74.92,
-        "utility": 21.0,
-        "penalties": -1.5,
-        "total": 109.42
+        "damage": 20.04,
+        "sustain": 83.68,
+        "utility": 20.0,
+        "penalties": -11.5,
+        "total": 112.22
       }
     },
     {
@@ -53,64 +53,16 @@
         "R01922"
       ],
       "deep": [
-        "R00437",
-        "R01755",
-        "R00211"
-      ],
-      "score": {
-        "damage": 16.5,
-        "sustain": 74.92,
-        "utility": 12.0,
-        "penalties": -1.5,
-        "total": 101.92
-      }
-    },
-    {
-      "variant": "default",
-      "vessel": "Guardian's Urn",
-      "rank": 1,
-      "normal_colors": "RYY",
-      "deep_colors": "RYY",
-      "normal": [
-        "R02066",
-        "R00151",
-        "R00156"
-      ],
-      "deep": [
         "R00162",
-        "R00211",
+        "R00306",
         "R01527"
       ],
       "score": {
-        "damage": 20.93,
-        "sustain": 64.95,
-        "utility": 20.0,
-        "penalties": -7.5,
-        "total": 98.38
-      }
-    },
-    {
-      "variant": "default",
-      "vessel": "Guardian's Goblet",
-      "rank": 1,
-      "normal_colors": "BBG",
-      "deep_colors": "BBG",
-      "normal": [
-        "R00823",
-        "R01922",
-        "R01101"
-      ],
-      "deep": [
-        "R00306",
-        "R01318",
-        "R00531"
-      ],
-      "score": {
-        "damage": 27.9,
-        "sustain": 67.55,
-        "utility": 9.0,
-        "penalties": -6.5,
-        "total": 97.96
+        "damage": 21.54,
+        "sustain": 83.68,
+        "utility": 11.0,
+        "penalties": -11.5,
+        "total": 104.72
       }
     },
     {
@@ -122,19 +74,91 @@
       "normal": [
         "R00156",
         "R01914",
-        "R01915"
+        "R00813"
       ],
       "deep": [
         "R00531",
         "R01257",
-        "R01755"
+        "R02040"
       ],
       "score": {
-        "damage": 20.21,
-        "sustain": 64.71,
-        "utility": 21.0,
-        "penalties": -8.5,
-        "total": 97.43
+        "damage": 25.48,
+        "sustain": 68.0,
+        "utility": 18.0,
+        "penalties": -11.5,
+        "total": 99.98
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Guardian's Urn",
+      "rank": 1,
+      "normal_colors": "RYY",
+      "deep_colors": "RYY",
+      "normal": [
+        "R00813",
+        "R00156",
+        "R00901"
+      ],
+      "deep": [
+        "R00162",
+        "R00211",
+        "R01527"
+      ],
+      "score": {
+        "damage": 8.0,
+        "sustain": 78.23,
+        "utility": 20.0,
+        "penalties": -7.5,
+        "total": 98.73
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Guardian's Goblet",
+      "rank": 1,
+      "normal_colors": "BBG",
+      "deep_colors": "BBG",
+      "normal": [
+        "R00823",
+        "R01922",
+        "R01284"
+      ],
+      "deep": [
+        "R00212",
+        "R01318",
+        "R01257"
+      ],
+      "score": {
+        "damage": 11.8,
+        "sustain": 92.1,
+        "utility": 9.0,
+        "penalties": -14.5,
+        "total": 98.4
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Decrepit Guardian's Goblet",
+      "rank": 1,
+      "normal_colors": "YGG",
+      "deep_colors": "YGG",
+      "normal": [
+        "R01255",
+        "R01101",
+        "R01182"
+      ],
+      "deep": [
+        "R01527",
+        "R00531",
+        "R01257"
+      ],
+      "score": {
+        "damage": 28.71,
+        "sustain": 65.13,
+        "utility": 20.0,
+        "penalties": -15.5,
+        "total": 98.34
       }
     },
     {
@@ -144,21 +168,21 @@
       "normal_colors": "RGG",
       "deep_colors": "RGG",
       "normal": [
-        "R01927",
+        "R00813",
         "R01101",
         "R01182"
       ],
       "deep": [
-        "R00162",
+        "R00437",
         "R01257",
-        "R01999"
+        "R01502"
       ],
       "score": {
         "damage": 22.26,
-        "sustain": 62.34,
-        "utility": 20.0,
-        "penalties": -8.5,
-        "total": 96.1
+        "sustain": 63.78,
+        "utility": 18.0,
+        "penalties": -7.0,
+        "total": 97.04
       }
     },
     {
@@ -187,54 +211,6 @@
     },
     {
       "variant": "default",
-      "vessel": "Decrepit Guardian's Goblet",
-      "rank": 1,
-      "normal_colors": "YGG",
-      "deep_colors": "YGG",
-      "normal": [
-        "R01914",
-        "R01101",
-        "R01182"
-      ],
-      "deep": [
-        "R01201",
-        "R00531",
-        "R01257"
-      ],
-      "score": {
-        "damage": 28.71,
-        "sustain": 60.08,
-        "utility": 18.0,
-        "penalties": -11.5,
-        "total": 95.29
-      }
-    },
-    {
-      "variant": "default",
-      "vessel": "Scadutree Grail",
-      "rank": 1,
-      "normal_colors": "RRR",
-      "deep_colors": "RRR",
-      "normal": [
-        "R01041",
-        "R02001",
-        "R02060"
-      ],
-      "deep": [
-        "R00437",
-        "R00851",
-        "R01176"
-      ],
-      "score": {
-        "damage": 21.98,
-        "sustain": 59.67,
-        "utility": 18.0,
-        "penalties": -4.5,
-        "total": 95.15
-      }
-    },
-    {
-      "variant": "default",
       "vessel": "Giant's Cradle Grail",
       "rank": 1,
       "normal_colors": "BBB",
@@ -255,6 +231,30 @@
         "utility": 12.0,
         "penalties": -9.0,
         "total": 94.71
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R00813",
+        "R01041",
+        "R02001"
+      ],
+      "deep": [
+        "R00437",
+        "R00851",
+        "R01176"
+      ],
+      "score": {
+        "damage": 21.09,
+        "sustain": 69.06,
+        "utility": 9.0,
+        "penalties": -4.5,
+        "total": 94.65
       }
     },
     {

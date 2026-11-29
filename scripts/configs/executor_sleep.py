@@ -153,7 +153,7 @@ class Config(Build):
     "Rot in Vicinity Causes Continuous HP Recovery": self.heal([0.2]),  # guess: ~1 enemy rot x (0.15% + 15)/s x 15 s
     "Continuous HP Recovery": self.heal([0.25]),  # guess
     "Slowly restore HP for self and nearby allies when HP is low": self.heal([0.25]),  # guess
-    "Increased Maximum HP": self.ehp([10]),  # guess
+    "Increased Maximum HP": self.ehp([10]),  # data tool
     "Max HP increased for each great enemy defeated at a Great Church.": self.ehp([2.5]),  # guess
     "Vigor": self.ehp([0, 2, 3.5, 5]),  # guess: % max HP per relic tier
     "Improved Flask HP Restoration": self.heal([0.1]),

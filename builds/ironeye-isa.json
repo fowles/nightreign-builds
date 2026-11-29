@@ -13,7 +13,7 @@
         "--min-isa",
         "4"
       ],
-      "generated_at": "2026-11-28T23:50:39Z",
+      "generated_at": "2026-11-29T01:14:19Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "ironeye",
@@ -200,7 +200,7 @@
       "vessel": "Decrepit Ironeye's Goblet",
       "rank": 1,
       "normal_colors": "BBG",
-      "deep_colors": "BGG",
+      "deep_colors": "BBG",
       "normal": [
         "R00842",
         "R01299",
@@ -208,15 +208,15 @@
       ],
       "deep": [
         "R01171",
-        "R00470",
+        "R02091",
         "R00568"
       ],
       "score": {
         "damage": 24.18,
-        "sustain": 10.61,
+        "sustain": 11.99,
         "utility": 2.0,
-        "penalties": -3.5,
-        "total": 33.29
+        "penalties": -3.0,
+        "total": 35.17
       }
     },
     {
