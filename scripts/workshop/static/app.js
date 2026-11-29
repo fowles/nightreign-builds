@@ -336,7 +336,6 @@ function effectHtml(e, ctx, slotLabelSelf) {
   }
   if (e.dormant) badges.push(`<span class="badge dormant" title="changes weapon drops">Dormant</span>`);
   if (ctx.unverified && ctx.unverified.includes(e.text)) badges.push(`<span class="badge unverified" title="scanner wasn't sure of this text">unverified</span>`);
-  if (e.family === RALLY) badges.push(`<span class="badge rally">rally</span>`);
   const dupes = (ctx.families && ctx.families.get(e.family) || []).filter((d) => !stacksWith(e, d, ctx.stacking)).map((d) => d.label);
   if (dupes.length) {
     badges.push(`<span class="badge dup" title="also on ${esc(dupes.join(", "))}">also ${esc(dupes.join(", "))}</span>`);

@@ -124,7 +124,6 @@ body.picking .slots { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr
 .badge { font-size: 10.5px; border-radius: 8px; padding: 0 6px; margin-left: 5px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .badge.dormant { color: var(--warn); border-color: #6b5226; }
 .badge.unverified { color: var(--warn); border-style: dashed; }
-.badge.rally { color: var(--ok); border-color: #2f5c40; }
 .badge.dup { color: #9aa7d6; border-color: #3c4568; }
 .relic.missing { color: var(--bad); }
 
