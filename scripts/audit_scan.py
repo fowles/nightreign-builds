@@ -17,7 +17,7 @@ HP/FP more often. A disagreement is still worth a look; this audit caught a drop
 
 Usage:
   uv run scripts/scan_relics.py VIDEO -o new.json --debug-dir crops/
-  uv run scripts/audit_scan.py new.json crops/ --video VIDEO [--prev mfk-relicdb.json]
+  uv run scripts/audit_scan.py new.json crops/ --video VIDEO [--lexicon reference/lexicon.json]
 """
 
 import argparse
@@ -54,17 +54,14 @@ def main():
     ap.add_argument("db", type=Path)
     ap.add_argument("crops", type=Path, help="scan_relics.py --debug-dir output")
     ap.add_argument("--video", type=Path, required=True, help="the scanned video (for its frame size)")
-    ap.add_argument("--prev", type=Path, default=Path("mfk-relicdb.json"))
-    ap.add_argument("--fixed", type=Path, default=Path(__file__).resolve().parent.parent
-                    / "reference" / "fixed-relics.json")
+    ap.add_argument("--lexicon", type=Path, default=sr.DEFAULT_LEXICON)
+    ap.add_argument("--fixed", type=Path, default=sr.DEFAULT_FIXED)
     args = ap.parse_args()
 
     cap = cv2.VideoCapture(str(args.video))
     shape = (int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)), int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)))
     cap.release()
-    vocab = sr.Vocab.from_db(json.loads(args.prev.read_text()) if args.prev.exists() else {})
-    if args.fixed.exists():
-        vocab.add_fixed(json.loads(args.fixed.read_text())["relics"])
+    vocab = sr.load_vocab(args.lexicon, args.fixed)
     relics = json.loads(args.db.read_text())["relics"]
 
     agree, unconfirmed, disagree = 0, [], []

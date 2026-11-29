@@ -11,10 +11,10 @@ shows the selected relic's name and effects (each curse in blue under its effect
      two identical relics sit side by side) and the detail panel (stable runs of frames),
   2. OCRs the sharpest frame of each relic with tesseract, one text row at a time: curses
      are told apart by their blue text, wrapped lines by the missing slot icon,
-  3. snaps each text to a vocabulary of names / effects / curses. The vocabulary is the
-     previous DB's texts, plus texts this scan reads identically on 3+ relics, plus texts
-     the previous DB had as unverified once this scan reads them the same way. Text that
-     matches nothing closely is kept as read and flagged (`unverified_effect:<text>`,
+  3. snaps each text to a fixed vocabulary: every effect and curse in the game
+     (reference/lexicon.json, see scripts/build_lexicon.py), the generic Scene names and
+     the fixed relics' names (reference/fixed-relics.json). Text that matches nothing
+     closely is kept as read and flagged (`unverified_effect:<text>`,
      `unverified_curse:`, `unverified_name:`, `unverified_color:`),
   4. writes a fresh DB in the mfk-relicdb.json schema, reusing the previous DB's relic_ids
      for relics with the same content (then near-same content, then same name at the same
@@ -74,7 +74,7 @@ RETRY_CONF = 85  # read a relic's other frames too if any line's confidence is b
 
 COLOR_WORDS = {"Burning": "Red", "Drizzly": "Blue", "Luminous": "Yellow", "Tranquil": "Green"}
 SIZE_WORDS = ("Delicate", "Polished", "Grand")
-# every generic relic name; unique (remembrance/boss) names come from the previous DB
+# every generic relic name; unique (remembrance/boss) names come from fixed-relics.json
 GENERIC_NAMES = {
     f"{deep}{size} {word} Scene"
     for deep in ("", "Deep ") for size in SIZE_WORDS for word in COLOR_WORDS
@@ -520,90 +520,37 @@ def tier(text):
 
 
 class Vocab:
-    def __init__(self, names, effects, curses, unconfirmed=(), name_attrs=None):
+    """The texts a reading may snap to. It is fixed for the whole scan: every effect and
+    curse in the game (reference/lexicon.json), the generic Scene names, and the names of
+    the fixed relics (reference/fixed-relics.json). Anything else is a misread or a text
+    newer than the lexicon, and is flagged."""
+
+    def __init__(self, names, effects, curses, name_attrs=None):
         self.names = sorted(names)
         # (color, kind) of each unique relic name; their icons show no gem color
         self.name_attrs = name_attrs or {}
         self.effects = sorted(effects)
         self.curses = sorted(curses)
-        # effect texts the previous scan was unsure of; trusted once this scan agrees
-        self.unconfirmed = sorted(set(unconfirmed) - set(effects))
-
-    def add_fixed(self, fixed):
-        """Add the fixed-relic reference: its texts are known-good vocabulary, and its color
-        and kind win for unique names (a previous DB may lack a relic, or have it wrong)."""
-        self.names = sorted({*self.names, *(r["name"] for r in fixed)})
-        texts = {e["text"] for r in fixed for e in r["effects"]}
-        self.effects = sorted({*self.effects, *texts})
-        self.unconfirmed = sorted(set(self.unconfirmed) - texts)
-        for r in fixed:
-            if r["name"] not in GENERIC_NAMES:
-                self.name_attrs[r["name"]] = (r["color"], r["kind"])
 
     @classmethod
-    def from_db(cls, db):
-        names, effects, curses = set(), set(), set()
-        flagged = set()
-        for r in db.get("relics", []):
-            x = r["relic"]
-            names.add(x["name"])
-            for f in x.get("flags", []):
-                if f.startswith("unverified_effect:"):
-                    flagged.add(f.split(":", 1)[1])
-            for e in x["effects"]:
-                effects.add(e["text"])
-                if e["curse"]:
-                    curses.add(e["curse"])
-        # an effect seen only under an unverified flag is not trusted as vocabulary
-        trusted = {e for e in effects if e not in flagged}
-        for r in db.get("relics", []):
-            x = r["relic"]
-            bad = {f.split(":", 1)[1] for f in x.get("flags", []) if ":" in f}
-            trusted |= {e["text"] for e in x["effects"] if e["text"] not in bad}
-        attrs = defaultdict(set)
-        for r in db.get("relics", []):
-            x = r["relic"]
-            attrs[x["name"]].add((x["color"], x["kind"]))
-        name_attrs = {n: next(iter(a)) for n, a in attrs.items() if len(a) == 1}
-        return cls(names | GENERIC_NAMES, trusted, curses, effects - trusted, name_attrs)
+    def from_lexicon(cls, lexicon, fixed):
+        """lexicon: reference/lexicon.json; fixed: the `relics` of reference/fixed-relics.json."""
+        name_attrs = {r["name"]: (r["color"], r["kind"]) for r in fixed
+                      if r["name"] not in GENERIC_NAMES}
+        return cls(GENERIC_NAMES | {r["name"] for r in fixed},
+                   {e["text"] for e in lexicon["effects"]}, lexicon["curses"], name_attrs)
 
     def words(self):
-        """Every word of every vocabulary text (cached until the vocabulary grows)."""
-        key = (len(self.names), len(self.effects), len(self.curses), len(self.unconfirmed))
-        if getattr(self, "_words_key", None) != key:
-            texts = (*self.names, *self.effects, *self.curses, *self.unconfirmed)
+        """Every word of every vocabulary text."""
+        if getattr(self, "_words", None) is None:
+            texts = (*self.names, *self.effects, *self.curses)
             self._words = frozenset(w for t in texts for w in t.split())
-            self._words_key = key
         return self._words
 
     def knows(self, raw, choices):
         """Does raw match a vocabulary entry closely enough to be snapped to it?"""
         text, _ = self.snap(raw, choices)
         return close_enough(raw, text, self.words())
-
-    def fits_pattern(self, raw, choices):
-        """Is raw an unseen text built like a known one? Only vocabulary words, and some
-        known text has the same opening and closing words around a short differing middle:
-        "HP Restoration upon Curved Sword Attacks" from "HP Restoration upon Bow Attacks",
-        "... with 3+ Great Spears Equipped" from "... with 3+ Spears Equipped"."""
-        rw = raw.split()
-        if len(rw) < 3 or not all(w in self.words() for w in rw):
-            return False
-        for t in choices:
-            tw = t.split()
-            p = 0
-            while p < min(len(rw), len(tw)) and rw[p] == tw[p]:
-                p += 1
-            q = 0
-            while q < min(len(rw), len(tw)) - p and rw[-1 - q] == tw[-1 - q]:
-                q += 1
-            if p >= 1 and q >= 1 and p + q >= 2 and len(rw) - p - q <= 3 and len(tw) - p - q <= 3:
-                return True
-        return False
-
-    def accepts(self, raw, choices):
-        """Known text, or an unseen text that fits a known pattern."""
-        return self.knows(raw, choices) or self.fits_pattern(raw, choices)
 
     @staticmethod
     def snap(raw, choices):
@@ -657,9 +604,6 @@ def group_lines(raw: RawRelic, vocab: "Vocab"):
       - a line that completes a known effect continues it,
       - otherwise the color decides.
     """
-    def known_effect(t):
-        return vocab.accepts(t, vocab.effects) or vocab.knows(t, vocab.unconfirmed)
-
     groups = []  # [effect_text, curse_text | None, first_line, icon_bgr]
     for ln in raw.lines:
         t = clean_ocr(ln.text)
@@ -674,7 +618,7 @@ def group_lines(raw: RawRelic, vocab: "Vocab"):
             is_curse = False
         elif vocab.knows(t, vocab.curses):
             is_curse = True
-        elif known_effect(f"{effect} {t}"):
+        elif vocab.knows(f"{effect} {t}", vocab.effects):
             is_curse = False
         else:
             is_curse = ln.blue
@@ -683,30 +627,6 @@ def group_lines(raw: RawRelic, vocab: "Vocab"):
         else:
             groups[-1][0] = f"{effect} {t}"
     return [tuple(g) for g in groups]
-
-
-def learn_vocab(raws, vocab: Vocab, min_count=3):
-    """Add texts this scan read identically >= min_count times and that match nothing known.
-
-    The game font is clean, so a string tesseract produces the same way on several relics is
-    almost surely the real text (e.g. effects the previous DB only had as unverified).
-    """
-    names, effects, curses = defaultdict(int), defaultdict(int), defaultdict(int)
-    for raw in raws:
-        names[clean_ocr(raw.name)] += 1
-        for e, c, _, _ in group_lines(raw, vocab):
-            effects[e] += 1
-            if c:
-                curses[c] += 1
-    learned = {}
-    for attr, counts in (("names", names), ("effects", effects), ("curses", curses)):
-        known = getattr(vocab, attr)
-        new = [t for t, n in counts.items()
-               if n >= min_count and len(t) >= 4 and not vocab.knows(t, known)
-               and (attr != "names" or re.fullmatch(r"(?:[A-Z][a-z']+ ?){2,}", t))]
-        setattr(vocab, attr, sorted(set(known) | set(new)))
-        learned[attr] = new
-    return learned
 
 
 def hp_fp_from_icon(text, icon_bgr, vocab, flags):
@@ -721,7 +641,7 @@ def hp_fp_from_icon(text, icon_bgr, vocab, flags):
     if word == want:
         return text
     other = want + text[2:]
-    if vocab.accepts(other, vocab.effects):
+    if vocab.knows(other, vocab.effects):
         return other
     flags.append(f"unverified_effect:{text} (icon says {want})")
     return text
@@ -749,25 +669,15 @@ def build_relic(raw: RawRelic, vocab: Vocab):
         text, score = vocab.snap(raw_text, choices)
         if close_enough(raw_text, text, vocab.words()):
             return text, max(score, SNAP_OK)
-        if flag != "unverified_name" and vocab.fits_pattern(raw_text, choices):
-            choices.append(raw_text)  # a new text read cleanly; later reads snap to it
-            return raw_text, SNAP_OK
         flags.append(f"{flag}:{raw_text}")
         return raw_text, score
 
     name, nscore = resolve(clean_ocr(raw.name), vocab.names, "unverified_name")
     effects, scores = [], []
     for raw_eff, raw_c, head, icon_bgr in group_lines(raw, vocab):
-        if head != raw_eff and not vocab.accepts(raw_eff, vocab.effects):
+        if head != raw_eff and not vocab.knows(raw_eff, vocab.effects):
             raw_eff = complete_wrapped(head, raw_eff, vocab) or raw_eff
         raw_eff = hp_fp_from_icon(raw_eff, icon_bgr, vocab, flags)
-        if not vocab.knows(raw_eff, vocab.effects):
-            # two independent readers (previous scan + tesseract) agreeing settles it
-            other, _ = vocab.snap(raw_eff, vocab.unconfirmed)
-            if (Levenshtein.distance(raw_eff, other) <= 1
-                    and close_enough(raw_eff, other, vocab.words())):
-                raw_eff = other
-                vocab.effects = sorted({*vocab.effects, other})
         text, s = resolve(raw_eff, vocab.effects, "unverified_effect")
         curse = None
         if raw_c:
@@ -794,6 +704,21 @@ def build_relic(raw: RawRelic, vocab: Vocab):
         "confidence": round(min([nscore, *scores]) / 100, 2),
         "flags": flags,
     }
+
+
+DEFAULT_LEXICON = Path(__file__).resolve().parent.parent / "reference" / "lexicon.json"
+DEFAULT_FIXED = Path(__file__).resolve().parent.parent / "reference" / "fixed-relics.json"
+
+
+def load_vocab(lexicon_path: Path, fixed_path: Path) -> Vocab:
+    """The scan vocabulary from the lexicon and the fixed-relic reference files."""
+    if not lexicon_path.exists():
+        sys.exit(f"{lexicon_path} not found: run uv run scripts/build_lexicon.py")
+    vocab = Vocab.from_lexicon(json.loads(lexicon_path.read_text()),
+                               json.loads(fixed_path.read_text())["relics"])
+    print(f"vocab: {len(vocab.names)} names, {len(vocab.effects)} effects, "
+          f"{len(vocab.curses)} curses from {lexicon_path} and {fixed_path}", file=sys.stderr)
+    return vocab
 
 
 _WORKER_VOCAB = None
@@ -931,10 +856,12 @@ def main():
     ap.add_argument("video", type=Path)
     ap.add_argument("-o", "--out", type=Path, required=True)
     ap.add_argument("--prev", type=Path, default=Path("mfk-relicdb.json"),
-                    help="previous DB: vocabulary + relic_ids to reuse (default: %(default)s)")
-    ap.add_argument("--fixed", type=Path, default=Path(__file__).resolve().parent.parent
-                    / "reference" / "fixed-relics.json",
-                    help="fixed-relic reference, used as vocabulary (default: %(default)s)")
+                    help="previous DB: relic_ids to reuse, and its text for garbled readings "
+                         "of relics it has (default: %(default)s)")
+    ap.add_argument("--lexicon", type=Path, default=DEFAULT_LEXICON,
+                    help="every effect and curse text in the game (default: %(default)s)")
+    ap.add_argument("--fixed", type=Path, default=DEFAULT_FIXED,
+                    help="fixed-relic reference: unique relic names (default: %(default)s)")
     ap.add_argument("--same-video", action="store_true",
                     help="--prev was scanned from this same video: also match misread relics "
                          "to it by timestamp")
@@ -946,11 +873,7 @@ def main():
     args = ap.parse_args()
 
     prev_db = json.loads(args.prev.read_text()) if args.prev and args.prev.exists() else {}
-    vocab = Vocab.from_db(prev_db)
-    if args.fixed and args.fixed.exists():
-        vocab.add_fixed(json.loads(args.fixed.read_text())["relics"])
-    print(f"vocab: {len(vocab.names)} names, {len(vocab.effects)} effects, "
-          f"{len(vocab.curses)} curses from {args.prev} and {args.fixed}", file=sys.stderr)
+    vocab = load_vocab(args.lexicon, args.fixed)
 
     cap, fps, shape = open_video(args.video)
     if args.debug_dir:
@@ -979,10 +902,6 @@ def main():
         collect(wait(pending)[0])
     print(f"relics (cursor steps): {len(segs)} at {fps:.2f} fps", file=sys.stderr)
     readings = [readings[k] for k in range(len(segs))]
-    learned = learn_vocab([raws[0] for raws, _ in readings], vocab)
-    for attr, texts in learned.items():
-        for t in texts:
-            print(f"learned {attr[:-1]}: {t}", file=sys.stderr)
 
     relics = []
     for sg, (raws, alts) in zip(segs, readings):
