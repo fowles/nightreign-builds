@@ -29,7 +29,7 @@ Best 3 Sleep + 1 ARD loadout per vessel (`--min-engine 4 --min-sleep 3`):
 | Executor's Chalice | 78.5 | 4.8 | 82.8 | 0.0 | −9.0 |
 | Spirit Shelter Grail | 62.6 | 19.8 | 54.7 | 6.0 | −17.9 |
 
-For comparison, the best 4-engine loadout with any mix (`--min-sleep 1`) is 2 Sleep + 2 ARD on every vessel:
+For comparison, the best 4-engine loadout with any mix (`uv run scripts/executor_sleep.py --min-sleep 1`; not in the build file, so the workshop doesn't list it) is 2 Sleep + 2 ARD on every vessel:
 
 | Vessel | 2 Sleep + 2 ARD | 3 Sleep + 1 ARD | Gap |
 |---|---|---|---|
