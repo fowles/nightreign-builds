@@ -51,20 +51,6 @@ class Config(Build):
     }
     search_defaults = {"per_slot": 60, "keep": 1500}
     curse_maxhp = {"Reduced Vigor and Arcane": -5}  # guess: mirrors Vigor +3
-    vessels = {
-        "Undertaker's Urn": ("BGG", "BGG"),
-        "Undertaker's Goblet": ("RYY", "RYY"),
-        "Undertaker's Chalice": ("GYW", "BGY"),
-        "Soot-Covered Undertaker's Urn": ("RRB", "RRB"),
-        "Sealed Undertaker's Urn": ("GBB", "YRR"),  # normal colors unverified (wiki.gg)
-        "Sealed Undertaker's Urn (Fextralife colors)": ("GGB", "YRR"),
-        "Decrepit Undertaker's Goblet": ("RBB", "RBB"),  # normal colors unverified
-        "Forgotten Undertaker's Goblet": ("YYR", "BYW"),  # unverified
-        "Sacred Erdtree Grail": ("YYY", "YYY"),
-        "Spirit Shelter Grail": ("GGG", "GGG"),
-        "Giant's Cradle Grail": ("BBB", "BBB"),
-        "Scadutree Grail": ("RRR", "RRR"),
-    }
 
     def configure(self):
         w = self.w = WEAPONS[self.params["weapon"]]

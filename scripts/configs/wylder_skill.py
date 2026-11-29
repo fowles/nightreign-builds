@@ -65,19 +65,6 @@ class Config(Build):
         "Continuous HP Loss": -4,
     }
     curse_maxhp = RaiderCharged.curse_maxhp
-    vessels = {
-        "Wylder's Urn": ("RRB", "RRB"),
-        "Wylder's Goblet": ("YGG", "YGG"),
-        "Wylder's Chalice": ("RYW", "RBG"),
-        "Soot-Covered Wylder's Urn": ("BBY", "BBY"),
-        "Sealed Wylder's Urn": ("BRR", "GYY"),
-        "Decrepit Wylder's Goblet": ("BGY", "BGY"),
-        "Forgotten Wylder's Goblet": ("GGY", "RGW"),
-        "Sacred Erdtree Grail": ("YYY", "YYY"),
-        "Spirit Shelter Grail": ("GGG", "GGG"),
-        "Giant's Cradle Grail": ("BBB", "BBB"),
-        "Scadutree Grail": ("RRR", "RRR"),
-    }
 
     def configure(self):
         # Share of this build's total damage each scope covers (CLAUDE.md "Coverage"). All guesses.

@@ -28,7 +28,7 @@ This project is for designing **Elden Ring Nightreign** relic loadouts for **Dee
   - `uv run scripts/regen_builds.py [NAME ...]` re-runs every writeup's runs (listed in its `RUNS` table) and rewrites the build files. Run it after the relic DB changes, and add a new build to `RUNS`.
   - Builds saved from the workshop go to `builds/saved/<name>.json` in the same format.
 - **Python: always use `uv run`.** `pyproject.toml` makes the repo a uv project (stdlib-only, no package); the scanner scripts carry their own PEP 723 dependencies. Run scripts as `uv run scripts/<name>.py`, tests as `uv run -m unittest`, ad-hoc code as `uv run python -I -c ...`. Never call `python`/`python3` directly.
-- **Scoring engine:** every build scores through `scripts/scoring/` (relic parse, effect model, slice damage, eHP sustain, curse and Dormant Power penalties, the ailment model, search, CLI). Each build is a config in `scripts/configs/<name>.py`: a `Config(scoring.Build)` with its tables (coverage, weights per category, stacking, curse penalties, Dormant Powers, vessels) and hooks only where tables can't express the logic (`hook_effects`, `curse_penalty_for`, `dormant_penalty`, `requirements`, `search_opts`). `scripts/<name>.py` is a thin wrapper (`run("<name>")`), so writeup commands keep working. Params become flags (`min_isa` -> `--min-isa`). `uv run -m unittest tests.test_scoring` re-scores every build-file loadout against its stored split (golden test); `uv run scripts/compare_builds.py builds <dir>` compares a regen against the committed files.
+- **Scoring engine:** every build scores through `scripts/scoring/` (relic parse, effect model, slice damage, eHP sustain, curse and Dormant Power penalties, the ailment model, search, CLI). Each build is a config in `scripts/configs/<name>.py`: a `Config(scoring.Build)` with its tables (coverage, weights per category, stacking, curse penalties, Dormant Powers) and hooks only where tables can't express the logic (`hook_effects`, `curse_penalty_for`, `dormant_penalty`, `requirements`, `search_opts`). `scripts/<name>.py` is a thin wrapper (`run("<name>")`), so writeup commands keep working. Params become flags (`min_isa` -> `--min-isa`). `uv run -m unittest tests.test_scoring` re-scores every build-file loadout against its stored split (golden test); `uv run scripts/compare_builds.py builds <dir>` compares a regen against the committed files.
 - **Workshop server:** `uv run scripts/serve.py` (http://127.0.0.1:8765) browses build files and writeups, swaps relics with filtered search, live-scores the loadout with its build's config (score change per candidate, broken requirements), and saves loadouts. Code in `scripts/workshop/`; tests: `uv run -m unittest discover -s tests`.
 
 ## Core game rules
@@ -87,11 +87,11 @@ Weight = **focus × size × coverage × uptime × availability**, scored at **0.
    - Don't stack the same curse twice (e.g., two `All Resistances Down`) without saying so.
    - Count total curses in a loadout and report it.
 4. **Optimize all six slots together, not normal and deep separately.** Effects duplicate across the two sets.
-5. **State assumptions and unknowns plainly.** If something is unverified (game mechanics, vessel slot colors, scanner flags), say so instead of guessing.
+5. **State assumptions and unknowns plainly.** If something is unverified (game mechanics, scanner flags), say so instead of guessing.
 
 ## Vessels
 
-Each character file lists that Nightfarer's vessels with slot colors. Colors come from eldenring.wiki.gg (`Nightreign:Vessels`), cross-checked with Fextralife; rows marked **(unverified)** disagree between sources. Verify against the in-game Relic Rites screen if something looks off.
+`reference/vessels.json` holds every vessel's slot colors, from the game's own tables: `uv run scripts/build_vessels.py` builds it from `Data/chalicedata.json` in nightreign-data-tools, at the commit `build_lexicon.py` pins (`--check` exits 1 if it's stale). The scoring engine (`Build.vessels`, from the config's `nightfarer`) and the workshop read it; configs don't list vessels. The export's names are partly missing or wrong, so the script names vessels from their id order. The four grails aren't in the export; their colors are from wiki.gg. Each character file shows the same colors, plus unlock notes from wiki.gg and Fextralife.
 
 Grails usable by every Nightfarer:
 

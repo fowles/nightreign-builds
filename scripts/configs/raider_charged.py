@@ -77,21 +77,6 @@ class Config(Build):
         "Reduced Vigor and Arcane": -5,  # guess: mirrors the Vigor +3 relic (+5% max HP)
     }
 
-    # name -> (normal colors, deep colors); "W" = any
-    vessels = {
-        "Raider's Urn": ("RGG", "RGG"),
-        "Raider's Goblet": ("RBY", "RBY"),
-        "Raider's Chalice": ("RRW", "RYY"),
-        "Soot-Covered Raider's Urn": ("BBG", "BBG"),
-        "Sealed Raider's Urn": ("GGR", "YBB"),
-        "Decrepit Raider's Goblet": ("YYG", "YYG"),
-        "Forgotten Raider's Goblet": ("YBR", "RGW"),
-        "Sacred Erdtree Grail": ("YYY", "YYY"),
-        "Spirit Shelter Grail": ("GGG", "GGG"),
-        "Giant's Cradle Grail": ("BBB", "BBB"),
-        "Scadutree Grail": ("RRR", "RRR"),
-    }
-
     def make_categories(self):
         # category -> family -> tier weights. Stamina effects (incl. Endurance and the
         # stamina half of the [Raider] buff) are deliberately unweighted.

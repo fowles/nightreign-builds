@@ -1,28 +1,23 @@
 """Load the relic inventory, vessels, markdown builds and saved builds.
 
 Everything is read from the repo on each call that needs it, so edits to the
-DB, character files or build files show up without restarting the server.
+DB, vessels or build files show up without restarting the server.
 """
 import json
 import re
 from pathlib import Path
 
+from scoring import vessels as scoring_vessels
+
 ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / "mfk-relicdb.json"
 BUILDS = ROOT / "builds"
 SAVED = BUILDS / "saved"
-CHARACTERS = ROOT / "characters"
 
 NIGHTFARERS = [
     "Wylder", "Guardian", "Ironeye", "Duchess", "Raider",
     "Revenant", "Recluse", "Executor", "Scholar", "Undertaker",
 ]
-GRAILS = {
-    "Sacred Erdtree Grail": ("YYY", "YYY"),
-    "Spirit Shelter Grail": ("GGG", "GGG"),
-    "Giant's Cradle Grail": ("BBB", "BBB"),
-    "Scadutree Grail": ("RRR", "RRR"),
-}
 COLORS = set("RGBYW")
 TIER_RE = re.compile(r"^(.*?) \+(\d+)$")
 DORMANT_RE = re.compile(r"^Dormant Power Helps Discover (.+)$")
@@ -73,44 +68,10 @@ def load_relics():
 
 # ---------------------------------------------------------------- vessels
 
-def _colors(cell):
-    """'B Y W **(unverified)**' -> ('BYW', True); None if the cell isn't three slot colors."""
-    unverified = "unverified" in cell
-    letters = re.sub(r"\*\*.*?\*\*", "", cell).split()
-    if len(letters) != 3 or not all(c in COLORS for c in letters):
-        return None, unverified
-    return "".join(letters), unverified
-
-
 def load_vessels(nightfarer):
-    """Vessels for one Nightfarer from its character file, plus the four grails."""
-    out = []
-    path = CHARACTERS / f"{nightfarer.lower()}.md"
-    if path.exists():
-        section = False
-        for line in path.read_text().splitlines():
-            if line.startswith("## "):
-                section = line.strip() == "## Vessels"
-                continue
-            if not section or not line.startswith("|"):
-                continue
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) < 3 or "Grail" in cells[0]:
-                continue
-            normal, nu = _colors(cells[1])
-            deep, du = _colors(cells[2])
-            if not normal or not deep:
-                continue
-            name = re.sub(r"\s*\(Forsaken Hollows\)", "", cells[0]).strip()
-            out.append({"name": name, "normal": normal, "deep": deep, "unverified": nu or du})
-    for name, (normal, deep) in GRAILS.items():
-        out.append({"name": name, "normal": normal, "deep": deep, "unverified": False})
-    return out
-
-
-
-def list_grails():
-    return [{"name": n, "normal": a, "deep": b, "unverified": False} for n, (a, b) in GRAILS.items()]
+    """Vessels for one Nightfarer, plus the four grails (reference/vessels.json)."""
+    return [{"name": n, "normal": a, "deep": b}
+            for n, (a, b) in scoring_vessels.load_vessels(nightfarer).items()]
 
 
 # ---------------------------------------------------------------- build files

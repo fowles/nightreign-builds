@@ -414,7 +414,7 @@ function renderEditor(vessels) {
   const st = S.cur;
   const dirty = isDirty(st);
   const vesselOpts = vessels
-    .map((v) => `<option value="${esc(v.name)}"${v.name === st.vessel ? " selected" : ""}>${esc(v.name)} — ${v.normal.split("").join(" ")} / ${v.deep.split("").join(" ")}${v.unverified ? " (unverified colors)" : ""}</option>`)
+    .map((v) => `<option value="${esc(v.name)}"${v.name === st.vessel ? " selected" : ""}>${esc(v.name)} — ${v.normal.split("").join(" ")} / ${v.deep.split("").join(" ")}</option>`)
     .join("");
   const knownVessel = vessels.some((v) => v.name === st.vessel);
   const scorers = S.scorers.get(st.nightfarer) || [];

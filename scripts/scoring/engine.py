@@ -8,6 +8,7 @@ so any number of builds (and variants) can score side by side.
 from .damage import coverage_slices, damage_points
 from .model import CATEGORIES, POINTS_PER_PCT, RALLY, Pct
 from .sustain import sustain_points
+from .vessels import load_vessels
 
 DISQUALIFY = -1000
 
@@ -54,8 +55,12 @@ class Build:
     dup_curse_exempt = frozenset()
     curse_maxhp = {}  # curse -> max-HP % applied inside the eHP product
     unverified_penalty = -0.5
-    vessels = {}  # name -> (normal colors, deep colors); "W" = any
     rally = RALLY
+
+    @property
+    def vessels(self):
+        """{name: (normal colors, deep colors)}, "W" = any: the Nightfarer's vessels and the grails."""
+        return load_vessels(self.nightfarer)
 
     def __init__(self, **params):
         unknown = set(params) - set(self.PARAMS)

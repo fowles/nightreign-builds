@@ -132,23 +132,6 @@ class Config(Build):
     }
     curse_maxhp = {"Reduced Vigor and Arcane": -5}  # guess: mirrors Vigor +3
 
-    # name -> (normal colors, deep colors); "W" = any. characters/ironeye.md
-    vessels = {
-        "Ironeye's Urn": ("YGG", "YGG"),
-        "Ironeye's Goblet": ("RBY", "RBY"),
-        "Ironeye's Chalice": ("RGW", "RRG"),
-        "Soot-Covered Ironeye's Urn": ("BYY", "BYY"),  # unverified
-        "Sealed Ironeye's Urn": ("GGY", "BBR"),
-        "Decrepit Ironeye's Goblet": ("BBG", "BGG"),  # deep unverified
-        "Forgotten Ironeye's Goblet": ("YBR", "YGW"),
-        "Sacred Erdtree Grail": ("YYY", "YYY"),
-        "Spirit Shelter Grail": ("GGG", "GGG"),
-        "Giant's Cradle Grail": ("BBB", "BBB"),
-        "Scadutree Grail": ("RRR", "RRR"),
-    }
-
-
-
     def make_categories(self):
         """category -> family -> tier weights, for one build.
 
@@ -220,8 +203,6 @@ class Config(Build):
             "Increased rune acquisition for self and allies": [0.5],
         }
         return {"damage": damage, "sustain": sustain, "utility": utility}
-
-
 
     # ---------------------------------------------------------- engine hooks
 

@@ -115,35 +115,6 @@ class Config(Build):
 
     curse_maxhp = {"Reduced Vigor and Arcane": -5}  # guess: mirrors Vigor +3
 
-    # name -> (normal colors, deep colors); "W" = any. characters/executor.md
-    VESSELS = {
-        "Executor's Urn": ("RYY", "RYY"),
-        "Executor's Goblet": ("RBG", "RBG"),
-        "Executor's Chalice": ("BYW", "YYG"),
-        "Soot-Covered Executor's Urn": ("RRB", "RRB"),
-        "Sealed Executor's Urn": ("YYR", "GGB"),
-        "Decrepit Executor's Goblet": ("RRY", "RRY"),  # unverified, single source
-        "Forgotten Executor's Goblet": ("GBR", "YGW"),  # verified in game
-        "Sacred Erdtree Grail": ("YYY", "YYY"),
-        "Spirit Shelter Grail": ("GGG", "GGG"),
-        "Giant's Cradle Grail": ("BBB", "BBB"),
-        "Scadutree Grail": ("RRR", "RRR"),
-    }
-
-    vessels = {
-        "Executor's Urn": ("RYY", "RYY"),
-        "Executor's Goblet": ("RBG", "RBG"),
-        "Executor's Chalice": ("BYW", "YYG"),
-        "Soot-Covered Executor's Urn": ("RRB", "RRB"),
-        "Sealed Executor's Urn": ("YYR", "GGB"),
-        "Decrepit Executor's Goblet": ("RRY", "RRY"),  # unverified, single source
-        "Forgotten Executor's Goblet": ("GBR", "YGW"),  # verified in game
-        "Sacred Erdtree Grail": ("YYY", "YYY"),
-        "Spirit Shelter Grail": ("GGG", "GGG"),
-        "Giant's Cradle Grail": ("BBB", "BBB"),
-        "Scadutree Grail": ("RRR", "RRR"),
-    }
-
     def make_categories(self):
         # Engine families are scored per loadout in hook_effects(), not through the tables.
         tables = {"damage": self.damage_table(), "sustain": self.sustain_table(), "utility": self.utility_table()}

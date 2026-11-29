@@ -72,13 +72,15 @@ class VesselTest(unittest.TestCase):
     def test_character_vessels_and_grails(self):
         vs = {v["name"]: v for v in data.load_vessels("Duchess")}
         self.assertEqual((vs["Duchess' Chalice"]["normal"], vs["Duchess' Chalice"]["deep"]), ("BYW", "RBY"))
-        self.assertIn("Forgotten Duchess' Goblet", vs)  # "(Forsaken Hollows)" stripped
+        self.assertIn("Forgotten Duchess' Goblet", vs)
         self.assertEqual(vs["Scadutree Grail"]["normal"], "RRR")
+        self.assertEqual(len(vs), 11)
+        self.assertNotIn("Guardian's Urn", vs)
 
-    def test_unverified_colors_flagged(self):
-        vs = {v["name"]: v for v in data.load_vessels("Executor")}
-        self.assertTrue(vs["Decrepit Executor's Goblet"]["unverified"])
-        self.assertFalse(vs["Executor's Chalice"]["unverified"])
+    def test_vessels_match_game_data(self):
+        # Colors the game data settled where wiki.gg and Fextralife disagreed.
+        vs = {v["name"]: (v["normal"], v["deep"]) for v in data.load_vessels("Undertaker")}
+        self.assertEqual(vs["Sealed Undertaker's Urn"], ("GGB", "YRR"))
 
 
 LOADOUT = {"vessel": "Raider's Urn", "normal_colors": "RGG", "deep_colors": "RGG",

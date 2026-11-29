@@ -1,0 +1,603 @@
+{
+ "version": 1,
+ "source": {
+  "repo": "https://github.com/ParaphrazeTutorials/nightreign-data-tools",
+  "commit": "dafcb2de9837b58cef64960b672d21e3841b0abe",
+  "path": "Data/chalicedata.json",
+  "game_files_date": "2025-12-29"
+ },
+ "vessels": [
+  {
+   "name": "Wylder's Urn",
+   "nightfarer": "Wylder",
+   "chalice_id": 1000,
+   "normal": "RRB",
+   "deep": "RRB",
+   "source": "game"
+  },
+  {
+   "name": "Wylder's Goblet",
+   "nightfarer": "Wylder",
+   "chalice_id": 1001,
+   "normal": "YGG",
+   "deep": "YGG",
+   "source": "game"
+  },
+  {
+   "name": "Wylder's Chalice",
+   "nightfarer": "Wylder",
+   "chalice_id": 1002,
+   "normal": "RYW",
+   "deep": "RBG",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Wylder's Urn",
+   "nightfarer": "Wylder",
+   "chalice_id": 1003,
+   "normal": "BBY",
+   "deep": "BBY",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Wylder's Urn",
+   "nightfarer": "Wylder",
+   "chalice_id": 1004,
+   "normal": "BRR",
+   "deep": "GYY",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Wylder's Goblet",
+   "nightfarer": "Wylder",
+   "chalice_id": 1005,
+   "normal": "BGY",
+   "deep": "BGY",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Wylder's Goblet",
+   "nightfarer": "Wylder",
+   "chalice_id": 1006,
+   "normal": "GGY",
+   "deep": "RGW",
+   "source": "game"
+  },
+  {
+   "name": "Guardian's Urn",
+   "nightfarer": "Guardian",
+   "chalice_id": 2000,
+   "normal": "RYY",
+   "deep": "RYY",
+   "source": "game"
+  },
+  {
+   "name": "Guardian's Goblet",
+   "nightfarer": "Guardian",
+   "chalice_id": 2001,
+   "normal": "BBG",
+   "deep": "BBG",
+   "source": "game"
+  },
+  {
+   "name": "Guardian's Chalice",
+   "nightfarer": "Guardian",
+   "chalice_id": 2002,
+   "normal": "BYW",
+   "deep": "RBY",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Guardian's Urn",
+   "nightfarer": "Guardian",
+   "chalice_id": 2003,
+   "normal": "RGG",
+   "deep": "RGG",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Guardian's Urn",
+   "nightfarer": "Guardian",
+   "chalice_id": 2004,
+   "normal": "YYR",
+   "deep": "GGB",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Guardian's Goblet",
+   "nightfarer": "Guardian",
+   "chalice_id": 2005,
+   "normal": "YGG",
+   "deep": "YGG",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Guardian's Goblet",
+   "nightfarer": "Guardian",
+   "chalice_id": 2006,
+   "normal": "GBB",
+   "deep": "RBW",
+   "source": "game"
+  },
+  {
+   "name": "Ironeye's Urn",
+   "nightfarer": "Ironeye",
+   "chalice_id": 3000,
+   "normal": "YGG",
+   "deep": "YGG",
+   "source": "game"
+  },
+  {
+   "name": "Ironeye's Goblet",
+   "nightfarer": "Ironeye",
+   "chalice_id": 3001,
+   "normal": "RBY",
+   "deep": "RBY",
+   "source": "game"
+  },
+  {
+   "name": "Ironeye's Chalice",
+   "nightfarer": "Ironeye",
+   "chalice_id": 3002,
+   "normal": "RGW",
+   "deep": "RRG",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Ironeye's Urn",
+   "nightfarer": "Ironeye",
+   "chalice_id": 3003,
+   "normal": "BYY",
+   "deep": "BYY",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Ironeye's Urn",
+   "nightfarer": "Ironeye",
+   "chalice_id": 3004,
+   "normal": "GGY",
+   "deep": "BBR",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Ironeye's Goblet",
+   "nightfarer": "Ironeye",
+   "chalice_id": 3005,
+   "normal": "BBG",
+   "deep": "BBG",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Ironeye's Goblet",
+   "nightfarer": "Ironeye",
+   "chalice_id": 3006,
+   "normal": "YBR",
+   "deep": "YGW",
+   "source": "game"
+  },
+  {
+   "name": "Duchess' Urn",
+   "nightfarer": "Duchess",
+   "chalice_id": 4000,
+   "normal": "RBB",
+   "deep": "RBB",
+   "source": "game"
+  },
+  {
+   "name": "Duchess' Goblet",
+   "nightfarer": "Duchess",
+   "chalice_id": 4001,
+   "normal": "YYG",
+   "deep": "YYG",
+   "source": "game"
+  },
+  {
+   "name": "Duchess' Chalice",
+   "nightfarer": "Duchess",
+   "chalice_id": 4002,
+   "normal": "BYW",
+   "deep": "RBY",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Duchess' Urn",
+   "nightfarer": "Duchess",
+   "chalice_id": 4003,
+   "normal": "RRG",
+   "deep": "RRG",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Duchess' Urn",
+   "nightfarer": "Duchess",
+   "chalice_id": 4004,
+   "normal": "BBR",
+   "deep": "GGY",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Duchess' Goblet",
+   "nightfarer": "Duchess",
+   "chalice_id": 4005,
+   "normal": "BGG",
+   "deep": "BGG",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Duchess' Goblet",
+   "nightfarer": "Duchess",
+   "chalice_id": 4006,
+   "normal": "GYY",
+   "deep": "RGW",
+   "source": "game"
+  },
+  {
+   "name": "Raider's Urn",
+   "nightfarer": "Raider",
+   "chalice_id": 5000,
+   "normal": "RGG",
+   "deep": "RGG",
+   "source": "game"
+  },
+  {
+   "name": "Raider's Goblet",
+   "nightfarer": "Raider",
+   "chalice_id": 5001,
+   "normal": "RBY",
+   "deep": "RBY",
+   "source": "game"
+  },
+  {
+   "name": "Raider's Chalice",
+   "nightfarer": "Raider",
+   "chalice_id": 5002,
+   "normal": "RRW",
+   "deep": "RYY",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Raider's Urn",
+   "nightfarer": "Raider",
+   "chalice_id": 5003,
+   "normal": "BBG",
+   "deep": "BBG",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Raider's Urn",
+   "nightfarer": "Raider",
+   "chalice_id": 5004,
+   "normal": "GGR",
+   "deep": "YBB",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Raider's Goblet",
+   "nightfarer": "Raider",
+   "chalice_id": 5005,
+   "normal": "YYG",
+   "deep": "YYG",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Raider's Goblet",
+   "nightfarer": "Raider",
+   "chalice_id": 5006,
+   "normal": "YBR",
+   "deep": "RGW",
+   "source": "game"
+  },
+  {
+   "name": "Revenant's Urn",
+   "nightfarer": "Revenant",
+   "chalice_id": 6000,
+   "normal": "BBY",
+   "deep": "BBY",
+   "source": "game"
+  },
+  {
+   "name": "Revenant's Goblet",
+   "nightfarer": "Revenant",
+   "chalice_id": 6001,
+   "normal": "RRG",
+   "deep": "RRG",
+   "source": "game"
+  },
+  {
+   "name": "Revenant's Chalice",
+   "nightfarer": "Revenant",
+   "chalice_id": 6002,
+   "normal": "BGW",
+   "deep": "BYG",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Revenant's Urn",
+   "nightfarer": "Revenant",
+   "chalice_id": 6003,
+   "normal": "RYY",
+   "deep": "RYY",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Revenant's Urn",
+   "nightfarer": "Revenant",
+   "chalice_id": 6004,
+   "normal": "YBB",
+   "deep": "GGR",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Revenant's Goblet",
+   "nightfarer": "Revenant",
+   "chalice_id": 6005,
+   "normal": "RRY",
+   "deep": "RRY",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Revenant's Goblet",
+   "nightfarer": "Revenant",
+   "chalice_id": 6006,
+   "normal": "GRR",
+   "deep": "YGW",
+   "source": "game"
+  },
+  {
+   "name": "Recluse's Urn",
+   "nightfarer": "Recluse",
+   "chalice_id": 7000,
+   "normal": "BBG",
+   "deep": "BBG",
+   "source": "game"
+  },
+  {
+   "name": "Recluse's Goblet",
+   "nightfarer": "Recluse",
+   "chalice_id": 7001,
+   "normal": "RBY",
+   "deep": "RBY",
+   "source": "game"
+  },
+  {
+   "name": "Recluse's Chalice",
+   "nightfarer": "Recluse",
+   "chalice_id": 7002,
+   "normal": "YGW",
+   "deep": "BGG",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Recluse's Urn",
+   "nightfarer": "Recluse",
+   "chalice_id": 7003,
+   "normal": "RRY",
+   "deep": "RRY",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Recluse's Urn",
+   "nightfarer": "Recluse",
+   "chalice_id": 7004,
+   "normal": "GBB",
+   "deep": "YYR",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Recluse's Goblet",
+   "nightfarer": "Recluse",
+   "chalice_id": 7005,
+   "normal": "RRB",
+   "deep": "RRB",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Recluse's Goblet",
+   "nightfarer": "Recluse",
+   "chalice_id": 7006,
+   "normal": "YBR",
+   "deep": "BGW",
+   "source": "game"
+  },
+  {
+   "name": "Executor's Urn",
+   "nightfarer": "Executor",
+   "chalice_id": 8000,
+   "normal": "RYY",
+   "deep": "RYY",
+   "source": "game"
+  },
+  {
+   "name": "Executor's Goblet",
+   "nightfarer": "Executor",
+   "chalice_id": 8001,
+   "normal": "RBG",
+   "deep": "RBG",
+   "source": "game"
+  },
+  {
+   "name": "Executor's Chalice",
+   "nightfarer": "Executor",
+   "chalice_id": 8002,
+   "normal": "BYW",
+   "deep": "YYG",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Executor's Urn",
+   "nightfarer": "Executor",
+   "chalice_id": 8003,
+   "normal": "RRB",
+   "deep": "RRB",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Executor's Urn",
+   "nightfarer": "Executor",
+   "chalice_id": 8004,
+   "normal": "YYR",
+   "deep": "GGB",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Executor's Goblet",
+   "nightfarer": "Executor",
+   "chalice_id": 8005,
+   "normal": "RRY",
+   "deep": "RRY",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Executor's Goblet",
+   "nightfarer": "Executor",
+   "chalice_id": 8006,
+   "normal": "GBR",
+   "deep": "YGW",
+   "source": "game"
+  },
+  {
+   "name": "Scholar's Urn",
+   "nightfarer": "Scholar",
+   "chalice_id": 9000,
+   "normal": "RRY",
+   "deep": "RRY",
+   "source": "game"
+  },
+  {
+   "name": "Scholar's Goblet",
+   "nightfarer": "Scholar",
+   "chalice_id": 9001,
+   "normal": "BGY",
+   "deep": "BGY",
+   "source": "game"
+  },
+  {
+   "name": "Scholar's Chalice",
+   "nightfarer": "Scholar",
+   "chalice_id": 9002,
+   "normal": "RBW",
+   "deep": "RYY",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Scholar's Urn",
+   "nightfarer": "Scholar",
+   "chalice_id": 9003,
+   "normal": "BGG",
+   "deep": "BGG",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Scholar's Urn",
+   "nightfarer": "Scholar",
+   "chalice_id": 9004,
+   "normal": "YRR",
+   "deep": "GBB",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Scholar's Goblet",
+   "nightfarer": "Scholar",
+   "chalice_id": 9005,
+   "normal": "BBG",
+   "deep": "BBG",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Scholar's Goblet",
+   "nightfarer": "Scholar",
+   "chalice_id": 9006,
+   "normal": "YGB",
+   "deep": "RGW",
+   "source": "game"
+  },
+  {
+   "name": "Undertaker's Urn",
+   "nightfarer": "Undertaker",
+   "chalice_id": 10000,
+   "normal": "BGG",
+   "deep": "BGG",
+   "source": "game"
+  },
+  {
+   "name": "Undertaker's Goblet",
+   "nightfarer": "Undertaker",
+   "chalice_id": 10001,
+   "normal": "RYY",
+   "deep": "RYY",
+   "source": "game"
+  },
+  {
+   "name": "Undertaker's Chalice",
+   "nightfarer": "Undertaker",
+   "chalice_id": 10002,
+   "normal": "GYW",
+   "deep": "BGY",
+   "source": "game"
+  },
+  {
+   "name": "Soot-Covered Undertaker's Urn",
+   "nightfarer": "Undertaker",
+   "chalice_id": 10003,
+   "normal": "RRB",
+   "deep": "RRB",
+   "source": "game"
+  },
+  {
+   "name": "Sealed Undertaker's Urn",
+   "nightfarer": "Undertaker",
+   "chalice_id": 10004,
+   "normal": "GGB",
+   "deep": "YRR",
+   "source": "game"
+  },
+  {
+   "name": "Decrepit Undertaker's Goblet",
+   "nightfarer": "Undertaker",
+   "chalice_id": 10005,
+   "normal": "RBB",
+   "deep": "RBB",
+   "source": "game"
+  },
+  {
+   "name": "Forgotten Undertaker's Goblet",
+   "nightfarer": "Undertaker",
+   "chalice_id": 10006,
+   "normal": "YYR",
+   "deep": "BYW",
+   "source": "game"
+  },
+  {
+   "name": "Sacred Erdtree Grail",
+   "nightfarer": null,
+   "chalice_id": null,
+   "normal": "YYY",
+   "deep": "YYY",
+   "source": "wiki"
+  },
+  {
+   "name": "Spirit Shelter Grail",
+   "nightfarer": null,
+   "chalice_id": null,
+   "normal": "GGG",
+   "deep": "GGG",
+   "source": "wiki"
+  },
+  {
+   "name": "Giant's Cradle Grail",
+   "nightfarer": null,
+   "chalice_id": null,
+   "normal": "BBB",
+   "deep": "BBB",
+   "source": "wiki"
+  },
+  {
+   "name": "Scadutree Grail",
+   "nightfarer": null,
+   "chalice_id": null,
+   "normal": "RRR",
+   "deep": "RRR",
+   "source": "wiki"
+  }
+ ]
+}

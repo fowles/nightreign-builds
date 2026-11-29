@@ -62,21 +62,6 @@ class Config(Build):
         "Reduced Vigor and Arcane": -5,  # guess: mirrors the Vigor +3 relic (+5% max HP)
     }
 
-    # name -> (normal colors, deep colors); "W" = any
-    vessels = {
-        "Guardian's Urn": ("RYY", "RYY"),
-        "Guardian's Goblet": ("BBG", "BBG"),
-        "Guardian's Chalice": ("BYW", "RBY"),
-        "Soot-Covered Guardian's Urn": ("RGG", "RGG"),
-        "Sealed Guardian's Urn": ("YYR", "GGB"),
-        "Decrepit Guardian's Goblet": ("YGG", "YGG"),
-        "Forgotten Guardian's Goblet": ("GBB", "RBW"),
-        "Sacred Erdtree Grail": ("YYY", "YYY"),
-        "Spirit Shelter Grail": ("GGG", "GGG"),
-        "Giant's Cradle Grail": ("BBB", "BBB"),
-        "Scadutree Grail": ("RRR", "RRR"),
-    }
-
     def make_categories(self):
         return {"damage": self.damage_table(), "sustain": self.sustain_table(), "utility": self.utility_table()}
 

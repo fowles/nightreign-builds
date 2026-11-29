@@ -205,23 +205,6 @@ class Config(Build):
         "Continuous HP Loss": -3,
     }
     curse_maxhp = {"Reduced Vigor and Arcane": -5}  # guess: mirrors Vigor +3
-    # name -> (normal colors, deep colors); "W" = any. characters/revenant.md
-    vessels = {
-        "Revenant's Urn": ("BBY", "BBY"),
-        "Revenant's Goblet": ("RRG", "RRG"),
-        "Revenant's Chalice": ("BGW", "BYG"),
-        "Soot-Covered Revenant's Urn": ("RYY", "RYY"),
-        "Sealed Revenant's Urn": ("YBB", "GGR"),
-        "Decrepit Revenant's Goblet": ("RRY", "RRY"),  # unverified
-        "Forgotten Revenant's Goblet": ("GRR", "YGW"),
-        "Sacred Erdtree Grail": ("YYY", "YYY"),
-        "Spirit Shelter Grail": ("GGG", "GGG"),
-        "Giant's Cradle Grail": ("BBB", "BBB"),
-        "Scadutree Grail": ("RRR", "RRR"),
-    }
-
-
-
 
     def make_categories(self):
         """category -> family -> tier weights.
@@ -289,8 +272,6 @@ class Config(Build):
             "[Revenant] Improved Vigor and Endurance, Reduced Mind": self.fp([-25]),  # guess: Mind -11
         }
         return {"damage": damage, "sustain": sustain, "utility": utility}
-
-
 
     # ---------------------------------------------------------- engine hooks
 
