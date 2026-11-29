@@ -11,7 +11,7 @@
         "--build",
         "poison"
       ],
-      "generated_at": "2026-11-29T04:33:10Z",
+      "generated_at": "2026-11-29T04:58:13Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "ironeye",

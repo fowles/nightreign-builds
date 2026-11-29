@@ -10,7 +10,7 @@
       "args": [
         "--need-str"
       ],
-      "generated_at": "2026-11-29T04:29:50Z",
+      "generated_at": "2026-11-29T04:54:53Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "duchess_twinblade",
@@ -24,7 +24,7 @@
       "variant": "score-maximizing",
       "script": "scripts/duchess_twinblade.py",
       "args": [],
-      "generated_at": "2026-11-29T04:35:10Z",
+      "generated_at": "2026-11-29T05:00:16Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "duchess_twinblade",
@@ -56,8 +56,8 @@
         "damage": 15.93,
         "sustain": 75.94,
         "utility": 4.5,
-        "penalties": -14.0,
-        "total": 82.37
+        "penalties": -16.0,
+        "total": 80.37
       }
     },
     {
@@ -104,8 +104,8 @@
         "damage": 10.88,
         "sustain": 81.08,
         "utility": 0.5,
-        "penalties": -13.0,
-        "total": 79.46
+        "penalties": -15.0,
+        "total": 77.46
       }
     },
     {
@@ -158,30 +158,6 @@
     },
     {
       "variant": "Str swap",
-      "vessel": "Giant's Cradle Grail",
-      "rank": 1,
-      "normal_colors": "BBB",
-      "deep_colors": "BBB",
-      "normal": [
-        "R00823",
-        "R01299",
-        "R02017"
-      ],
-      "deep": [
-        "R00221",
-        "R00467",
-        "R00969"
-      ],
-      "score": {
-        "damage": 16.22,
-        "sustain": 61.82,
-        "utility": 8.5,
-        "penalties": -16.0,
-        "total": 70.54
-      }
-    },
-    {
-      "variant": "Str swap",
       "vessel": "Scadutree Grail",
       "rank": 1,
       "normal_colors": "RRR",
@@ -230,6 +206,30 @@
     },
     {
       "variant": "Str swap",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R00823",
+        "R01299",
+        "R02017"
+      ],
+      "deep": [
+        "R00221",
+        "R00222",
+        "R00467"
+      ],
+      "score": {
+        "damage": 16.22,
+        "sustain": 46.83,
+        "utility": 8.5,
+        "penalties": -3.0,
+        "total": 68.56
+      }
+    },
+    {
+      "variant": "Str swap",
       "vessel": "Sacred Erdtree Grail",
       "rank": 1,
       "normal_colors": "YYY",
@@ -250,30 +250,6 @@
         "utility": 9.5,
         "penalties": -9.48,
         "total": 66.38
-      }
-    },
-    {
-      "variant": "score-maximizing",
-      "vessel": "Duchess' Chalice",
-      "rank": 1,
-      "normal_colors": "BYW",
-      "deep_colors": "RBY",
-      "normal": [
-        "R00823",
-        "R00156",
-        "R00813"
-      ],
-      "deep": [
-        "R00851",
-        "R00969",
-        "R01700"
-      ],
-      "score": {
-        "damage": 10.88,
-        "sustain": 85.17,
-        "utility": 5.0,
-        "penalties": -14.0,
-        "total": 87.05
       }
     },
     {
@@ -302,6 +278,30 @@
     },
     {
       "variant": "score-maximizing",
+      "vessel": "Duchess' Chalice",
+      "rank": 1,
+      "normal_colors": "BYW",
+      "deep_colors": "RBY",
+      "normal": [
+        "R00823",
+        "R00156",
+        "R00813"
+      ],
+      "deep": [
+        "R00851",
+        "R00969",
+        "R01700"
+      ],
+      "score": {
+        "damage": 10.88,
+        "sustain": 85.17,
+        "utility": 5.0,
+        "penalties": -16.0,
+        "total": 85.05
+      }
+    },
+    {
+      "variant": "score-maximizing",
       "vessel": "Duchess' Urn",
       "rank": 1,
       "normal_colors": "RBB",
@@ -320,8 +320,8 @@
         "damage": 13.04,
         "sustain": 91.35,
         "utility": 0.5,
-        "penalties": -19.0,
-        "total": 85.89
+        "penalties": -21.0,
+        "total": 83.89
       }
     },
     {
@@ -344,8 +344,8 @@
         "damage": 15.26,
         "sustain": 85.47,
         "utility": 5.3,
-        "penalties": -23.0,
-        "total": 83.03
+        "penalties": -25.0,
+        "total": 81.03
       }
     },
     {
@@ -422,30 +422,6 @@
     },
     {
       "variant": "score-maximizing",
-      "vessel": "Giant's Cradle Grail",
-      "rank": 1,
-      "normal_colors": "BBB",
-      "deep_colors": "BBB",
-      "normal": [
-        "R00823",
-        "R01299",
-        "R02017"
-      ],
-      "deep": [
-        "R00467",
-        "R00669",
-        "R00969"
-      ],
-      "score": {
-        "damage": 18.61,
-        "sustain": 61.82,
-        "utility": 8.5,
-        "penalties": -17.5,
-        "total": 71.42
-      }
-    },
-    {
-      "variant": "score-maximizing",
       "vessel": "Scadutree Grail",
       "rank": 1,
       "normal_colors": "RRR",
@@ -490,6 +466,30 @@
         "utility": 8.5,
         "penalties": -16.0,
         "total": 69.88
+      }
+    },
+    {
+      "variant": "score-maximizing",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R00823",
+        "R01299",
+        "R02017"
+      ],
+      "deep": [
+        "R00222",
+        "R00467",
+        "R00669"
+      ],
+      "score": {
+        "damage": 18.61,
+        "sustain": 46.83,
+        "utility": 8.5,
+        "penalties": -4.5,
+        "total": 69.44
       }
     },
     {

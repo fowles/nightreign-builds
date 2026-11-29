@@ -50,6 +50,12 @@ class CurseRulesTest(unittest.TestCase):
             for b in ranged():
                 self.assertGreater(pen(b, c), min(melee), (b.name, c))
 
+    def test_burst_on_hit_is_worse_than_dot_for_melee(self):
+        for b in builds(MELEE):
+            for burst in ("Blood Loss", "Frost"):
+                for dot in ("Poison", "Rot"):
+                    self.assertLess(pen(b, f"Taking Damage Causes {burst} Buildup"), pen(b, f"Taking Damage Causes {dot} Buildup"), b.name)
+
     def test_art_charging_is_flat_for_everyone(self):
         for b in builds(MELEE) + ranged() + builds(["executor_sleep", "raider_dregs"]):
             self.assertEqual(pen(b, "Ultimate Art Charging Impaired"), -3, b.name)
@@ -88,6 +94,14 @@ class CurseRulesTest(unittest.TestCase):
         dregs = scoring.get("raider_dregs")
         self.assertGreater(pen(dregs, "Taking Damage Causes Rot Buildup"), -1)
         self.assertEqual(pen(dregs, "Taking Damage Causes Madness Buildup"), DISQUALIFY)
+
+    def test_dregs_softens_non_rot_buildup_with_the_shared_shape(self):
+        dregs, std = scoring.get("raider_dregs"), scoring.get("raider_charged")
+        curses = [f"Taking Damage Causes {a} Buildup" for a in ("Poison", "Blood Loss", "Frost")]
+        curses.append("Poison Buildup When Below Max HP")
+        ratios = {pen(dregs, c) / pen(std, c) for c in curses}
+        self.assertEqual(len(ratios), 1)
+        self.assertTrue(0.5 <= ratios.pop() < 1)
 
 
 if __name__ == "__main__":

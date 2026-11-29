@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_dregs.py",
       "args": [],
-      "generated_at": "2026-11-29T04:38:07Z",
+      "generated_at": "2026-11-29T05:11:07Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",
@@ -25,7 +25,7 @@
         "--min-rally",
         "2"
       ],
-      "generated_at": "2026-11-29T04:40:08Z",
+      "generated_at": "2026-11-29T05:13:06Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",

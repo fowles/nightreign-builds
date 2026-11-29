@@ -30,6 +30,9 @@ AILMENTS = AilmentModel(
 )
 MAX_HP = 1200  # guess, for the flat +15 HP/s of the Dregs regen
 ENGINE_CURSES = frozenset(ON_HIT_DREGS) | frozenset(BELOW_MAX)
+# Non-rot engine curses keep the shared melee shape (scoring/curses.py), softened a little
+# because they also feed the Dregs ramp. Rot is near-free (curse_penalty). Guess.
+ENGINE_SOFTEN = 0.75
 
 DREGS = "R00844"
 GAUGE = "Status Ailment Gauges Slowly Increase Attack Power"
@@ -105,17 +108,13 @@ class Config(Build):
     dormant_ok = {"Greataxes": 0, "Colossal Weapons": 0, "Great Hammers": 0, "Colossal Swords": -1}
 
     curse_penalty = {
-        "Taking Damage Causes Poison Buildup": -1,  # plus HP per proc in the ailment model
         "Taking Damage Causes Rot Buildup": -0.5,  # near-free: proc cost = Dregs regen (PROC_COST)
-        "Taking Damage Causes Frost Buildup": -1,  # plus HP per proc in the ailment model
-        "Taking Damage Causes Blood Loss Buildup": -1,  # plus HP per proc in the ailment model
         "Reduced Intelligence and Dexterity": -0.5,
         "Reduced Dexterity and Faith": -0.5,
         "Reduced Strength and Intelligence": -2.5,  # Str S
         "Reduced Faith and Strength": -2.5,
         "Repeated Evasions Lower Damage Negation": -0.5,
         "Near Death Reduces Max HP": -4,  # Raider lives low
-        "Poison Buildup When Below Max HP": -1,  # plus HP per proc in the ailment model
         "Rot Buildup When Below Max HP": -0.5,  # near-free: proc cost = Dregs regen (PROC_COST)
         "Reduced Vigor and Arcane": 0,  # scored through CURSE_MAXHP; Arcane is free
     }
@@ -124,6 +123,12 @@ class Config(Build):
         "Reduced Vigor and Arcane": -5,  # guess: mirrors the Vigor +3 relic (+5% max HP)
     }
 
+
+    def curse_penalty_for(self, curse, n, ctx):
+        pen = super().curse_penalty_for(curse, n, ctx)
+        if curse in ENGINE_CURSES and curse not in self.curse_penalty:
+            pen *= ENGINE_SOFTEN
+        return pen
 
     def make_categories(self):
         # Engine families are scored per loadout in hook_effects(), not through the tables.

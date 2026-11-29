@@ -22,7 +22,7 @@ ON_HIT_BURST = ("Blood Loss", "Frost")
 SPLIT = {
     **{f"Taking Damage Causes {a} Buildup": (DISQUALIFY, -1.5) for a in ON_HIT_LETHAL},
     **{f"Taking Damage Causes {a} Buildup": (-6, -1.5) for a in ON_HIT_DOT},
-    **{f"Taking Damage Causes {a} Buildup": (-6, -1.5) for a in ON_HIT_BURST},
+    **{f"Taking Damage Causes {a} Buildup": (-8, -1.5) for a in ON_HIT_BURST},  # burst / damage-taken debuff: worse up close
     "Poison Buildup When Below Max HP": (-4, -1),
     "Rot Buildup When Below Max HP": (-4, -1),
     "Lower Attack When Below Max HP": (-5, -1),  # -8.5% below 85% HP; melee lives there

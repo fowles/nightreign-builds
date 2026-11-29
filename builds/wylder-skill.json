@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/wylder_skill.py",
       "args": [],
-      "generated_at": "2026-11-29T04:41:53Z",
+      "generated_at": "2026-11-29T05:07:02Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "wylder_skill",

@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_charged.py",
       "args": [],
-      "generated_at": "2026-11-29T04:39:32Z",
+      "generated_at": "2026-11-29T05:04:34Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_charged",

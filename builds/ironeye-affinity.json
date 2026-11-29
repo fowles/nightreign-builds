@@ -11,7 +11,7 @@
         "--build",
         "affinity"
       ],
-      "generated_at": "2026-11-29T04:31:43Z",
+      "generated_at": "2026-11-29T04:56:46Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "ironeye",

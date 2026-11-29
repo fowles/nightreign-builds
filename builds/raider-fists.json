@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_fists.py",
       "args": [],
-      "generated_at": "2026-11-29T04:38:05Z",
+      "generated_at": "2026-11-29T05:03:09Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_fists",

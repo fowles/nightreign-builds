@@ -11,7 +11,7 @@
         "--build",
         "general"
       ],
-      "generated_at": "2026-11-29T04:39:01Z",
+      "generated_at": "2026-11-29T05:04:04Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "revenant_incant",
