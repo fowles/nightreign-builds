@@ -306,7 +306,7 @@ class Config(Build):
 
     def fp(self, sizes):
         """Tier weights for an FP effect of `sizes` percent, as incantation damage."""
-        return [Pct(0.4 * s * FP_BINDING * SHARES["incant"], "fp", "incant", s * FP_BINDING) for s in sizes]
+        return [Pct(POINTS_PER_PCT * s * FP_BINDING * SHARES["incant"], "fp", "incant", s * FP_BINDING) for s in sizes]
 
     def base_slices(self, ctx):
         if self._slices is None:

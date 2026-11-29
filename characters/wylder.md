@@ -91,8 +91,8 @@ R00753, R01920 and R01921 are all **Red**. Wylder's Urn (R R B) and the Scadutre
 | Verdict | Curses (owned text) | Why |
 |---|---|---|
 | Near-free | none fully. Every stat curse in the inventory pairs Str or Dex with something, except Reduced Vigor and Arcane. | Wylder uses Vig/Str/Dex. Exact stat reduction sizes are unknown. |
-| Mild | Reduced Intelligence and Dexterity, Reduced Dexterity and Faith (Dex B), Reduced Rune Acquisition | One stat is free |
-| Costly | Reduced Strength and Intelligence, Reduced Faith and Strength (Str A), Reduced Vigor and Arcane (Vig A), Reduced Damage Negation After Evading, Repeated Evasions Lower Damage Negation | Wylder dodges a lot |
+| Mild | Reduced Intelligence and Dexterity, Reduced Dexterity and Faith (Dex B), Reduced Rune Acquisition, Repeated Evasions Lower Damage Negation | One stat is free; the evasion curse only triggers on chained dodges |
+| Costly | Reduced Strength and Intelligence, Reduced Faith and Strength (Str A), Reduced Vigor and Arcane (Vig A), Reduced Damage Negation After Evading | Wylder dodges a lot, and any dodge that fails to avoid a hit takes extra damage |
 | Situational | Taking Damage Causes X Buildup, X Buildup When Below Max HP | Wylder doesn't block much, so the chip-damage question matters less than for Guardian. Death and Sleep are still the worst. |
 | Disqualifying | Ultimate Art Charging Impaired (for the Art-spam and fire-spread builds) | Kills the 1.03.2 burn-to-gauge loop |
 

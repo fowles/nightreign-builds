@@ -33,18 +33,16 @@ class Config(GuardianSustain):
     search_defaults = {"per_slot": 60}
     stacking = GuardianSustain.stacking | {ISA}
 
-    def __init__(self, **params):
-        super().__init__(**params)
-        # Quirk kept from the original: --initial changes the damage share after the
-        # weights were built, so relic ranking keeps the default share (CLAUDE_TODO.md).
-        self.coverage = {**self.coverage, "initial": self.params["initial"]}
-        self._slices = None
+    def configure(self):
+        super().configure()
+        # Set before the weights are built, so relic ranking uses --initial too.
+        self.coverage = {**COVERAGE, "initial": self.params["initial"]}
 
     def damage_table(self):
         # The shared families keep their ranks from the sustain build's coverage.
-        self.coverage = GuardianSustain.coverage
+        coverage, self.coverage = self.coverage, GuardianSustain.coverage
         table = GuardianSustain.damage_table(self)
-        self.coverage = COVERAGE
+        self.coverage = coverage
         pct = self.pct
         table.update({
             ISA: pct([15], "initial"),  # wiki.gg; copies stack (confirmed by you). Game8 says ~12-13%
