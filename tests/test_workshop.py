@@ -163,6 +163,9 @@ class ServerTest(unittest.TestCase):
             self.assertAlmostEqual(got[k], lo["score"][k], delta=0.01)
         self.assertTrue(got["rally"])
         self.assertEqual(got["broken"], [])
+        self.assertIn("Physical Attack Up", got["stacking"])
+        self.assertIn("Increased Maximum HP", got["stacking"])
+        self.assertEqual(got["rally_pair"], [1, 2])
 
     def test_score_handles_empty_and_unknown(self):
         _, lo = self.build_loadout("raider-charged-sustain")

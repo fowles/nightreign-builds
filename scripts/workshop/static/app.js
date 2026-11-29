@@ -26,6 +26,7 @@ const S = {
   scorers: new Map(), // nightfarer -> [{label, scorer}]
   deltas: { key: null, map: null }, // picker: score change per candidate id
   scoreSeq: 0,
+  stacking: new Map(), // scorer key -> {families: Set, rallyPair: [tier, tier]}
 };
 
 // ------------------------------------------------------------------ utils
@@ -120,6 +121,11 @@ async function rescore(st) {
     if (base && st.scorer && scorerKey(st.scorer) === key) st.liveBase = { key, ...base };
     if (seq !== S.scoreSeq) return;
     st.live = live;
+    if (live.stacking && !S.stacking.has(key)) {
+      // First score under this scorer: redraw the slots so stacking effects drop their "also" tags.
+      S.stacking.set(key, { families: new Set(live.stacking), rallyPair: live.rally_pair || [] });
+      if (S.cur === st && !S.slot) renderEditor(S.vessels.get(st.nightfarer) || []);
+    }
   } catch (err) {
     if (seq !== S.scoreSeq) return;
     st.live = { error: err.message };
@@ -252,10 +258,23 @@ function familyMap(st, except) {
     if (!relic) continue;
     for (const e of relic.effects) {
       if (!m.has(e.family)) m.set(e.family, []);
-      m.get(e.family).push(slotLabel(st, side, i));
+      m.get(e.family).push({ label: slotLabel(st, side, i), tier: e.tier });
     }
   }
   return m;
+}
+
+/** The loadout's scorer's stacking rules, once a score under it has come back. */
+function stackingFor(st) {
+  return st.scorer ? S.stacking.get(scorerKey(st.scorer)) : undefined;
+}
+
+/** Whether effect e and a copy of its family elsewhere both count (so "also on" isn't worth flagging). */
+function stacksWith(e, other, stacking) {
+  if (!stacking) return false;
+  if (stacking.families.has(e.family)) return true;
+  const [a, b] = stacking.rallyPair;
+  return e.family === RALLY && ((e.tier === a && other.tier === b) || (e.tier === b && other.tier === a));
 }
 
 function slotLabel(st, side, i) {
@@ -299,8 +318,8 @@ function effectHtml(e, ctx, slotLabelSelf) {
   if (e.dormant) badges.push(`<span class="badge dormant" title="changes weapon drops">Dormant</span>`);
   if (ctx.unverified && ctx.unverified.includes(e.text)) badges.push(`<span class="badge unverified" title="scanner wasn't sure of this text">unverified</span>`);
   if (e.family === RALLY) badges.push(`<span class="badge rally">rally</span>`);
-  const dupes = ctx.families && ctx.families.get(e.family);
-  if (dupes && dupes.length) {
+  const dupes = (ctx.families && ctx.families.get(e.family) || []).filter((d) => !stacksWith(e, d, ctx.stacking)).map((d) => d.label);
+  if (dupes.length) {
     badges.push(`<span class="badge dup" title="also on ${esc(dupes.join(", "))}">also ${esc(dupes.join(", "))}</span>`);
   }
   const curse = e.curse ? `<div class="curse" title="curse attached to this effect">⚠ ${esc(e.curse)}</div>` : "";
@@ -439,7 +458,7 @@ function renderEditor(vessels) {
             ${rid ? '<button class="link clear-slot" title="empty this slot">clear</button>' : ""}
             <button class="pick">${rid ? "Swap" : "Choose"}</button>
           </div>
-          ${rid ? relicHtml(relic, { nightfarer: st.nightfarer, families }) : '<div class="empty">Empty slot</div>'}
+          ${rid ? relicHtml(relic, { nightfarer: st.nightfarer, families, stacking: stackingFor(st) }) : '<div class="empty">Empty slot</div>'}
           ${changedSlot(st, side, i) && orig ? `<div class="was">was ${esc(orig)} ${esc(S.byId.get(orig)?.name || "")}</div>` : ""}
         </div>`;
     }).join("");
@@ -803,7 +822,7 @@ function renderPicker(keepFocus = false) {
   const rows = list.slice(0, p.limit).map(({ r, fresh, families, delta }) => `
     <div class="cand${!fits(color, r) ? " offcolor" : ""}" data-rid="${r.id}">
       <div class="cand-side"><button class="use">Use</button>${deltaHtml(delta)}<span class="fresh" title="effects not already in the other five slots">+${fresh} new</span></div>
-      ${relicHtml(r, { nightfarer: st.nightfarer, families, showUsage: true })}
+      ${relicHtml(r, { nightfarer: st.nightfarer, families, stacking: stackingFor(st), showUsage: true })}
     </div>`).join("");
   const more = list.length > p.limit ? `<button id="more">Show ${Math.min(PAGE, list.length - p.limit)} more</button>` : "";
   const root = $("#picker");

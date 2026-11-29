@@ -4,6 +4,7 @@ import threading
 
 import scoring
 from scoring.cli import scorer_from_run
+from scoring.model import DEFENSE_STACKING, RALLY_PAIR
 
 from . import data
 
@@ -113,6 +114,10 @@ def score(scorer, loadout):
         "total": round(sum(parts.values()), 4),
         "report": report,
         "rally": build.has_rally(relics),
+        # Families whose copies all count (the workshop hides "also on" for them),
+        # and the Rally tiers that stack with each other.
+        "stacking": sorted(build.stacking | DEFENSE_STACKING),
+        "rally_pair": list(RALLY_PAIR),
         "broken": broken,
         "unknown": unknown,
         "misfit": misfit,
