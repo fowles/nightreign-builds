@@ -146,43 +146,57 @@ function loadoutLabel(lo) {
   return `${esc(lo.vessel || "No vessel")}${total ? ` <span class="num">${total}</span>` : ""}`;
 }
 
+// A script build file holds many loadouts (every vessel of every run); the
+// sidebar shows only its best one by sustain, by damage and by total.
+// One loadout that wins several picks gets one row tagged with all of them.
+const PICKS = [["overall", "total"], ["damage", "damage"], ["sustain", "sustain"]];
+
+function bestBy(loadouts, key) {
+  const val = (lo, k) => lo.score?.[k] ?? -Infinity;
+  return loadouts.reduce((best, lo) =>
+    !best || val(lo, key) > val(best, key) || (val(lo, key) === val(best, key) && val(lo, "total") > val(best, "total"))
+      ? lo : best, null);
+}
+
+/** Flat sidebar rows: {label, tag, build, lo}, sorted by build name. */
+function sidebarRows() {
+  const rows = [];
+  for (const b of S.builds) {
+    const stem = b.id.split(":")[1];
+    if (b.source === "script" && b.loadouts.some((l) => l.score)) {
+      const byLo = new Map();
+      for (const [tag, key] of PICKS) {
+        const lo = bestBy(b.loadouts, key);
+        if (!byLo.has(lo.id)) byLo.set(lo.id, { label: stem, tags: [], build: b, lo });
+        byLo.get(lo.id).tags.push(tag);
+      }
+      for (const row of byLo.values()) rows.push({ ...row, tag: row.tags.join(", ") });
+    } else {
+      const many = b.loadouts.length > 1;
+      b.loadouts.forEach((lo) => rows.push({
+        label: stem, tag: b.source === "saved" ? "saved" : lo.variant, build: b, lo, vessel: many,
+      }));
+    }
+  }
+  return rows.sort((a, b) => a.label.localeCompare(b.label));
+}
+
 function renderSidebar() {
   const f = $("#build-filter").value.trim().toLowerCase();
-  const groups = new Map();
-  for (const b of S.builds) {
-    const key = b.source === "saved" ? "Saved" : b.nightfarer || "Other";
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(b);
-  }
-  const order = ["Saved", ...S.nightfarers, "Other"];
   const active = S.cur && S.cur.loadoutId;
   let html = "";
-  for (const key of order) {
-    const bs = (groups.get(key) || []).filter((b) => {
-      if (!f) return true;
-      const hay = [b.name, b.nightfarer, ...b.loadouts.map((l) => `${l.vessel} ${l.variant}`)].join(" ").toLowerCase();
-      return hay.includes(f);
-    });
-    if (!bs.length) continue;
-    html += `<section><h2>${esc(key)}</h2>`;
-    for (const b of bs) {
-      const open = f || b.loadouts.some((l) => l.id === active);
-      html += `<details${open ? " open" : ""}><summary>${esc(b.name)}${b.source === "saved" ? ` <span class="muted">${esc(b.nightfarer)}</span>` : ""}</summary><ul>`;
-      let variant;
-      for (const lo of b.loadouts) {
-        if (lo.variant !== variant && b.loadouts.some((l) => l.variant !== b.loadouts[0].variant)) {
-          html += `<li class="variant">${esc(lo.variant ?? "")}</li>`;
-        }
-        variant = lo.variant;
-        const dirty = S.drafts.has(lo.id) && isDirty(S.drafts.get(lo.id));
-        html += `<li><a href="#/l/${encodeURIComponent(lo.id)}" class="${lo.id === active ? "active" : ""}">${loadoutLabel(lo)}${dirty ? ' <span class="dirty" title="unsaved changes">●</span>' : ""}</a></li>`;
-      }
-      if (b.writeup) html += `<li><a class="writeup-link" href="#/writeup/${esc(b.writeup.replace(/\.md$/, ""))}">Writeup</a></li>`;
-      html += "</ul></details>";
-    }
-    html += "</section>";
+  for (const row of sidebarRows()) {
+    const { build: b, lo } = row;
+    if (f && ![row.label, row.tag, b.name, b.nightfarer, lo.vessel, lo.variant].join(" ").toLowerCase().includes(f)) continue;
+    const dirty = S.drafts.has(lo.id) && isDirty(S.drafts.get(lo.id));
+    const total = lo.score ? `<span class="num">${fmt(lo.score.total)}</span>` : "";
+    const title = `${b.name} · ${lo.variant ? lo.variant + " · " : ""}${lo.vessel || "No vessel"}`;
+    html += `<li><a href="#/l/${encodeURIComponent(lo.id)}" class="${lo.id === active ? "active" : ""}" title="${esc(title)}">` +
+      `<span class="name">${esc(row.label)}</span>${row.tag ? `<span class="pick">[${esc(row.tag)}]</span>` : ""}` +
+      `${row.vessel ? `<span class="name muted">${esc(lo.vessel || "No vessel")}</span>` : ""}` +
+      `${dirty ? ' <span class="dirty" title="unsaved changes">●</span>' : ""}${total}</a></li>`;
   }
-  $("#build-list").innerHTML = html || '<p class="muted">No builds match.</p>';
+  $("#build-list").innerHTML = html ? `<ul>${html}</ul>` : '<p class="muted">No builds match.</p>';
 }
 
 // ------------------------------------------------------------------ editor state
