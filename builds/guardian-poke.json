@@ -11,7 +11,7 @@
         "--min-isa",
         "3"
       ],
-      "generated_at": "2026-11-29T01:09:54Z",
+      "generated_at": "2026-11-29T04:27:52Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "guardian_poke",
@@ -29,7 +29,7 @@
         "--min-isa",
         "2"
       ],
-      "generated_at": "2026-11-29T01:09:56Z",
+      "generated_at": "2026-11-29T04:27:54Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "guardian_poke",

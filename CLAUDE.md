@@ -80,12 +80,13 @@ Weight = **focus × size × coverage × uptime × availability**, scored at **0.
    - **Exception: a weapon-specific variant must carry a Dormant Power for its weapon.** That's any build or variant whose weapon has to drop rather than being the character's default (e.g. curved swords on Undertaker). Every loadout for it must include that Dormant Power; it's scored neutral, since all of them carry it.
    - Several conflicting Dormant Powers dilute each other. Never stack them by accident.
    - Always flag which Dormant Powers a loadout carries, if any.
-3. **Curses: judge each one against the build.**
+3. **Curses: one shared table, split by melee vs. ranged** (`scripts/scoring/curses.py`; a config sets `ranged = True` for bow and caster builds). A config's `curse_penalty` lists only the curses that depend on the build: stat curses, `Near Death`, `Repeated Evasions`, and curses it uses as an engine (Executor's Sleep and `All Resistances Down`, Raider Dregs' buildup curses). A curse it lists replaces the shared rule.
+   - **`Taking Damage Causes` Death, Sleep or Madness buildup**: disqualifying for melee, minor for ranged. Poison/Rot and Blood Loss/Frost: the same moderate penalty on every melee build, minor for ranged. `... When Below Max HP` buildup and `Lower Attack When Below Max HP` follow the same split.
+   - **`Ultimate Art Charging Impaired`**: -3 for every build (-15% Art gauge gain: players avoid it, but it isn't a dealbreaker).
+   - **`Reduced Damage Negation After Evading`** (+45% damage taken right after a dodge): disqualifying for every build except Guardian (-5), who blocks rather than dodges. **`Repeated Evasions Lower Damage Negation`** is fine: it only kicks in on chained dodges.
+   - **`Continuous HP Loss`** is debilitating unless the loadout carries a continuous HP recovery effect to offset it (`Build.hp_regen`).
+   - **`All Resistances Down`** is moderate, and copies compound (each one doubles the total). **`Reduced Rune Acquisition`** accelerates: one is minor, two is bad. Other repeated curses cost -1 per extra copy.
    - Curses that lower a stat the build doesn't scale on are near-free (e.g., Int/Faith on a Strength build).
-   - `Ultimate Art Charging Impaired` is disqualifying for any build that relies on its Ultimate Art.
-   - **`Taking Damage Causes X Buildup`**: it's unconfirmed whether blocked chip damage triggers these. For guard-heavy builds, treat them as near-disqualifying, especially **Death** (an instant kill when the bar fills) and **Sleep**. Prefer `... When Below Max HP` variants or non-status curses.
-   - **`Reduced Damage Negation After Evading`** is very bad for every build, blockers included: a dodge that fails to avoid the hit leaves you taking extra damage. Score it near the `Taking Damage` buildup curses. **`Repeated Evasions Lower Damage Negation`** is fine: it only kicks in on chained dodges.
-   - Don't stack the same curse twice (e.g., two `All Resistances Down`) without saying so.
    - Count total curses in a loadout and report it.
 4. **Optimize all six slots together, not normal and deep separately.** Effects duplicate across the two sets.
 5. **State assumptions and unknowns plainly.** If something is unverified (game mechanics, scanner flags), say so instead of guessing.

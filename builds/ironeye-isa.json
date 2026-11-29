@@ -13,7 +13,7 @@
         "--min-isa",
         "4"
       ],
-      "generated_at": "2026-11-29T01:14:19Z",
+      "generated_at": "2026-11-29T04:32:24Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "ironeye",
@@ -149,6 +149,30 @@
     },
     {
       "variant": "4 ISA",
+      "vessel": "Decrepit Ironeye's Goblet",
+      "rank": 1,
+      "normal_colors": "BBG",
+      "deep_colors": "BBG",
+      "normal": [
+        "R00499",
+        "R00842",
+        "R01916"
+      ],
+      "deep": [
+        "R01171",
+        "R02091",
+        "R01257"
+      ],
+      "score": {
+        "damage": 22.4,
+        "sustain": 17.35,
+        "utility": 2.0,
+        "penalties": -5.5,
+        "total": 36.25
+      }
+    },
+    {
+      "variant": "4 ISA",
       "vessel": "Giant's Cradle Grail",
       "rank": 1,
       "normal_colors": "BBB",
@@ -197,30 +221,6 @@
     },
     {
       "variant": "4 ISA",
-      "vessel": "Decrepit Ironeye's Goblet",
-      "rank": 1,
-      "normal_colors": "BBG",
-      "deep_colors": "BBG",
-      "normal": [
-        "R00842",
-        "R01299",
-        "R01916"
-      ],
-      "deep": [
-        "R01171",
-        "R02091",
-        "R00568"
-      ],
-      "score": {
-        "damage": 24.18,
-        "sustain": 11.99,
-        "utility": 2.0,
-        "penalties": -3.0,
-        "total": 35.17
-      }
-    },
-    {
-      "variant": "4 ISA",
       "vessel": "Sacred Erdtree Grail",
       "rank": 1,
       "normal_colors": "YYY",
@@ -255,16 +255,16 @@
         "R01116"
       ],
       "deep": [
-        "R01215",
         "R01233",
+        "R01430",
         "R01937"
       ],
       "score": {
-        "damage": 22.89,
-        "sustain": 7.7,
+        "damage": 22.05,
+        "sustain": 3.0,
         "utility": 6.0,
-        "penalties": -5.5,
-        "total": 31.1
+        "penalties": -1.0,
+        "total": 30.05
       }
     },
     {
@@ -287,8 +287,8 @@
         "damage": 22.4,
         "sustain": 8.36,
         "utility": 2.0,
-        "penalties": -5.0,
-        "total": 27.76
+        "penalties": -3.0,
+        "total": 29.76
       }
     }
   ]

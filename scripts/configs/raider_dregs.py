@@ -16,10 +16,10 @@ which keeps the ramp going (Below-Max curses carry it between fights). Each self
 costs HP (penalties, inside the eHP product); self-rot procs also trigger the Dregs
 regen. `Improved X Resistance` lowers procs without stopping the buildup.
 """
-from scoring import DISQUALIFY, Build, Pct
+from scoring import Build, Pct
 from scoring.ailments import BELOW_MAX, ON_HIT, AilmentModel
 
-ON_HIT_DREGS = {c: v for c, v in ON_HIT.items() if v[0] not in ("sleep", "death")}  # Death/Sleep stay disqualified
+ON_HIT_DREGS = {c: v for c, v in ON_HIT.items() if v[0] not in ("sleep", "death", "madness")}  # disqualified for melee (scoring/curses.py)
 AILMENTS = AilmentModel(
     fight_seconds=150,
     hits_taken=30,  # Retaliate eats hits on purpose (guess)
@@ -67,6 +67,7 @@ class Config(Build):
         "min_rally": {"help": "require a deep rally relic of at least this tier"},
     }
     dup_curse_exempt = ENGINE_CURSES
+    hp_regen = Build.hp_regen | {ROT_HEAL}  # the Dregs relic regenerates near rot, which its curses keep up
 
     coverage = {
         "all": 1.0,  # everything is physical: charged heavies, Retaliate, Totem Stela
@@ -104,30 +105,19 @@ class Config(Build):
     dormant_ok = {"Greataxes": 0, "Colossal Weapons": 0, "Great Hammers": 0, "Colossal Swords": -1}
 
     curse_penalty = {
-        "Taking Damage Causes Death Buildup": DISQUALIFY,  # Raider takes hits on purpose
-        "Taking Damage Causes Sleep Buildup": DISQUALIFY,
         "Taking Damage Causes Poison Buildup": -1,  # plus HP per proc in the ailment model
         "Taking Damage Causes Rot Buildup": -0.5,  # near-free: proc cost = Dregs regen (PROC_COST)
         "Taking Damage Causes Frost Buildup": -1,  # plus HP per proc in the ailment model
         "Taking Damage Causes Blood Loss Buildup": -1,  # plus HP per proc in the ailment model
-        "Taking Damage Causes Madness Buildup": -2,  # plus HP per proc; also drains FP
-        "Ultimate Art Charging Impaired": -4,  # Totem is a bonus here, not the core loop
         "Reduced Intelligence and Dexterity": -0.5,
         "Reduced Dexterity and Faith": -0.5,
         "Reduced Strength and Intelligence": -2.5,  # Str S
         "Reduced Faith and Strength": -2.5,
-        "Reduced Rune Acquisition": -1,
         "Repeated Evasions Lower Damage Negation": -0.5,
-        "Reduced Damage Negation After Evading": -8,  # very bad: missed dodges hurt (CLAUDE.md)
-        "Reduced Damage Negation for Flask Usages": -2.5,
-        "Reduced Flask HP Restoration": -3,
         "Near Death Reduces Max HP": -4,  # Raider lives low
-        "All Resistances Down": -3,
-        "Lower Attack When Below Max HP": -5,  # Raider is rarely at max HP
         "Poison Buildup When Below Max HP": -1,  # plus HP per proc in the ailment model
         "Rot Buildup When Below Max HP": -0.5,  # near-free: proc cost = Dregs regen (PROC_COST)
         "Reduced Vigor and Arcane": 0,  # scored through CURSE_MAXHP; Arcane is free
-        "Continuous HP Loss": -4,
     }
 
     curse_maxhp = {

@@ -20,7 +20,7 @@ under utility.
 """
 import json
 
-from scoring import DISQUALIFY, POINTS_PER_PCT, Build, Pct, family
+from scoring import POINTS_PER_PCT, Build, Pct, family
 from scoring.damage import damage_points
 from scoring.relics import DB
 
@@ -81,7 +81,6 @@ RALLY_FACTOR = 0.25  # guess: rally on claw hits only; whether spells trigger it
 CONVERTER_CONFLICT = -3  # per other spell fighting for the secondary incantation slot
 GENERAL_CONVERTER = 0.5  # hand-weighted: general build, a guaranteed spell beats Rejection
 
-ARD_AMPLIFY = -1  # per (Taking Damage curse x All Resistances Down) pair
 FOCUS_PER_SLOT = 15
 
 
@@ -156,6 +155,7 @@ def converters(relic):
 
 class Config(Build):
     nightfarer = "Revenant"
+    ranged = True
     PARAMS = {"build": None, "rally": RALLY_FACTOR, "min_focus": 0, "inventory": False}
     PARAM_ARGS = {
         "build": {"choices": list(BUILDS)},
@@ -179,30 +179,13 @@ class Config(Build):
 
     dormant_ok = {"Sacred Seals": 0, "Claws": 0}
     curse_penalty = {
-        "Ultimate Art Charging Impaired": DISQUALIFY,  # Immortal March is her core (characters/revenant.md)
-        "Taking Damage Causes Death Buildup": -12,  # instant kill; still avoided on a backline caster
-        "Taking Damage Causes Sleep Buildup": -10,
-        "Taking Damage Causes Madness Buildup": -4,  # Madness also drains FP
-        "Taking Damage Causes Poison Buildup": -3,
-        "Taking Damage Causes Rot Buildup": -3,
-        "Taking Damage Causes Frost Buildup": -3,
-        "Taking Damage Causes Blood Loss Buildup": -3,
-        "Poison Buildup When Below Max HP": -1.5,
-        "Rot Buildup When Below Max HP": -1.5,
-        "All Resistances Down": -2.5,
         "Reduced Dexterity and Faith": -6,  # Faith S
         "Reduced Faith and Strength": -6,
         "Reduced Intelligence and Dexterity": -0.5,  # neither stat is used
         "Reduced Strength and Intelligence": -0.5,
         "Reduced Vigor and Arcane": -0.5,  # Arcane is free; HP part in CURSE_MAXHP
-        "Reduced Rune Acquisition": -1,
         "Repeated Evasions Lower Damage Negation": -1,
-        "Reduced Damage Negation After Evading": -8,  # very bad: missed dodges hurt (CLAUDE.md)
-        "Reduced Damage Negation for Flask Usages": -2.5,
-        "Reduced Flask HP Restoration": -3,
         "Near Death Reduces Max HP": -2,
-        "Lower Attack When Below Max HP": -4,  # bad with `Expend own HP`, which keeps you below max
-        "Continuous HP Loss": -3,
     }
     curse_maxhp = {"Reduced Vigor and Arcane": -5}  # guess: mirrors Vigor +3
 
@@ -318,12 +301,6 @@ class Config(Build):
             # FP raises incantation damage; reported under utility, not damage.
             dmg = [b for b in ctx.pcts if b.kind == "damage"]
             parts["utility"] += damage_points(dmg + fps, ctx.slices) - damage_points(dmg, ctx.slices)
-
-    def curse_penalty_for(self, curse, n, ctx):
-        pen = super().curse_penalty_for(curse, n, ctx)
-        if curse.startswith("Taking Damage Causes"):
-            pen += ARD_AMPLIFY * n * ctx.curses.get("All Resistances Down", 0)
-        return pen
 
     # ---------------------------------------------------------- requirements, search, CLI
 

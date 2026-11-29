@@ -5,12 +5,12 @@ effect weights in make_categories(), and overrides hooks only where the build
 needs logic that tables can't express. Instances never share mutable state,
 so any number of builds (and variants) can score side by side.
 """
+from .curses import DISQUALIFY, HP_REGEN, shared_penalty
 from .damage import coverage_slices, damage_points
 from .model import CATEGORIES, DEFENSE_STACKING, POINTS_PER_PCT, RALLY, RALLY_PAIR, Pct
 from .sustain import sustain_points
 from .vessels import load_vessels
 
-DISQUALIFY = -1000
 
 
 class Ctx:
@@ -50,8 +50,10 @@ class Build:
     dormant_ok = {}
     dormant_bad = -8
     dormant_extra = -3  # per Dormant Power beyond the first
-    curse_penalty = {}
-    curse_default = -2
+    ranged = False  # ranged builds take far fewer hits: on-hit and low-HP curses are minor (scoring/curses.py)
+    hp_regen = HP_REGEN  # effects that offset Continuous HP Loss
+    curse_penalty = {}  # build-specific curses (stats, engines); overrides the shared rules
+    curse_default = -2  # a curse no rule covers
     dup_curse = -1  # extra per repeat of the same curse
     dup_curse_exempt = frozenset()
     curse_maxhp = {}  # curse -> max-HP % applied inside the eHP product
@@ -193,6 +195,11 @@ class Build:
         """Add loadout-level effects: Pcts, flat points, slices, bars lost, report entries."""
 
     def curse_penalty_for(self, curse, n, ctx):
+        if curse not in self.curse_penalty:
+            regen = any(f in ctx.tiers for f in self.hp_regen)
+            pen = shared_penalty(curse, n, self.ranged, regen)
+            if pen is not None:
+                return pen  # the shared rules price repeats themselves
         pen = self.curse_penalty.get(curse, self.curse_default) * n
         if curse not in self.dup_curse_exempt:
             pen += self.dup_curse * (n - 1)

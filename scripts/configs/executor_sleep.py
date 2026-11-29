@@ -19,7 +19,7 @@ only its gain over the curse-free baseline is scored. Non-sleep procs cost HP
 (negative heal bars in the eHP product, reported as penalties); sleep procs cost
 SLEEP_COST points each.
 """
-from scoring import DISQUALIFY, Build, Pct
+from scoring import Build, Pct
 from scoring.ailments import AilmentModel
 
 AILMENTS = AilmentModel(
@@ -87,30 +87,15 @@ class Config(Build):
     dormant_ok = {"Katana": 0}
 
     curse_penalty = {
-        "Ultimate Art Charging Impaired": DISQUALIFY,  # Beast is the panic heal
-        "Taking Damage Causes Death Buildup": DISQUALIFY,  # instant kill, and ARD makes it fill fast
         SLEEP: 0,  # costed per proc (SLEEP_COST)
         ARD: -1,  # costed through the ailment model; -1 for ailments it lets enemies land
-        "Taking Damage Causes Poison Buildup": -2,  # plus HP per proc in the ailment model
-        "Taking Damage Causes Rot Buildup": -2,
-        "Taking Damage Causes Frost Buildup": -2,
-        "Taking Damage Causes Blood Loss Buildup": -2,
-        "Taking Damage Causes Madness Buildup": -4,  # also drains FP
-        "Poison Buildup When Below Max HP": -1,
-        "Rot Buildup When Below Max HP": -1,
         "Reduced Intelligence and Dexterity": -3,  # Dex S
         "Reduced Dexterity and Faith": -3,
         "Reduced Strength and Intelligence": -0.5,
         "Reduced Faith and Strength": -0.5,
         "Reduced Vigor and Arcane": -1.5,  # Arcane drives bleed; HP part in curse_maxhp
-        "Reduced Rune Acquisition": -1,
         "Repeated Evasions Lower Damage Negation": -0.5,
-        "Reduced Damage Negation After Evading": -8,  # very bad: missed dodges hurt (CLAUDE.md)
-        "Reduced Damage Negation for Flask Usages": -2.5,
-        "Reduced Flask HP Restoration": -3,
         "Near Death Reduces Max HP": -2,
-        "Lower Attack When Below Max HP": -3,  # -8.5% at <= 85% HP, which this build often is
-        "Continuous HP Loss": -3,
     }
 
     curse_maxhp = {"Reduced Vigor and Arcane": -5}  # guess: mirrors Vigor +3

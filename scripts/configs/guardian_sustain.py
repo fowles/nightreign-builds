@@ -1,5 +1,5 @@
 """Guardian: sustain + guard counters + Ultimate Art regen. Tables from the original scripts/guardian_sustain.py."""
-from scoring import DISQUALIFY, Build
+from scoring import Build
 
 
 class Config(Build):
@@ -31,30 +31,14 @@ class Config(Build):
     dormant_ok = {"Halberds": 0, "Greatshields": -1}
 
     curse_penalty = {
-        "Ultimate Art Charging Impaired": DISQUALIFY,
-        "Taking Damage Causes Death Buildup": DISQUALIFY,
-        "Taking Damage Causes Sleep Buildup": DISQUALIFY,
-        "Taking Damage Causes Poison Buildup": -8,
-        "Taking Damage Causes Rot Buildup": -8,
-        "Taking Damage Causes Frost Buildup": -8,
-        "Taking Damage Causes Blood Loss Buildup": -8,
-        "Taking Damage Causes Madness Buildup": -8,
         "Reduced Intelligence and Dexterity": -0.5,
         "Reduced Dexterity and Faith": -0.5,
         "Reduced Strength and Intelligence": -1.5,
         "Reduced Faith and Strength": -1.5,
-        "Reduced Rune Acquisition": -1,
         "Repeated Evasions Lower Damage Negation": -0.5,
-        "Reduced Damage Negation After Evading": -8,  # very bad: missed dodges hurt (CLAUDE.md)
-        "Reduced Damage Negation for Flask Usages": -2.5,
-        "Reduced Flask HP Restoration": -3,
         "Near Death Reduces Max HP": -3,
-        "All Resistances Down": -3,
-        "Lower Attack When Below Max HP": -3,
-        "Poison Buildup When Below Max HP": -3.5,
-        "Rot Buildup When Below Max HP": -4,
+        "Reduced Damage Negation After Evading": -5,  # Guardian blocks rather than dodges
         "Reduced Vigor and Arcane": 0,  # scored through CURSE_MAXHP; Arcane is free
-        "Continuous HP Loss": -4,
     }
 
     # Curses that lower max HP, as a percentage, applied inside the eHP product.

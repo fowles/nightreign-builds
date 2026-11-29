@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_charged.py",
       "args": [],
-      "generated_at": "2026-11-29T01:20:53Z",
+      "generated_at": "2026-11-29T04:39:32Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_charged",
@@ -30,15 +30,15 @@
       ],
       "deep": [
         "R00851",
-        "R01257",
-        "R02012"
+        "R02012",
+        "R00162"
       ],
       "score": {
-        "damage": 16.99,
-        "sustain": 82.76,
+        "damage": 10.88,
+        "sustain": 82.61,
         "utility": 5.5,
-        "penalties": -14.5,
-        "total": 90.74
+        "penalties": -5.5,
+        "total": 93.49
       }
     },
     {
@@ -54,15 +54,39 @@
       ],
       "deep": [
         "R01860",
-        "R01437",
+        "R00467",
         "R00128"
       ],
       "score": {
         "damage": 19.4,
-        "sustain": 62.67,
+        "sustain": 71.63,
         "utility": 5.5,
-        "penalties": -5.93,
-        "total": 81.64
+        "penalties": -11.88,
+        "total": 84.66
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Raider's Urn",
+      "rank": 1,
+      "normal_colors": "RGG",
+      "deep_colors": "RGG",
+      "normal": [
+        "R00813",
+        "R00890",
+        "R01101"
+      ],
+      "deep": [
+        "R00162",
+        "R02012",
+        "R02108"
+      ],
+      "score": {
+        "damage": 10.0,
+        "sustain": 63.8,
+        "utility": 8.5,
+        "penalties": -1.5,
+        "total": 80.8
       }
     },
     {
@@ -91,54 +115,6 @@
     },
     {
       "variant": "default",
-      "vessel": "Raider's Urn",
-      "rank": 1,
-      "normal_colors": "RGG",
-      "deep_colors": "RGG",
-      "normal": [
-        "R01915",
-        "R00890",
-        "R01101"
-      ],
-      "deep": [
-        "R00851",
-        "R01257",
-        "R02012"
-      ],
-      "score": {
-        "damage": 18.99,
-        "sustain": 64.66,
-        "utility": 8.0,
-        "penalties": -14.5,
-        "total": 77.14
-      }
-    },
-    {
-      "variant": "default",
-      "vessel": "Scadutree Grail",
-      "rank": 1,
-      "normal_colors": "RRR",
-      "deep_colors": "RRR",
-      "normal": [
-        "R00813",
-        "R01041",
-        "R01915"
-      ],
-      "deep": [
-        "R00162",
-        "R00851",
-        "R01860"
-      ],
-      "score": {
-        "damage": 10.88,
-        "sustain": 69.49,
-        "utility": 0.5,
-        "penalties": -4.5,
-        "total": 76.37
-      }
-    },
-    {
-      "variant": "default",
       "vessel": "Soot-Covered Raider's Urn",
       "rank": 1,
       "normal_colors": "BBG",
@@ -157,32 +133,32 @@
         "damage": 19.4,
         "sustain": 62.91,
         "utility": 10.0,
-        "penalties": -16.0,
-        "total": 76.32
+        "penalties": -15.0,
+        "total": 77.32
       }
     },
     {
       "variant": "default",
-      "vessel": "Spirit Shelter Grail",
+      "vessel": "Scadutree Grail",
       "rank": 1,
-      "normal_colors": "GGG",
-      "deep_colors": "GGG",
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
       "normal": [
-        "R00890",
-        "R01101",
-        "R01924"
+        "R00813",
+        "R01041",
+        "R01915"
       ],
       "deep": [
-        "R01257",
-        "R02012",
-        "R02108"
+        "R00162",
+        "R00685",
+        "R01860"
       ],
       "score": {
-        "damage": 15.76,
-        "sustain": 59.55,
-        "utility": 8.0,
-        "penalties": -10.5,
-        "total": 72.81
+        "damage": 8.0,
+        "sustain": 69.02,
+        "utility": 0.5,
+        "penalties": -1.0,
+        "total": 76.52
       }
     },
     {
@@ -199,14 +175,38 @@
       "deep": [
         "R00128",
         "R00185",
-        "R01257"
+        "R00531"
       ],
       "score": {
         "damage": 34.05,
-        "sustain": 46.99,
+        "sustain": 43.33,
         "utility": 7.0,
-        "penalties": -15.6,
-        "total": 72.44
+        "penalties": -9.92,
+        "total": 74.46
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Spirit Shelter Grail",
+      "rank": 1,
+      "normal_colors": "GGG",
+      "deep_colors": "GGG",
+      "normal": [
+        "R00890",
+        "R01101",
+        "R01924"
+      ],
+      "deep": [
+        "R01949",
+        "R02012",
+        "R02108"
+      ],
+      "score": {
+        "damage": 10.0,
+        "sustain": 56.78,
+        "utility": 8.0,
+        "penalties": -1.5,
+        "total": 73.28
       }
     },
     {
@@ -223,14 +223,14 @@
       "deep": [
         "R00128",
         "R00449",
-        "R01437"
+        "R00467"
       ],
       "score": {
         "damage": 21.4,
-        "sustain": 45.82,
+        "sustain": 53.43,
         "utility": 8.5,
-        "penalties": -5.09,
-        "total": 70.64
+        "penalties": -10.97,
+        "total": 72.36
       }
     },
     {
@@ -253,8 +253,8 @@
         "damage": 25.64,
         "sustain": 42.35,
         "utility": 10.0,
-        "penalties": -10.0,
-        "total": 67.99
+        "penalties": -9.0,
+        "total": 68.99
       }
     },
     {

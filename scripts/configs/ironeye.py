@@ -4,7 +4,7 @@ Damage is modeled as tagged slices of a build profile (bow light attacks, first
 shot of a chain, starting bow, elements, Art, skill, crits), and the poison build
 adds a poison-uptime engine driven by Marking rate. --build picks the profile.
 """
-from scoring import DISQUALIFY, POINTS_PER_PCT, Build, Pct
+from scoring import POINTS_PER_PCT, Build, Pct
 
 ELEMENTS = ("fire", "holy", "lightning", "magic")
 FIGHT_SECONDS = 150
@@ -58,7 +58,6 @@ ENGINE = {HEAVY_POISON, ART_POISON, CDR, VS_POISON, POISON_VICINITY, SWITCH_ADDS
 START_CONFLICT = -4  # per starting-armament affinity beyond the one the build wants (they don't stack)
 START_OFF = -1  # a starting-armament affinity on a build that wants none
 
-ARD_AMPLIFY = -1  # per (Taking Damage curse x All Resistances Down) pair: -80 resistance makes them proc more
 
 def poison_model(fams, marks):
     """Poison uptime on the target from the loadout's poison sources."""
@@ -84,6 +83,7 @@ def isa_copies(relics):
 
 class Config(Build):
     nightfarer = "Ironeye"
+    ranged = True
     PARAMS = {"build": None, "switch_add": SWITCH_ADD, "min_isa": 0, "no_art_poison": False}
     PARAM_ARGS = {
         "build": {"choices": list(BUILDS), "required": True},
@@ -104,31 +104,13 @@ class Config(Build):
     })
     dormant_ok = {"Bows": 0, "Greatbows": 0}
     curse_penalty = {
-        # Single Shot is the revive; disqualifying on poison (see breakdown()).
-        "Ultimate Art Charging Impaired": -10,
-        "Taking Damage Causes Death Buildup": -5,  # instant kill; ranged takes fewer hits
-        "Taking Damage Causes Sleep Buildup": -4,
-        "Taking Damage Causes Madness Buildup": -3,
-        "Taking Damage Causes Poison Buildup": -2,
-        "Taking Damage Causes Rot Buildup": -2,
-        "Taking Damage Causes Frost Buildup": -2,
-        "Taking Damage Causes Blood Loss Buildup": -2,
-        "Poison Buildup When Below Max HP": -1,
-        "Rot Buildup When Below Max HP": -1,
-        "All Resistances Down": -2.5,
         "Reduced Intelligence and Dexterity": -3,  # Dex A
         "Reduced Dexterity and Faith": -3,
         "Reduced Strength and Intelligence": -0.5,  # Str C, Int D
         "Reduced Faith and Strength": -0.5,
         "Reduced Vigor and Arcane": -2,  # Arc B; HP part in CURSE_MAXHP
-        "Reduced Rune Acquisition": -1,
         "Repeated Evasions Lower Damage Negation": -0.5,
-        "Reduced Damage Negation After Evading": -8,  # very bad: missed dodges hurt (CLAUDE.md)
-        "Reduced Damage Negation for Flask Usages": -2.5,
-        "Reduced Flask HP Restoration": -3,
         "Near Death Reduces Max HP": -2,
-        "Lower Attack When Below Max HP": -3,
-        "Continuous HP Loss": -3,
     }
     curse_maxhp = {"Reduced Vigor and Arcane": -5}  # guess: mirrors Vigor +3
 
@@ -295,14 +277,6 @@ class Config(Build):
                 start_element=start_el or ("poison" if self.want == "poison" and "poison" in distinct else None),
                 isa_copies=isa_copies(ctx.relics),
             )
-
-    def curse_penalty_for(self, curse, n, ctx):
-        pen = super().curse_penalty_for(curse, n, ctx)
-        if curse == "Ultimate Art Charging Impaired" and self.params["build"] == "poison":
-            pen += (DISQUALIFY - self.curse_penalty[curse]) * n  # the charged Art delivers 300 poison
-        if curse.startswith("Taking Damage Causes"):
-            pen += ARD_AMPLIFY * n * ctx.curses.get("All Resistances Down", 0)
-        return pen
 
     # ---------------------------------------------------------- requirements and search
 

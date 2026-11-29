@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_dregs.py",
       "args": [],
-      "generated_at": "2026-11-29T02:10:25Z",
+      "generated_at": "2026-11-29T04:38:07Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",
@@ -25,7 +25,7 @@
         "--min-rally",
         "2"
       ],
-      "generated_at": "2026-11-29T02:12:18Z",
+      "generated_at": "2026-11-29T04:40:08Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",
@@ -73,16 +73,16 @@
         "R00156"
       ],
       "deep": [
-        "R00288",
+        "R00535",
         "R00467",
-        "R00128"
+        "R01209"
       ],
       "score": {
-        "damage": 41.92,
-        "sustain": 62.75,
+        "damage": 33.14,
+        "sustain": 75.8,
         "utility": 5.0,
-        "penalties": -22.31,
-        "total": 87.36
+        "penalties": -24.56,
+        "total": 89.38
       }
     },
     {
@@ -97,16 +97,16 @@
         "R00823"
       ],
       "deep": [
-        "R01860",
-        "R00128",
+        "R00535",
+        "R00266",
         "R00651"
       ],
       "score": {
-        "damage": 15.91,
-        "sustain": 86.01,
+        "damage": 9.92,
+        "sustain": 90.42,
         "utility": 0.5,
-        "penalties": -17.4,
-        "total": 85.02
+        "penalties": -14.23,
+        "total": 86.61
       }
     },
     {
@@ -121,16 +121,16 @@
         "R02013"
       ],
       "deep": [
-        "R00288",
+        "R00535",
         "R00531",
         "R02075"
       ],
       "score": {
-        "damage": 53.18,
-        "sustain": 55.59,
+        "damage": 41.76,
+        "sustain": 59.6,
         "utility": 0.0,
-        "penalties": -26.32,
-        "total": 82.45
+        "penalties": -18.5,
+        "total": 82.87
       }
     },
     {
@@ -145,16 +145,16 @@
         "R01915"
       ],
       "deep": [
-        "R00162",
-        "R01860",
+        "R00535",
+        "R00851",
         "R02165"
       ],
       "score": {
-        "damage": 8.26,
-        "sustain": 91.76,
+        "damage": 11.15,
+        "sustain": 95.83,
         "utility": 0.5,
-        "penalties": -19.8,
-        "total": 80.71
+        "penalties": -25.89,
+        "total": 81.6
       }
     },
     {
@@ -177,8 +177,8 @@
         "damage": 49.47,
         "sustain": 47.87,
         "utility": 0.0,
-        "penalties": -20.17,
-        "total": 77.17
+        "penalties": -19.17,
+        "total": 78.17
       }
     },
     {
@@ -217,16 +217,16 @@
         "R00156"
       ],
       "deep": [
-        "R00288",
+        "R00535",
         "R00467",
-        "R00128"
+        "R01209"
       ],
       "score": {
-        "damage": 41.92,
-        "sustain": 62.75,
+        "damage": 33.14,
+        "sustain": 75.8,
         "utility": 5.0,
-        "penalties": -22.31,
-        "total": 87.36
+        "penalties": -24.56,
+        "total": 89.38
       }
     },
     {
@@ -241,16 +241,16 @@
         "R00823"
       ],
       "deep": [
-        "R01860",
-        "R00128",
+        "R00535",
+        "R00266",
         "R00651"
       ],
       "score": {
-        "damage": 15.91,
-        "sustain": 86.01,
+        "damage": 9.92,
+        "sustain": 90.42,
         "utility": 0.5,
-        "penalties": -17.4,
-        "total": 85.02
+        "penalties": -14.23,
+        "total": 86.61
       }
     },
     {
@@ -265,16 +265,16 @@
         "R02013"
       ],
       "deep": [
-        "R00162",
+        "R00535",
         "R00531",
         "R02075"
       ],
       "score": {
         "damage": 41.76,
-        "sustain": 56.96,
+        "sustain": 59.6,
         "utility": 0.0,
-        "penalties": -16.63,
-        "total": 82.09
+        "penalties": -18.5,
+        "total": 82.87
       }
     },
     {
@@ -289,16 +289,16 @@
         "R01915"
       ],
       "deep": [
-        "R00162",
-        "R01860",
+        "R00535",
+        "R00851",
         "R02165"
       ],
       "score": {
-        "damage": 8.26,
-        "sustain": 91.76,
+        "damage": 11.15,
+        "sustain": 95.83,
         "utility": 0.5,
-        "penalties": -19.8,
-        "total": 80.71
+        "penalties": -25.89,
+        "total": 81.6
       }
     },
     {
@@ -321,8 +321,8 @@
         "damage": 49.47,
         "sustain": 47.87,
         "utility": 0.0,
-        "penalties": -20.17,
-        "total": 77.17
+        "penalties": -19.17,
+        "total": 78.17
       }
     }
   ]

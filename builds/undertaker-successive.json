@@ -11,7 +11,7 @@
         "--weapon",
         "hammer"
       ],
-      "generated_at": "2026-11-29T01:21:10Z",
+      "generated_at": "2026-11-29T04:39:57Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "undertaker_successive",
@@ -28,7 +28,7 @@
         "--weapon",
         "dual"
       ],
-      "generated_at": "2026-11-29T01:22:01Z",
+      "generated_at": "2026-11-29T04:40:53Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "undertaker_successive",
@@ -76,16 +76,16 @@
         "R01299"
       ],
       "deep": [
-        "R00545",
-        "R02003",
+        "R00467",
+        "R01065",
         "R00128"
       ],
       "score": {
-        "damage": 44.83,
-        "sustain": 29.34,
-        "utility": 11.5,
-        "penalties": -10.97,
-        "total": 74.71
+        "damage": 43.71,
+        "sustain": 36.33,
+        "utility": 13.0,
+        "penalties": -13.82,
+        "total": 79.22
       }
     },
     {
@@ -101,15 +101,15 @@
       ],
       "deep": [
         "R01097",
-        "R01060",
+        "R00462",
         "R01949"
       ],
       "score": {
         "damage": 17.26,
-        "sustain": 51.55,
+        "sustain": 59.89,
         "utility": 4.0,
-        "penalties": -1.0,
-        "total": 71.81
+        "penalties": -6.0,
+        "total": 75.15
       }
     },
     {
@@ -124,16 +124,40 @@
         "R01931"
       ],
       "deep": [
-        "R01836",
         "R01949",
+        "R02012",
         "R02108"
       ],
       "score": {
         "damage": 17.26,
-        "sustain": 41.18,
+        "sustain": 44.81,
         "utility": 10.0,
-        "penalties": -0.5,
-        "total": 67.94
+        "penalties": -1.5,
+        "total": 70.57
+      }
+    },
+    {
+      "variant": "dual hammers",
+      "vessel": "Undertaker's Chalice",
+      "rank": 1,
+      "normal_colors": "GYW",
+      "deep_colors": "BGY",
+      "normal": [
+        "R01931",
+        "R01444",
+        "R01299"
+      ],
+      "deep": [
+        "R00467",
+        "R01065",
+        "R00128"
+      ],
+      "score": {
+        "damage": 45.71,
+        "sustain": 36.33,
+        "utility": 13.0,
+        "penalties": -13.82,
+        "total": 81.22
       }
     },
     {
@@ -162,30 +186,6 @@
     },
     {
       "variant": "dual hammers",
-      "vessel": "Undertaker's Chalice",
-      "rank": 1,
-      "normal_colors": "GYW",
-      "deep_colors": "BGY",
-      "normal": [
-        "R01931",
-        "R01444",
-        "R01299"
-      ],
-      "deep": [
-        "R00545",
-        "R02003",
-        "R00128"
-      ],
-      "score": {
-        "damage": 46.83,
-        "sustain": 29.34,
-        "utility": 11.5,
-        "penalties": -10.97,
-        "total": 76.71
-      }
-    },
-    {
-      "variant": "dual hammers",
       "vessel": "Undertaker's Urn",
       "rank": 1,
       "normal_colors": "BGG",
@@ -197,15 +197,15 @@
       ],
       "deep": [
         "R01097",
-        "R01060",
+        "R00462",
         "R01949"
       ],
       "score": {
         "damage": 17.26,
-        "sustain": 51.55,
+        "sustain": 59.89,
         "utility": 4.0,
-        "penalties": -1.0,
-        "total": 71.81
+        "penalties": -6.0,
+        "total": 75.15
       }
     },
     {
@@ -220,16 +220,16 @@
         "R01931"
       ],
       "deep": [
-        "R01836",
         "R01949",
+        "R02012",
         "R02108"
       ],
       "score": {
         "damage": 17.26,
-        "sustain": 41.18,
+        "sustain": 44.81,
         "utility": 10.0,
-        "penalties": -0.5,
-        "total": 67.94
+        "penalties": -1.5,
+        "total": 70.57
       }
     }
   ]

@@ -14,7 +14,7 @@ Weapon variants (--weapon):
   curved     a curved sword drop; every loadout must carry the [Undertaker] Dex swap
   fist       paired fists from a drop (Caestus, Spiked Caestus, Katar...), no Dex swap
 """
-from scoring import DISQUALIFY, Build, load_relics
+from scoring import Build, load_relics
 
 NECKLACE = "R01931"  # Glass Necklace
 DEX_SWAP = "[Undertaker] Improved Dexterity, Reduced Vigor and Faith"
@@ -85,30 +85,13 @@ class Config(Build):
         # neutral; a Hammers one would dilute it.
         self.dormant_ok = {plural: 0, "Hammers": -1} if drop else {"Hammers": 0}
         self.curse_penalty = {
-            "Taking Damage Causes Death Buildup": DISQUALIFY,  # frontline tank in Trance
-            "Taking Damage Causes Sleep Buildup": DISQUALIFY,
-            "Taking Damage Causes Poison Buildup": -6,
-            "Taking Damage Causes Rot Buildup": -6,
-            "Taking Damage Causes Frost Buildup": -6,
-            "Taking Damage Causes Blood Loss Buildup": -6,
-            "Taking Damage Causes Madness Buildup": -6,
-            "Ultimate Art Charging Impaired": -10,  # Art buff and Hex -> Trance both ride on Hex
             "Reduced Intelligence and Dexterity": -3 if blade else -1 if drop else -0.5,
             "Reduced Dexterity and Faith": -4 if blade else -2.5,
             "Reduced Strength and Intelligence": -2.5 if blade else -5,  # Str A
             "Reduced Faith and Strength": -3 if blade else -5,
-            "Reduced Rune Acquisition": -1,
             "Repeated Evasions Lower Damage Negation": -0.5,  # Trance dashes, she mostly tanks
-            "Reduced Damage Negation After Evading": -10,  # very bad (CLAUDE.md)
-            "Reduced Damage Negation for Flask Usages": -2.5,
-            "Reduced Flask HP Restoration": -3,
             "Near Death Reduces Max HP": -3,
-            "All Resistances Down": -3,
-            "Lower Attack When Below Max HP": -5,
-            "Poison Buildup When Below Max HP": -4,
-            "Rot Buildup When Below Max HP": -4,
             "Reduced Vigor and Arcane": 0,  # scored through curse_maxhp; Arcane is free
-            "Continuous HP Loss": -4,
         }
 
     def make_categories(self):

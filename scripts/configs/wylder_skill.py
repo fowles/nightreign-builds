@@ -7,7 +7,7 @@ Red, Blue, Red, so only vessels with normal slots R R B can hold it. Only the
 three deep slots are searched, exhaustively by default.
 """
 from configs.raider_charged import Config as RaiderCharged
-from scoring import DISQUALIFY, Build, load_relics
+from scoring import Build, load_relics
 from scoring.search import seat
 
 BASE_IDS = ("R01921", "R00926", "R00805")  # Earring, Will of Balance, Will of the Balancers
@@ -39,30 +39,13 @@ class Config(Build):
     })
     dormant_ok = {"Greatswords": 0, "Katana": -2, "Curved Greatswords": -2}  # wylder.md: on-build classes for flexible builds
     curse_penalty = {
-        "Taking Damage Causes Death Buildup": -15,  # Wylder doesn't block much, but it's still an instant kill
-        "Taking Damage Causes Sleep Buildup": -12,
-        "Taking Damage Causes Poison Buildup": -6,
-        "Taking Damage Causes Rot Buildup": -6,
-        "Taking Damage Causes Frost Buildup": -6,
-        "Taking Damage Causes Blood Loss Buildup": -6,
-        "Taking Damage Causes Madness Buildup": -6,
-        "Ultimate Art Charging Impaired": DISQUALIFY,  # the Earring's fire spread is built on the Art (wylder.md)
         "Reduced Intelligence and Dexterity": -1.5,  # Dex B
         "Reduced Dexterity and Faith": -1.5,
         "Reduced Strength and Intelligence": -2.5,  # Str A
         "Reduced Faith and Strength": -2.5,
-        "Reduced Rune Acquisition": -1,
         "Repeated Evasions Lower Damage Negation": -0.5,
-        "Reduced Damage Negation After Evading": -8,  # very bad: missed dodges hurt (CLAUDE.md)
-        "Reduced Damage Negation for Flask Usages": -2.5,
-        "Reduced Flask HP Restoration": -3,
         "Near Death Reduces Max HP": -3,
-        "All Resistances Down": -3,
-        "Lower Attack When Below Max HP": -5,
-        "Poison Buildup When Below Max HP": -3,
-        "Rot Buildup When Below Max HP": -3.5,
         "Reduced Vigor and Arcane": 0,  # scored through curse_maxhp; Arcane is free
-        "Continuous HP Loss": -4,
     }
     curse_maxhp = RaiderCharged.curse_maxhp
 

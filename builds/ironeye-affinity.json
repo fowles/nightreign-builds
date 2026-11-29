@@ -11,7 +11,7 @@
         "--build",
         "affinity"
       ],
-      "generated_at": "2026-11-29T01:13:38Z",
+      "generated_at": "2026-11-29T04:31:43Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "ironeye",
@@ -38,15 +38,15 @@
       ],
       "deep": [
         "R02158",
-        "R02075",
-        "R01257"
+        "R01257",
+        "R02075"
       ],
       "score": {
         "damage": 33.15,
         "sustain": 16.82,
         "utility": 7.0,
-        "penalties": -12.0,
-        "total": 44.97
+        "penalties": -9.0,
+        "total": 47.97
       }
     },
     {
@@ -69,8 +69,8 @@
         "damage": 10.54,
         "sustain": 41.1,
         "utility": 2.0,
-        "penalties": -10.5,
-        "total": 43.13
+        "penalties": -8.0,
+        "total": 45.63
       }
     },
     {
@@ -85,16 +85,16 @@
         "R00860"
       ],
       "deep": [
-        "R00243",
         "R00851",
+        "R01430",
         "R01257"
       ],
       "score": {
         "damage": 28.81,
-        "sustain": 19.16,
+        "sustain": 19.36,
         "utility": 2.0,
-        "penalties": -9.0,
-        "total": 40.97
+        "penalties": -5.5,
+        "total": 44.68
       }
     },
     {
@@ -109,40 +109,16 @@
         "R00156"
       ],
       "deep": [
-        "R00851",
+        "R01430",
         "R00969",
         "R02158"
       ],
       "score": {
-        "damage": 23.72,
-        "sustain": 19.98,
+        "damage": 26.11,
+        "sustain": 16.9,
         "utility": 7.0,
-        "penalties": -10.5,
-        "total": 40.19
-      }
-    },
-    {
-      "variant": "default",
-      "vessel": "Giant's Cradle Grail",
-      "rank": 1,
-      "normal_colors": "BBB",
-      "deep_colors": "BBB",
-      "normal": [
-        "R00823",
-        "R00842",
-        "R00860"
-      ],
-      "deep": [
-        "R00538",
-        "R00969",
-        "R01877"
-      ],
-      "score": {
-        "damage": 3.52,
-        "sustain": 36.73,
-        "utility": 2.0,
-        "penalties": -7.0,
-        "total": 35.25
+        "penalties": -8.5,
+        "total": 41.5
       }
     },
     {
@@ -158,15 +134,39 @@
       ],
       "deep": [
         "R00969",
-        "R01191",
-        "R01946"
+        "R02132",
+        "R02158"
       ],
       "score": {
-        "damage": 12.24,
-        "sustain": 22.76,
+        "damage": 22.98,
+        "sustain": 19.0,
         "utility": 7.0,
-        "penalties": -7.0,
-        "total": 35.0
+        "penalties": -11.5,
+        "total": 37.48
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Giant's Cradle Grail",
+      "rank": 1,
+      "normal_colors": "BBB",
+      "deep_colors": "BBB",
+      "normal": [
+        "R00823",
+        "R00842",
+        "R00860"
+      ],
+      "deep": [
+        "R00538",
+        "R00616",
+        "R00969"
+      ],
+      "score": {
+        "damage": 7.47,
+        "sustain": 34.72,
+        "utility": 2.0,
+        "penalties": -8.0,
+        "total": 36.2
       }
     }
   ]

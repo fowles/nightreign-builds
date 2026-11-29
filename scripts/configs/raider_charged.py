@@ -4,7 +4,7 @@ Two-handed heavy weapon (starting Greataxe, or a Colossal Weapon / Great Hammer
 that drops), fishing for charged heavy attacks between Retaliate counters.
 Raider tanks hits on purpose, so rally, max HP and negation carry the sustain.
 """
-from scoring import DISQUALIFY, Build
+from scoring import Build
 
 
 class Config(Build):
@@ -46,30 +46,13 @@ class Config(Build):
     dormant_ok = {"Greataxes": 0, "Colossal Weapons": 0, "Great Hammers": 0, "Colossal Swords": -1}
 
     curse_penalty = {
-        "Taking Damage Causes Death Buildup": DISQUALIFY,  # Raider takes hits on purpose
-        "Taking Damage Causes Sleep Buildup": DISQUALIFY,
-        "Taking Damage Causes Poison Buildup": -8,
-        "Taking Damage Causes Rot Buildup": -8,
-        "Taking Damage Causes Frost Buildup": -8,
-        "Taking Damage Causes Blood Loss Buildup": -8,
-        "Taking Damage Causes Madness Buildup": -8,
-        "Ultimate Art Charging Impaired": -4,  # Totem is a bonus here, not the core loop
         "Reduced Intelligence and Dexterity": -0.5,
         "Reduced Dexterity and Faith": -0.5,
         "Reduced Strength and Intelligence": -2.5,  # Str S
         "Reduced Faith and Strength": -2.5,
-        "Reduced Rune Acquisition": -1,
         "Repeated Evasions Lower Damage Negation": -0.5,
-        "Reduced Damage Negation After Evading": -8,  # very bad: missed dodges hurt (CLAUDE.md)
-        "Reduced Damage Negation for Flask Usages": -2.5,
-        "Reduced Flask HP Restoration": -3,
         "Near Death Reduces Max HP": -4,  # Raider lives low
-        "All Resistances Down": -3,
-        "Lower Attack When Below Max HP": -5,  # Raider is rarely at max HP
-        "Poison Buildup When Below Max HP": -4.5,
-        "Rot Buildup When Below Max HP": -5,
         "Reduced Vigor and Arcane": 0,  # scored through CURSE_MAXHP; Arcane is free
-        "Continuous HP Loss": -4,
     }
 
     # Curses that lower max HP, as a percentage, applied inside the eHP product.

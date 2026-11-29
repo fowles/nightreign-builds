@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/wylder_skill.py",
       "args": [],
-      "generated_at": "2026-11-29T01:23:05Z",
+      "generated_at": "2026-11-29T04:41:53Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "wylder_skill",
@@ -34,16 +34,16 @@
         "R00926"
       ],
       "deep": [
-        "R01257",
+        "R00531",
         "R00128",
         "R00292"
       ],
       "score": {
         "damage": 40.44,
-        "sustain": 36.93,
+        "sustain": 33.75,
         "utility": 6.5,
-        "penalties": -16.85,
-        "total": 67.03
+        "penalties": -12.19,
+        "total": 68.5
       }
     },
     {
@@ -60,14 +60,14 @@
       "deep": [
         "R00162",
         "R00851",
-        "R02047"
+        "R01864"
       ],
       "score": {
         "damage": 20.69,
-        "sustain": 37.05,
+        "sustain": 43.15,
         "utility": 6.5,
-        "penalties": -3.5,
-        "total": 60.74
+        "penalties": -6.5,
+        "total": 63.85
       }
     }
   ]

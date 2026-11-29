@@ -38,30 +38,13 @@ class Config(Build):
     # Every other class (daggers included) dilutes twinblade drops.
     dormant_ok = {"Twinblades": 3}
     curse_penalty = {
-        "Taking Damage Causes Death Buildup": -15,  # low HP pool; instant kill
-        "Taking Damage Causes Sleep Buildup": -10,
-        "Taking Damage Causes Poison Buildup": -6,
-        "Taking Damage Causes Rot Buildup": -6,
-        "Taking Damage Causes Frost Buildup": -6,
-        "Taking Damage Causes Blood Loss Buildup": -6,
-        "Taking Damage Causes Madness Buildup": -6,
-        "Ultimate Art Charging Impaired": -5,  # Finale is a team tool here, not the loop
         "Reduced Intelligence and Dexterity": -3,  # Dex B is the main twinblade stat
         "Reduced Dexterity and Faith": -3,
         "Reduced Strength and Intelligence": -1.5,  # Str is half the twinblade scaling (Str D base)
         "Reduced Faith and Strength": -1.5,
-        "Reduced Rune Acquisition": -1,
         "Repeated Evasions Lower Damage Negation": -3,  # she double-dodges constantly (duchess.md)
-        "Reduced Damage Negation After Evading": -10,  # very bad: missed dodges hurt (CLAUDE.md)
-        "Reduced Damage Negation for Flask Usages": -2.5,
-        "Reduced Flask HP Restoration": -3,
         "Near Death Reduces Max HP": -3,
-        "All Resistances Down": -3,
-        "Lower Attack When Below Max HP": -6,  # fragile; rarely at full HP
-        "Poison Buildup When Below Max HP": -3.5,
-        "Rot Buildup When Below Max HP": -4,
         "Reduced Vigor and Arcane": 0,  # scored through curse_maxhp; Arcane minor
-        "Continuous HP Loss": -4,
     }
     curse_maxhp = RaiderCharged.curse_maxhp
 
