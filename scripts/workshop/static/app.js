@@ -347,7 +347,6 @@ function effectHtml(e, ctx, slotLabelSelf) {
 
 function relicHtml(r, ctx = {}) {
   if (!r) return `<div class="relic missing">Relic not in the DB</div>`;
-  const curses = r.effects.filter((e) => e.curse).length;
   const used = S.usage.get(r.id) || [];
   return `
     <div class="relic">
@@ -355,8 +354,6 @@ function relicHtml(r, ctx = {}) {
         <span class="chip c-${r.color}" title="${COLOR_NAMES[r.color]}"></span>
         <span class="rid" data-rid="${r.id}">${r.id}</span>
         <span class="rname">${esc(r.name)}</span>
-        ${r.kind === "deep" ? '<span class="badge kind">deep</span>' : ""}
-        ${curses ? `<span class="badge cursecount">${curses} curse${curses > 1 ? "s" : ""}</span>` : ""}
         ${ctx.showUsage && used.length ? `<span class="badge usage" title="${esc(used.join(", "))}">in ${used.length} loadout${used.length > 1 ? "s" : ""}</span>` : ""}
       </div>
       <ul class="effects">${r.effects.map((e) => effectHtml(e, { ...ctx, unverified: r.unverified })).join("")}</ul>

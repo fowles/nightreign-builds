@@ -126,8 +126,6 @@ body.picking .slots { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr
 .badge.unverified { color: var(--warn); border-style: dashed; }
 .badge.rally { color: var(--ok); border-color: #2f5c40; }
 .badge.dup { color: #9aa7d6; border-color: #3c4568; }
-.badge.cursecount { color: var(--bad); border-color: #6b2f2f; }
-.badge.kind { color: #b49ad6; border-color: #4b3c68; }
 .relic.missing { color: var(--bad); }
 
 /* ---------------------------------------------------------------- picker */
