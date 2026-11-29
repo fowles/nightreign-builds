@@ -3917,18 +3917,9 @@
    "kind": "standard",
    "nightfarer": "Duchess",
    "category": "Character-Specific",
-   "self_stacking": null,
-   "rollable": true,
-   "source": "patch"
-  },
-  {
-   "text": "[Duchess] Successive dagger attack reprises event upon nearby enemies",
-   "kind": "standard",
-   "nightfarer": "Duchess",
-   "category": "Character-Specific",
    "self_stacking": 0,
    "rollable": true,
-   "source": "game"
+   "source": "patch"
   },
   {
    "text": "[Duchess] Use Character Skill for Brief Invulnerability",
