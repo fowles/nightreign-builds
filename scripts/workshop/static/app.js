@@ -683,17 +683,23 @@ function candidates() {
     const delta = deltas ? deltas[r.id] : undefined;
     out.push({ r, fresh, curses, families, delta });
   }
-  const byDelta = (x) => (x.delta === undefined ? -Infinity : x.delta);
+  const by = (k) => (x) => (x.delta === undefined ? -Infinity : x.delta[k]);
+  const byDelta = (k) => (a, b) => by(k)(b) - by(k)(a) || by("total")(b) - by("total")(a) || b.fresh - a.fresh || a.r.id.localeCompare(b.r.id);
   const sorts = {
-    score: (a, b) => byDelta(b) - byDelta(a) || b.fresh - a.fresh || a.r.id.localeCompare(b.r.id),
+    score: byDelta("total"),
+    damage: byDelta("damage"),
+    sustain: byDelta("sustain"),
     new: (a, b) => b.fresh - a.fresh || a.curses - b.curses || a.r.id.localeCompare(b.r.id),
     curses: (a, b) => a.curses - b.curses || b.fresh - a.fresh || a.r.id.localeCompare(b.r.id),
     effects: (a, b) => b.r.effects.length - a.r.effects.length || a.curses - b.curses,
     id: (a, b) => a.r.id.localeCompare(b.r.id),
   };
-  out.sort(sorts[p.sort === "score" && !deltas ? "new" : p.sort] || sorts.new);
+  out.sort(sorts[DELTA_SORTS[p.sort] && !deltas ? "new" : p.sort] || sorts.new);
   return out;
 }
+
+/** Picker sorts by score change: sort key -> [delta part, column label]. */
+const DELTA_SORTS = { score: ["total", "score"], damage: ["damage", "dmg"], sustain: ["sustain", "sust"] };
 
 /** Identifies the loadout state and slot that picker deltas were computed for. */
 function deltaKey() {
@@ -769,7 +775,7 @@ function renderPicker(keepFocus = false) {
     <label><input type="checkbox" data-k="hideUsed"${p.hideUsed ? " checked" : ""}> hide relics in loadout</label>
     <label><input type="checkbox" data-k="anyColor"${p.anyColor ? " checked" : ""}> ignore slot color</label>
     <label>Sort <select data-k="sort">
-      ${st.scorer ? `<option value="score"${p.sort === "score" ? " selected" : ""}>score change</option>` : ""}
+      ${st.scorer ? Object.keys(DELTA_SORTS).map((k) => `<option value="${k}"${p.sort === k ? " selected" : ""}>${k} change</option>`).join("") : ""}
       <option value="new"${p.sort === "new" ? " selected" : ""}>most new effects</option>
       <option value="curses"${p.sort === "curses" ? " selected" : ""}>fewest curses</option>
       <option value="effects"${p.sort === "effects" ? " selected" : ""}>most effects</option>
@@ -783,10 +789,17 @@ function renderPicker(keepFocus = false) {
       <button id="picker-close" title="close (Esc)">✕</button>
     </header>
     ${filterControls(p, st.nightfarer, extra)}
-    <div class="count">${list.length} match${list.length === 1 ? "" : "es"}.${st.scorer ? ` Score change is the loadout's total if the relic goes here (scored as ${esc(st.scorer.config)}).` : ""} "New" counts effects not already in the other five slots.</div>`;
-  const deltaHtml = (d) => d === undefined
-    ? (st.scorer ? '<span class="delta muted" title="scoring…">…</span>' : "")
-    : `<span class="delta ${d > 0.05 ? "up" : d < -0.05 ? "down" : ""}" title="total score change if used here">${d > 0 ? "+" : d < 0 ? "−" : "±"}${fmt(Math.abs(d))}</span>`;
+    <div class="count">${list.length} match${list.length === 1 ? "" : "es"}.${st.scorer ? ` Score, damage and sustain changes are the loadout's if the relic goes here, scored as ${esc(st.scorer.config)}. Click one to sort by it.` : ""} "New" counts effects not already in the other five slots.</div>`;
+  const deltaHtml = (d) => {
+    if (!st.scorer) return "";
+    if (d === undefined) return '<span class="delta muted" title="scoring…">…</span>';
+    const cells = Object.entries(DELTA_SORTS).map(([k, [part, label]]) => {
+      const x = d[part];
+      const cls = `${x > 0.05 ? "up" : x < -0.05 ? "down" : ""}${p.sort === k ? " sorted" : ""}`;
+      return `<button class="delta ${cls}" data-sort="${k}" title="${part} change if used here (click to sort)"><span class="dlabel">${label}</span>${x > 0 ? "+" : x < 0 ? "−" : "±"}${fmt(Math.abs(x))}</button>`;
+    });
+    return `<div class="deltas">${cells.join("")}</div>`;
+  };
   const rows = list.slice(0, p.limit).map(({ r, fresh, families, delta }) => `
     <div class="cand${!fits(color, r) ? " offcolor" : ""}" data-rid="${r.id}">
       <div class="cand-side"><button class="use">Use</button>${deltaHtml(delta)}<span class="fresh" title="effects not already in the other five slots">+${fresh} new</span></div>
@@ -807,6 +820,9 @@ function renderPicker(keepFocus = false) {
   if ($("#more")) $("#more").onclick = () => { p.limit += PAGE; renderPicker(); };
   for (const el of root.querySelectorAll(".cand")) {
     el.querySelector(".use").onclick = () => useRelic(el.dataset.rid);
+    for (const b of el.querySelectorAll(".delta[data-sort]")) {
+      b.onclick = () => { p.sort = b.dataset.sort; p.limit = PAGE; renderPicker(); };
+    }
     for (const t of el.querySelectorAll(".etext")) {
       t.onclick = () => { p.q = `e:"${t.dataset.family}"`; p.limit = PAGE; renderPicker(true); };
     }

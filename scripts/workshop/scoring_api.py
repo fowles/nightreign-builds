@@ -121,8 +121,9 @@ def score(scorer, loadout):
 
 
 def candidates(scorer, loadout, slot, ids):
-    """Total-score change from putting each id into `slot` ({side, i}).
+    """Score change from putting each id into `slot` ({side, i}): the total and each part.
 
+    Returns {"base": {total, damage, ...}, "deltas": {id: {total, damage, ...}}}.
     Mirrors the editor: a relic already on the same side swaps places with the slot's relic.
     """
     build = build_for(scorer)
@@ -135,10 +136,11 @@ def candidates(scorer, loadout, slot, ids):
     side, i = slot["side"], slot["i"]
     current = {s: list(loadout.get(s, [None] * 3)) for s in SIDES}
 
-    def total(state):
-        return build.score([by_id[x] for s in SIDES for x in state[s] if x and x in by_id])
+    def parts(state):
+        p = build.breakdown([by_id[x] for s in SIDES for x in state[s] if x and x in by_id])
+        return {**p, "total": sum(p.values())}
 
-    base = total(current)
+    base = parts(current)
     deltas = {}
     for rid in ids[:2000]:
         if rid not in by_id:
@@ -148,8 +150,9 @@ def candidates(scorer, loadout, slot, ids):
         if rid in row and row.index(rid) != i:
             row[row.index(rid)] = row[i]
         row[i] = rid
-        deltas[rid] = round(total(state) - base, 4)
-    return {"base": round(base, 4), "deltas": deltas}
+        got = parts(state)
+        deltas[rid] = {k: round(got[k] - base[k], 4) for k in got}
+    return {"base": {k: round(v, 4) for k, v in base.items()}, "deltas": deltas}
 
 
 def loadout_scorer(build_file, loadout):

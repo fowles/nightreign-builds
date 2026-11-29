@@ -198,7 +198,10 @@ body.picking .slots { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr
 .delta.up { color: var(--ok); }
 .delta.down { color: var(--bad); }
 .delta.big { font-size: 18px; font-weight: 700; }
-.cand-side .delta { font-size: 13px; font-weight: 600; }
+.cand-side .deltas { display: flex; flex-direction: column; gap: 2px; }
+.cand-side .delta { font-size: 12px; font-weight: 600; background: none; border: 1px solid transparent; border-radius: 4px; padding: 0 4px; cursor: pointer; display: flex; justify-content: space-between; gap: 6px; min-width: 76px; }
+.cand-side .delta.sorted { border-color: var(--line); background: var(--panel-2); }
+.cand-side .delta .dlabel { color: var(--muted); font-weight: 400; }
 .fact.bad { border-color: #6b2f2f; color: var(--bad); }
 .report { font-size: 12px; margin: 0 0 8px; }
 .score.error { color: var(--bad); }

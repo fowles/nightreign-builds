@@ -190,9 +190,12 @@ class ServerTest(unittest.TestCase):
         current = lo["deep"][0]
         got = self.post("/api/score/candidates", {"scorer": lo["scorer"], "loadout": lo,
                                                   "slot": {"side": "deep", "i": 0}, "ids": [current, "R00128"]})
-        self.assertAlmostEqual(got["base"], lo["score"]["total"], delta=0.01)
-        self.assertAlmostEqual(got["deltas"][current], 0, delta=1e-9)
-        self.assertIn("R00128", got["deltas"])
+        self.assertAlmostEqual(got["base"]["total"], lo["score"]["total"], delta=0.01)
+        self.assertEqual(got["deltas"][current], {k: 0 for k in got["deltas"][current]})
+        d = got["deltas"]["R00128"]
+        self.assertEqual(set(d), {"total", "damage", "sustain", "utility", "penalties"})
+        parts = d["damage"] + d["sustain"] + d["utility"] + d["penalties"]
+        self.assertAlmostEqual(parts, d["total"], delta=1e-3)
 
     def test_scorers_for_nightfarer(self):
         got = json.loads(self.get("/api/scorers?nightfarer=Ironeye")[2])
