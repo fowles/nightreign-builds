@@ -1,6 +1,6 @@
 # Raider: Fists (Dormant Power Helps Discover Fists)
 
-> Run 2026-11-01 with `scripts/raider_fists.py`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights and Dormant Power tables at the top of the script. Re-checked 2026-11-28 on the new relic DB: both loadouts were unchanged. Re-run 2026-11-28 with defensive stacking (damage negation, poise and max HP copies now stack and multiply) and the data-tool sizes: the Forgotten Goblet stays on top at 80.1 (top score 80.7, was 71.5), now with three max-HP copies (R00813 and R01257 join R00823), and the Raider's Goblet alternative rises to 76.5. Re-scored 2026-11-29 after the shared curse table (melee/ranged split), which also picks up the `Partial HP Restoration +1`/`+2` stacking rule: the Forgotten Goblet pick is now R00162 + R02012 (the rally pair) with R00370 (80.1 → 83.8, 2 curses): R02012's rally +1 now stacks with R00162's +2, so it takes R01257's slot. The curse table itself didn't move the pick; it sinks the old top score's doubled `Reduced Rune Acquisition` (now −6). Rules from CLAUDE.md:
+> Run 2026-11-01 with `scripts/raider_fists.py`. It reuses the scoring engine in `scripts/raider_charged.py` and overrides the coverage, weights and Dormant Power tables at the top of the script. Re-checked 2026-11-28 on the new relic DB: both loadouts were unchanged. Re-run 2026-11-28 with defensive stacking (damage negation, poise and max HP copies now stack and multiply) and the data-tool sizes: the Forgotten Goblet stays on top at 80.1 (top score 80.7, was 71.5), now with three max-HP copies (R00813 and R01257 join R00823), and the Raider's Goblet alternative rises to 76.5. Re-scored 2026-11-29 after the shared curse table (melee/ranged split), which also picks up the `Partial HP Restoration +1`/`+2` stacking rule: the Forgotten Goblet pick is now R00162 + R02012 (the rally pair) with R00370 (80.1 → 83.8, 2 curses): R02012's rally +1 now stacks with R00162's +2, so it takes R01257's slot. The curse table itself didn't move the pick; it sinks the old top score's doubled `Reduced Rune Acquisition` (now −6). Re-run 2026-11-29 with the joint six-slot local search (greedy seeds, then the best single and two-slot swaps across both sides, every candidate scored exactly; not proven optimal), which replaced the split normal/deep search: the Forgotten Goblet pick is unchanged, the Raider's Goblet alternative takes R00535 + R00266 on the deep side (76.5 → 77.2), and the Scadutree Grail only swaps to a tied Fists Dormant Power relic (67.9 either way). Rules from CLAUDE.md:
 > - Attack buffs stack and multiply. Weapon-class buffs each cover only their class's share of damage.
 > - **Self-sustain is one effective-HP product:** eHP = (1 + max HP) × (1 + heals ÷ budget) ÷ damage taken. Max HP, negation and poise copies stack and multiply; heals count highest tier only, except rally +1 and +2, which stack (≈ 2.53 bars).
 > - Damage and sustain share one scale: 0.4 points per 1% of total damage or of effective HP.
@@ -31,14 +31,14 @@
 
 **Goal:** Raider starts on his Greataxe while the Fists Dormant Power steers drops toward fists (Caestus, Spiked Caestus, Star Fist, Iron Ball, Katar). Once one drops, he two-hands it for fast strike chains between Retaliate counters. Every quick hit after taking damage triggers rally.
 
-**Fist relics don't make the cut.** You own 13 relics with fist effects: `Improved Fist Attack Power` ×4, `3+ Fists Equipped` ×2, `HP Restoration upon Fist Attacks` ×4, and `FP Restoration upon Fist Attacks` ×3. Each is worth only about 2–5 points, because it covers just the fist share of damage and its size is guessed. None of them beats the rally, max HP and negation relics for a slot. The fist identity comes from the Dormant Power and the weapon you pick up, not from relic stats. Carrying the Dormant Power costs about **10 points** against the charged-sustain build on the same vessel (93.5 → 83.8, the same loadout with R00370 in place of R00851's third max-HP copy and Physical Attack Up +2).
+**Fist relics don't make the cut.** You own 13 relics with fist effects: `Improved Fist Attack Power` ×4, `3+ Fists Equipped` ×2, `HP Restoration upon Fist Attacks` ×4, and `FP Restoration upon Fist Attacks` ×3. Each is worth only about 2–5 points, because it covers just the fist share of damage and its size is guessed. None of them beats the rally, max HP and negation relics for a slot. The fist identity comes from the Dormant Power and the weapon you pick up, not from relic stats. Carrying the Dormant Power costs about **10 points** against the charged-sustain build on the same vessel (its 3-curse 93.5 version → 83.8, the same loadout with R00370 in place of R00851's third max-HP copy and Physical Attack Up +2; its 6-curse top pick scores 94.5).
 
 Best loadout per vessel (all carry rally and a Fists Dormant Power):
 
 | Vessel | Total | Damage | Sustain | Utility | Penalties |
 |---|---|---|---|---|---|
 | Forgotten Raider's Goblet | 83.8 | 8.0 | 71.8 | 5.5 | −1.5 |
-| Raider's Goblet | 76.5 | 13.8 | 62.7 | 5.5 | −5.4 |
+| Raider's Goblet | 77.2 | 8.0 | 66.2 | 5.5 | −2.5 |
 | Soot-Covered Raider's Urn | 71.0 | 8.0 | 54.0 | 10.0 | −1.0 |
 | Raider's Urn | 70.5 | 10.0 | 54.0 | 8.5 | −2.0 |
 | Raider's Chalice | 69.6 | 13.8 | 55.9 | 5.5 | −5.6 |
@@ -59,7 +59,7 @@ Utility (Art gauge, cooldowns), poise, stance-breaking and flat curse penalties 
 
 ## Best: Forgotten Raider's Goblet (Normal Y B R / Deep R G W)
 
-**Score 83.8:** damage 8.0, sustain 71.8, utility 5.5, penalties −1.5. The vessel's top score: the [charged-sustain](raider-charged-sustain.md) pick with the Fists Dormant Power in place of R00851, carrying the rally pair with only 2 curses.
+**Score 83.8:** damage 8.0, sustain 71.8, utility 5.5, penalties −1.5. The vessel's top score: the [charged-sustain](raider-charged-sustain.md) build's 3-curse version with the Fists Dormant Power in place of R00851, carrying the rally pair with only 2 curses.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
@@ -84,27 +84,29 @@ Utility (Art gauge, cooldowns), poise, stance-breaking and flat curse penalties 
 
 **Trade-offs:** the most survivable fist loadout, but damage is thin: Night Invader alone, no `Physical Attack Up` and no fist attack power. It gives up R00851's third max-HP copy and `Physical Attack Up +2` for the Dormant Power.
 
-## Alternative: Raider's Goblet (Normal R B Y / Deep R B Y), damage-leaning
+## Alternative: Raider's Goblet (Normal R B Y / Deep R B Y)
 
-**Score 76.5:** damage 13.8, sustain 62.7, utility 5.5, penalties −5.4. Unchanged by the shared table. It trails the best by 7.3 points, with 2 curses as well, but more damage: `Physical Attack Up +4` with no low-HP attack curse.
+**Score 77.2:** damage 8.0, sustain 66.2, utility 5.5, penalties −2.5. It trails the best by 6.6 points, with 2 curses as well. The joint search replaced the previous alternative's R01860 and R00128 with R00535 and R00266 (76.5 → 77.2): the Retaliate debuff and rally +2 move onto one relic, and physical negation replaces `Physical Attack Up +4` and the Vigor curse.
 
 | Slot | Relic | Effects (curse attached) |
 |---|---|---|
 | Normal R | **R00813** Night of the Fathom | Increased Maximum HP; Flask Also Heals Allies; Items confer effect to all nearby allies |
 | Normal B | **R00823** Dark Night of the Fathom | Increased Maximum HP; Continuous HP Recovery; Slowly restore HP for self and nearby allies when HP is low |
 | Normal Y | **R00156** Polished Luminous Scene | Attack power increased for each Night Invader defeated; Ultimate Art Auto Charge +3 |
-| Deep R | **R01860** Deep Grand Burning Scene | [Raider] Hit With Character Skill to Reduce Enemy Attack Power; Opaline Bubbletear in possession at start of expedition *(scored 0)*; Improved Damage Negation at Low HP |
+| Deep R | **R00535** Deep Polished Burning Scene | [Raider] Hit With Character Skill to Reduce Enemy Attack Power; Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Continuous HP Loss)* |
 | Deep B | **R01158** Deep Grand Drizzly Scene | [Undertaker] Executing Art readies Character Skill *(wasted on Raider)*; FP Restoration upon Flail Attacks *(off-focus, 0)*; **Dormant Power Helps Discover Fists** |
-| Deep Y | **R00128** Deep Polished Luminous Scene | Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Reduced Vigor and Arcane)*; Physical Attack Up +4 *(curse: Reduced Intelligence and Dexterity)* |
+| Deep Y | **R00266** Deep Polished Luminous Scene | Improved Sorceries *(off-focus, 0)*; Improved Physical Damage Negation +2 *(curse: Reduced Dexterity and Faith)* |
 
-- **Curses: 2.** Reduced Vigor and Arcane is a real cost: Vigor is A, and it's scored as about −5% max HP inside the eHP product (Arcane is free). Reduced Intelligence and Dexterity is near-free, with a small Dex cost on Dex-scaling fists.
+- **Curses: 2, no duplicates.** Continuous HP Loss (−2) is offset by R00823's `Continuous HP Recovery`; without that regen it would be debilitating. Reduced Dexterity and Faith is near-free (−0.5), with a small Dex cost on Dex-scaling fists.
 - **Dormant Powers:** one, **Fists** (R01158).
 - **`unverified_effect` flags:** none.
-- **Rally:** R00128 (+2).
+- **Rally:** R00535 (+2).
+- **Runner-up (76.9, 2 curses):** **R00191** Deep Polished Luminous Scene ([Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies *(wasted on Raider)*; Increased Maximum HP *(curse: All Resistances Down)*) in Deep Y: a third max-HP copy for All Resistances Down.
+- **Damage-leaning version (76.5, 2 curses):** the previous pick, **R01860** Deep Grand Burning Scene ([Raider] Hit With Character Skill to Reduce Enemy Attack Power; Opaline Bubbletear in possession at start of expedition *(scored 0)*; Improved Damage Negation at Low HP) / R01158 / **R00128** Deep Polished Luminous Scene (Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Reduced Vigor and Arcane)*; Physical Attack Up +4 *(curse: Reduced Intelligence and Dexterity)*). Damage 13.8 from `Physical Attack Up +4`, but the Vigor curse costs about 5% max HP.
 
-**Loop:** the same as the best loadout, with R01860's Retaliate debuff (−13% enemy damage for 13 s) and low-HP negation.
+**Loop:** the same as the best loadout, with R00535's Retaliate debuff (−13% enemy damage for 13 s) and physical negation +2 from R00266. R00823's regen pays for R00535's HP drain.
 
-**Trade-offs:** rally +2 alone against the pair, no improved flasks, and about 5% less max HP from the Vigor curse, so about 9 sustain points less.
+**Trade-offs:** rally +2 alone against the pair, and no improved flasks, so about 6 sustain points less. Damage is as thin as the pick's: Night Invader alone.
 
 ## Unknowns
 

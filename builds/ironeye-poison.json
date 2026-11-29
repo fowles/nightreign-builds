@@ -11,7 +11,7 @@
         "--build",
         "poison"
       ],
-      "generated_at": "2026-11-29T04:58:13Z",
+      "generated_at": "2026-11-29T16:44:26Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "ironeye",
@@ -25,6 +25,30 @@
     }
   ],
   "loadouts": [
+    {
+      "variant": "default",
+      "vessel": "Forgotten Ironeye's Goblet",
+      "rank": 1,
+      "normal_colors": "YBR",
+      "deep_colors": "YGW",
+      "normal": [
+        "R00492",
+        "R00823",
+        "R01911"
+      ],
+      "deep": [
+        "R01530",
+        "R01257",
+        "R00969"
+      ],
+      "score": {
+        "damage": 14.4,
+        "sustain": 37.62,
+        "utility": 9.5,
+        "penalties": -5.0,
+        "total": 56.52
+      }
+    },
     {
       "variant": "default",
       "vessel": "Ironeye's Chalice",
@@ -51,38 +75,14 @@
     },
     {
       "variant": "default",
-      "vessel": "Forgotten Ironeye's Goblet",
-      "rank": 1,
-      "normal_colors": "YBR",
-      "deep_colors": "YGW",
-      "normal": [
-        "R00156",
-        "R00941",
-        "R00826"
-      ],
-      "deep": [
-        "R00914",
-        "R01257",
-        "R01283"
-      ],
-      "score": {
-        "damage": 40.9,
-        "sustain": 14.03,
-        "utility": 9.5,
-        "penalties": -9.0,
-        "total": 55.43
-      }
-    },
-    {
-      "variant": "default",
       "vessel": "Ironeye's Urn",
       "rank": 1,
       "normal_colors": "YGG",
       "deep_colors": "YGG",
       "normal": [
         "R00156",
-        "R00066",
-        "R00911"
+        "R00911",
+        "R00066"
       ],
       "deep": [
         "R00914",
@@ -106,7 +106,7 @@
       "normal": [
         "R01911",
         "R00823",
-        "R00492"
+        "R02048"
       ],
       "deep": [
         "R01667",
@@ -128,14 +128,14 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
-        "R00826",
         "R01041",
-        "R01911"
+        "R01911",
+        "R00826"
       ],
       "deep": [
         "R00281",
-        "R00851",
-        "R01430"
+        "R01430",
+        "R00851"
       ],
       "score": {
         "damage": 29.15,
@@ -153,13 +153,13 @@
       "deep_colors": "BYY",
       "normal": [
         "R00842",
-        "R00156",
-        "R00955"
+        "R00955",
+        "R00156"
       ],
       "deep": [
         "R01283",
-        "R00914",
-        "R02132"
+        "R02132",
+        "R00914"
       ],
       "score": {
         "damage": 36.49,
@@ -181,8 +181,8 @@
         "R00066"
       ],
       "deep": [
-        "R00969",
         "R01283",
+        "R00969",
         "R01257"
       ],
       "score": {
@@ -200,13 +200,13 @@
       "normal_colors": "GGY",
       "deep_colors": "BBR",
       "normal": [
-        "R00066",
         "R00911",
+        "R00066",
         "R00156"
       ],
       "deep": [
-        "R00562",
         "R01283",
+        "R00562",
         "R01430"
       ],
       "score": {
@@ -224,13 +224,13 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
-        "R00066",
+        "R01392",
         "R00911",
-        "R01392"
+        "R00066"
       ],
       "deep": [
-        "R01257",
         "R02108",
+        "R01257",
         "R02145"
       ],
       "score": {
@@ -273,13 +273,13 @@
       "deep_colors": "BBB",
       "normal": [
         "R00823",
-        "R00842",
-        "R00941"
+        "R00941",
+        "R00842"
       ],
       "deep": [
-        "R00562",
+        "R01283",
         "R00969",
-        "R01283"
+        "R00562"
       ],
       "score": {
         "damage": 15.38,

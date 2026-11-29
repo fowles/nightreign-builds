@@ -11,7 +11,7 @@
         "--build",
         "general"
       ],
-      "generated_at": "2026-11-29T05:04:04Z",
+      "generated_at": "2026-11-29T16:44:23Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "revenant_incant",
@@ -56,19 +56,19 @@
       "normal_colors": "YBB",
       "deep_colors": "GGR",
       "normal": [
-        "R00817",
+        "R02010",
         "R00823",
         "R01299"
       ],
       "deep": [
-        "R00454",
         "R01257",
+        "R00454",
         "R00851"
       ],
       "score": {
         "damage": 9.85,
-        "sustain": 40.81,
-        "utility": 8.89,
+        "sustain": 36.81,
+        "utility": 12.89,
         "penalties": -5.5,
         "total": 54.05
       }
@@ -81,20 +81,20 @@
       "deep_colors": "BBY",
       "normal": [
         "R00823",
-        "R01299",
-        "R00817"
+        "R01005",
+        "R00156"
       ],
       "deep": [
-        "R00367",
         "R00969",
-        "R01666"
+        "R01056",
+        "R02189"
       ],
       "score": {
-        "damage": 6.4,
-        "sustain": 42.55,
-        "utility": 9.0,
-        "penalties": -5.5,
-        "total": 52.45
+        "damage": 6.93,
+        "sustain": 52.03,
+        "utility": 2.59,
+        "penalties": -8.5,
+        "total": 53.04
       }
     },
     {
@@ -105,8 +105,8 @@
       "deep_colors": "YGW",
       "normal": [
         "R01924",
-        "R00813",
-        "R02060"
+        "R02060",
+        "R00813"
       ],
       "deep": [
         "R02189",
@@ -133,8 +133,8 @@
         "R00156"
       ],
       "deep": [
-        "R00851",
         "R02165",
+        "R00851",
         "R02189"
       ],
       "score": {
@@ -152,13 +152,13 @@
       "normal_colors": "RRG",
       "deep_colors": "RRG",
       "normal": [
-        "R00813",
         "R02060",
+        "R00813",
         "R01924"
       ],
       "deep": [
-        "R00162",
         "R00851",
+        "R00162",
         "R01257"
       ],
       "score": {
@@ -177,20 +177,20 @@
       "deep_colors": "BBB",
       "normal": [
         "R00823",
-        "R01299",
-        "R01926"
+        "R01926",
+        "R01299"
       ],
       "deep": [
         "R00969",
-        "R01896",
-        "R01950"
+        "R01056",
+        "R01896"
       ],
       "score": {
-        "damage": 12.93,
-        "sustain": 38.41,
+        "damage": 10.57,
+        "sustain": 41.58,
         "utility": 3.0,
-        "penalties": -7.0,
-        "total": 47.34
+        "penalties": -7.5,
+        "total": 47.65
       }
     },
     {
@@ -206,8 +206,8 @@
       ],
       "deep": [
         "R00851",
-        "R01666",
-        "R02189"
+        "R02189",
+        "R01666"
       ],
       "score": {
         "damage": 6.85,
@@ -224,13 +224,13 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
+        "R02060",
         "R00813",
-        "R01041",
-        "R02060"
+        "R01041"
       ],
       "deep": [
-        "R00851",
         "R01686",
+        "R00851",
         "R02165"
       ],
       "score": {
@@ -249,20 +249,20 @@
       "deep_colors": "YYY",
       "normal": [
         "R00156",
-        "R01357",
+        "R00816",
         "R02183"
       ],
       "deep": [
         "R00475",
-        "R01946",
+        "R01680",
         "R02189"
       ],
       "score": {
-        "damage": 6.4,
-        "sustain": 23.93,
-        "utility": 12.85,
-        "penalties": -3.0,
-        "total": 40.18
+        "damage": 14.15,
+        "sustain": 17.16,
+        "utility": 13.67,
+        "penalties": -4.0,
+        "total": 40.98
       }
     },
     {
@@ -272,14 +272,14 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
+        "R01924",
         "R01101",
-        "R01182",
-        "R01924"
+        "R02063"
       ],
       "deep": [
-        "R00454",
         "R01257",
-        "R02108"
+        "R02108",
+        "R00454"
       ],
       "score": {
         "damage": 9.55,

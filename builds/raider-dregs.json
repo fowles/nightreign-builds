@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_dregs.py",
       "args": [],
-      "generated_at": "2026-11-29T05:11:07Z",
+      "generated_at": "2026-11-29T16:43:55Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",
@@ -25,7 +25,7 @@
         "--min-rally",
         "2"
       ],
-      "generated_at": "2026-11-29T05:13:06Z",
+      "generated_at": "2026-11-29T16:44:26Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_dregs",
@@ -141,8 +141,8 @@
       "deep_colors": "RRR",
       "normal": [
         "R00813",
-        "R00844",
-        "R01915"
+        "R01915",
+        "R00844"
       ],
       "deep": [
         "R00535",
@@ -285,8 +285,8 @@
       "deep_colors": "RRR",
       "normal": [
         "R00813",
-        "R00844",
-        "R01915"
+        "R01915",
+        "R00844"
       ],
       "deep": [
         "R00535",

@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_fists.py",
       "args": [],
-      "generated_at": "2026-11-29T05:03:09Z",
+      "generated_at": "2026-11-29T16:44:03Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_fists",
@@ -53,16 +53,16 @@
         "R00156"
       ],
       "deep": [
-        "R01860",
+        "R00535",
         "R01158",
-        "R00128"
+        "R00266"
       ],
       "score": {
-        "damage": 13.76,
-        "sustain": 62.67,
+        "damage": 8.0,
+        "sustain": 66.24,
         "utility": 5.5,
-        "penalties": -5.43,
-        "total": 76.5
+        "penalties": -2.5,
+        "total": 77.24
       }
     },
     {
@@ -97,13 +97,13 @@
       "deep_colors": "RGG",
       "normal": [
         "R00813",
-        "R00890",
-        "R01101"
+        "R01101",
+        "R00890"
       ],
       "deep": [
         "R00162",
-        "R00594",
-        "R02012"
+        "R02012",
+        "R00594"
       ],
       "score": {
         "damage": 10.0,
@@ -126,8 +126,8 @@
       ],
       "deep": [
         "R00370",
-        "R00128",
-        "R00266"
+        "R00266",
+        "R00128"
       ],
       "score": {
         "damage": 13.76,
@@ -145,13 +145,13 @@
       "deep_colors": "RRR",
       "normal": [
         "R00813",
-        "R01041",
-        "R01915"
+        "R01915",
+        "R01041"
       ],
       "deep": [
         "R00162",
         "R01860",
-        "R02142"
+        "R00370"
       ],
       "score": {
         "damage": 8.0,
@@ -192,13 +192,13 @@
       "normal_colors": "BBB",
       "deep_colors": "BBB",
       "normal": [
-        "R00823",
         "R01119",
+        "R00823",
         "R01299"
       ],
       "deep": [
-        "R00467",
         "R00485",
+        "R00467",
         "R01093"
       ],
       "score": {
@@ -216,14 +216,14 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
-        "R00890",
         "R01101",
+        "R00890",
         "R01924"
       ],
       "deep": [
-        "R00594",
+        "R02012",
         "R01949",
-        "R02012"
+        "R00594"
       ],
       "score": {
         "damage": 10.0,

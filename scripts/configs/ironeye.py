@@ -325,6 +325,8 @@ class Config(Build):
         opts.bucket = lambda combo: 0
         opts.buckets = 1
         opts.also = ((isa_copies, args.keep // 4),)
+        if self.params["min_isa"]:
+            opts.shortfall = (lambda rs: max(0, self.params["min_isa"] - isa_copies(rs)),)
         return opts
 
     def summary_flags(self, relics):

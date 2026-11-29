@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/guardian_sustain.py",
       "args": [],
-      "generated_at": "2026-11-29T04:59:10Z",
+      "generated_at": "2026-11-29T16:44:04Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "guardian_sustain",
@@ -48,21 +48,45 @@
       "normal_colors": "GBB",
       "deep_colors": "RBW",
       "normal": [
-        "R01284",
+        "R01101",
         "R00823",
         "R01922"
       ],
       "deep": [
-        "R00851",
-        "R00212",
-        "R01527"
+        "R00437",
+        "R00306",
+        "R01257"
       ],
       "score": {
-        "damage": 9.4,
-        "sustain": 99.26,
-        "utility": 11.0,
-        "penalties": -15.5,
-        "total": 104.16
+        "damage": 27.9,
+        "sustain": 80.29,
+        "utility": 9.0,
+        "penalties": -12.0,
+        "total": 105.2
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Guardian's Urn",
+      "rank": 1,
+      "normal_colors": "RYY",
+      "deep_colors": "RYY",
+      "normal": [
+        "R00813",
+        "R00156",
+        "R00151"
+      ],
+      "deep": [
+        "R00162",
+        "R01527",
+        "R00211"
+      ],
+      "score": {
+        "damage": 17.88,
+        "sustain": 71.55,
+        "utility": 20.0,
+        "penalties": -7.5,
+        "total": 101.93
       }
     },
     {
@@ -72,8 +96,8 @@
       "normal_colors": "YYR",
       "deep_colors": "GGB",
       "normal": [
-        "R00156",
         "R01914",
+        "R00156",
         "R00813"
       ],
       "deep": [
@@ -101,8 +125,8 @@
         "R01284"
       ],
       "deep": [
-        "R00212",
         "R01318",
+        "R00212",
         "R01257"
       ],
       "score": {
@@ -115,50 +139,26 @@
     },
     {
       "variant": "default",
-      "vessel": "Guardian's Urn",
-      "rank": 1,
-      "normal_colors": "RYY",
-      "deep_colors": "RYY",
-      "normal": [
-        "R00813",
-        "R00156",
-        "R00901"
-      ],
-      "deep": [
-        "R00162",
-        "R00211",
-        "R01527"
-      ],
-      "score": {
-        "damage": 8.0,
-        "sustain": 78.23,
-        "utility": 20.0,
-        "penalties": -7.5,
-        "total": 98.73
-      }
-    },
-    {
-      "variant": "default",
       "vessel": "Giant's Cradle Grail",
       "rank": 1,
       "normal_colors": "BBB",
       "deep_colors": "BBB",
       "normal": [
+        "R01922",
         "R00115",
-        "R00823",
-        "R01922"
+        "R00823"
       ],
       "deep": [
         "R00212",
         "R01318",
-        "R01755"
+        "R00969"
       ],
       "score": {
         "damage": 7.0,
-        "sustain": 84.71,
-        "utility": 12.0,
-        "penalties": -6.0,
-        "total": 97.71
+        "sustain": 99.83,
+        "utility": 9.0,
+        "penalties": -18.0,
+        "total": 97.83
       }
     },
     {
@@ -198,8 +198,8 @@
       ],
       "deep": [
         "R00128",
-        "R00531",
-        "R01257"
+        "R01257",
+        "R00531"
       ],
       "score": {
         "damage": 35.94,
@@ -216,14 +216,14 @@
       "normal_colors": "YYY",
       "deep_colors": "YYY",
       "normal": [
-        "R00151",
+        "R00876",
         "R00156",
-        "R00876"
+        "R00151"
       ],
       "deep": [
         "R00128",
-        "R00211",
-        "R01527"
+        "R01527",
+        "R00211"
       ],
       "score": {
         "damage": 29.68,
@@ -240,9 +240,9 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
-        "R00813",
+        "R02001",
         "R01041",
-        "R02001"
+        "R00813"
       ],
       "deep": [
         "R00437",
@@ -264,14 +264,14 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
-        "R01101",
         "R01182",
-        "R01284"
+        "R01284",
+        "R01101"
       ],
       "deep": [
         "R00531",
-        "R01257",
-        "R01999"
+        "R01999",
+        "R01257"
       ],
       "score": {
         "damage": 28.71,

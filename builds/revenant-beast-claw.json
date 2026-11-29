@@ -13,7 +13,7 @@
         "--min-focus",
         "3"
       ],
-      "generated_at": "2026-11-29T05:03:27Z",
+      "generated_at": "2026-11-29T16:44:39Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "revenant_incant",
@@ -35,8 +35,8 @@
       "deep_colors": "GGR",
       "normal": [
         "R00156",
-        "R00823",
-        "R01883"
+        "R01883",
+        "R00823"
       ],
       "deep": [
         "R01257",
@@ -83,8 +83,8 @@
       "deep_colors": "YGW",
       "normal": [
         "R01143",
-        "R00813",
-        "R01915"
+        "R01915",
+        "R00813"
       ],
       "deep": [
         "R01638",
@@ -106,13 +106,13 @@
       "normal_colors": "RRG",
       "deep_colors": "RRG",
       "normal": [
-        "R00813",
         "R01915",
+        "R00813",
         "R01143"
       ],
       "deep": [
-        "R00249",
         "R00851",
+        "R00249",
         "R01257"
       ],
       "score": {
@@ -135,8 +135,8 @@
         "R00156"
       ],
       "deep": [
-        "R00125",
         "R00616",
+        "R00125",
         "R01638"
       ],
       "score": {
@@ -202,14 +202,14 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
+        "R01220",
         "R01101",
-        "R01143",
-        "R01220"
+        "R01143"
       ],
       "deep": [
-        "R00454",
         "R01257",
-        "R02075"
+        "R02075",
+        "R00454"
       ],
       "score": {
         "damage": 23.03,
@@ -226,14 +226,14 @@
       "normal_colors": "BBB",
       "deep_colors": "BBB",
       "normal": [
+        "R01883",
         "R00823",
-        "R01299",
-        "R01883"
+        "R01299"
       ],
       "deep": [
-        "R00125",
+        "R00921",
         "R00616",
-        "R00921"
+        "R00125"
       ],
       "score": {
         "damage": 17.83,
@@ -250,9 +250,9 @@
       "normal_colors": "RRR",
       "deep_colors": "RRR",
       "normal": [
+        "R02060",
         "R00813",
-        "R01080",
-        "R02060"
+        "R01080"
       ],
       "deep": [
         "R00249",
@@ -274,9 +274,9 @@
       "normal_colors": "YYY",
       "deep_colors": "YYY",
       "normal": [
+        "R02183",
         "R00156",
-        "R01762",
-        "R02183"
+        "R01762"
       ],
       "deep": [
         "R00128",

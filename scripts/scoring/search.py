@@ -1,4 +1,6 @@
-"""Six-slot loadout search: shortlist relics per slot, score triples per side, cross them.
+"""Split six-slot loadout search (`--algo split`): shortlist relics per slot, score triples
+per side, cross them. The default search is scoring/local.py, a joint local search over
+all six slots; this one is kept for comparison, and for `seat` and SearchOpts.
 
 Ordering is deterministic: relics keep DB order among equal ranks and triples
 keep generation order among equal scores (stable sorts), so the same input
@@ -40,6 +42,9 @@ class SearchOpts:
     # shortlist rank and triple rank (not to the reported score), so qualifying
     # relics survive the per-slot and per-side cuts.
     prefer: tuple = ()
+    # Local search only (scoring/local.py): functions over all six relics giving how far a
+    # count requirement is from being met (0 = met), so the climb can see progress toward it.
+    shortfall: tuple = ()
 
 
 PREFER = 100.0

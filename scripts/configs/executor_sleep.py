@@ -244,6 +244,7 @@ class Config(Build):
         # Engine relics are always candidates, whatever their solo score.
         opts.always = lambda r: r.has(REGEN) or SLEEP in r.curses or ARD in r.curses
         opts.require_deep = (self.engine_ok,)
+        opts.shortfall = (lambda rs: max(0, self.params["min_engine"] - engine_count([r for r in rs if r.kind == "deep"])),)
         return opts
 
     def summary_flags(self, relics):

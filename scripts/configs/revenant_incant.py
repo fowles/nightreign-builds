@@ -340,6 +340,7 @@ class Config(Build):
             opts.require_normal = (lambda n: any(self.want in converters(r) for r in n),)
         if self.params["min_focus"]:
             opts.require_all = (lambda rs: focus_count(rs, build) >= self.params["min_focus"],)
+            opts.shortfall = (lambda rs: max(0, self.params["min_focus"] - focus_count(rs, build)),)
         return opts
 
     def summary_flags(self, relics):

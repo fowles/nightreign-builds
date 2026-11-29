@@ -8,7 +8,7 @@
       "variant": "default",
       "script": "scripts/raider_charged.py",
       "args": [],
-      "generated_at": "2026-11-29T05:04:34Z",
+      "generated_at": "2026-11-29T16:44:02Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "raider_charged",
@@ -29,16 +29,16 @@
         "R00813"
       ],
       "deep": [
-        "R00851",
-        "R02012",
-        "R00162"
+        "R00535",
+        "R01257",
+        "R00462"
       ],
       "score": {
-        "damage": 10.88,
-        "sustain": 82.61,
+        "damage": 13.76,
+        "sustain": 91.2,
         "utility": 5.5,
-        "penalties": -5.5,
-        "total": 93.49
+        "penalties": -16.0,
+        "total": 94.46
       }
     },
     {
@@ -53,16 +53,40 @@
         "R00156"
       ],
       "deep": [
-        "R01860",
+        "R00535",
         "R00467",
-        "R00128"
+        "R00266"
       ],
       "score": {
-        "damage": 19.4,
-        "sustain": 71.63,
+        "damage": 13.04,
+        "sustain": 75.52,
         "utility": 5.5,
-        "penalties": -11.88,
-        "total": 84.66
+        "penalties": -8.5,
+        "total": 85.56
+      }
+    },
+    {
+      "variant": "default",
+      "vessel": "Raider's Chalice",
+      "rank": 1,
+      "normal_colors": "RRW",
+      "deep_colors": "RYY",
+      "normal": [
+        "R00813",
+        "R01915",
+        "R00823"
+      ],
+      "deep": [
+        "R00535",
+        "R00266",
+        "R00191"
+      ],
+      "score": {
+        "damage": 0.0,
+        "sustain": 86.81,
+        "utility": 0.5,
+        "penalties": -5.5,
+        "total": 81.81
       }
     },
     {
@@ -73,8 +97,8 @@
       "deep_colors": "RGG",
       "normal": [
         "R00813",
-        "R00890",
-        "R01101"
+        "R01101",
+        "R00890"
       ],
       "deep": [
         "R00162",
@@ -91,30 +115,6 @@
     },
     {
       "variant": "default",
-      "vessel": "Raider's Chalice",
-      "rank": 1,
-      "normal_colors": "RRW",
-      "deep_colors": "RYY",
-      "normal": [
-        "R00813",
-        "R01915",
-        "R00823"
-      ],
-      "deep": [
-        "R00162",
-        "R00191",
-        "R00266"
-      ],
-      "score": {
-        "damage": 0.0,
-        "sustain": 83.33,
-        "utility": 0.5,
-        "penalties": -4.0,
-        "total": 79.83
-      }
-    },
-    {
-      "variant": "default",
       "vessel": "Soot-Covered Raider's Urn",
       "rank": 1,
       "normal_colors": "BBG",
@@ -126,15 +126,15 @@
       ],
       "deep": [
         "R00467",
-        "R01093",
+        "R00969",
         "R01257"
       ],
       "score": {
         "damage": 19.4,
-        "sustain": 62.91,
+        "sustain": 74.95,
         "utility": 10.0,
-        "penalties": -15.0,
-        "total": 77.32
+        "penalties": -26.5,
+        "total": 77.86
       }
     },
     {
@@ -145,13 +145,13 @@
       "deep_colors": "RRR",
       "normal": [
         "R00813",
-        "R01041",
-        "R01915"
+        "R01915",
+        "R01041"
       ],
       "deep": [
         "R00162",
-        "R00685",
-        "R01860"
+        "R01860",
+        "R00685"
       ],
       "score": {
         "damage": 8.0,
@@ -192,13 +192,13 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
-        "R00890",
         "R01101",
+        "R00890",
         "R01924"
       ],
       "deep": [
-        "R01949",
         "R02012",
+        "R01949",
         "R02108"
       ],
       "score": {
@@ -216,14 +216,14 @@
       "normal_colors": "GGR",
       "deep_colors": "YBB",
       "normal": [
-        "R00890",
         "R01101",
+        "R00890",
         "R00813"
       ],
       "deep": [
         "R00128",
-        "R00449",
-        "R00467"
+        "R00467",
+        "R00449"
       ],
       "score": {
         "damage": 21.4,
@@ -246,8 +246,8 @@
       ],
       "deep": [
         "R00467",
-        "R00545",
-        "R01437"
+        "R01437",
+        "R00545"
       ],
       "score": {
         "damage": 25.64,

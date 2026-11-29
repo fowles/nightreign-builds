@@ -13,7 +13,7 @@
         "--min-focus",
         "3"
       ],
-      "generated_at": "2026-11-29T05:03:54Z",
+      "generated_at": "2026-11-29T16:44:38Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "revenant_incant",
@@ -35,13 +35,13 @@
       "deep_colors": "RYY",
       "normal": [
         "R00813",
-        "R00156",
-        "R01840"
+        "R01840",
+        "R00156"
       ],
       "deep": [
         "R00175",
-        "R01228",
-        "R01259"
+        "R01259",
+        "R01228"
       ],
       "score": {
         "damage": 18.63,
@@ -60,19 +60,19 @@
       "normal": [
         "R00823",
         "R01880",
-        "R02106"
+        "R00156"
       ],
       "deep": [
         "R01086",
-        "R01228",
-        "R00454"
+        "R01259",
+        "R00342"
       ],
       "score": {
-        "damage": 9.88,
-        "sustain": 28.8,
+        "damage": 16.06,
+        "sustain": 29.36,
         "utility": 6.0,
-        "penalties": -6.5,
-        "total": 38.18
+        "penalties": -12.0,
+        "total": 39.42
       }
     },
     {
@@ -87,8 +87,8 @@
         "R00156"
       ],
       "deep": [
-        "R00175",
         "R01686",
+        "R00175",
         "R01228"
       ],
       "score": {
@@ -106,9 +106,9 @@
       "normal_colors": "YYY",
       "deep_colors": "YYY",
       "normal": [
+        "R02183",
         "R00156",
-        "R01840",
-        "R02183"
+        "R01840"
       ],
       "deep": [
         "R00377",
@@ -136,15 +136,15 @@
       ],
       "deep": [
         "R01086",
-        "R01405",
-        "R01228"
+        "R00359",
+        "R01259"
       ],
       "score": {
-        "damage": 14.84,
-        "sustain": 23.69,
-        "utility": 2.49,
-        "penalties": -7.0,
-        "total": 34.01
+        "damage": 18.63,
+        "sustain": 25.74,
+        "utility": 0.0,
+        "penalties": -9.5,
+        "total": 34.87
       }
     },
     {
@@ -155,20 +155,20 @@
       "deep_colors": "YGW",
       "normal": [
         "R01880",
-        "R00813",
-        "R01564"
+        "R02060",
+        "R00813"
       ],
       "deep": [
-        "R01228",
-        "R00454",
-        "R00175"
+        "R01259",
+        "R00342",
+        "R01228"
       ],
       "score": {
-        "damage": 10.38,
-        "sustain": 24.82,
-        "utility": 3.5,
-        "penalties": -5.0,
-        "total": 33.7
+        "damage": 8.5,
+        "sustain": 30.46,
+        "utility": 6.5,
+        "penalties": -11.5,
+        "total": 33.97
       }
     },
     {
@@ -178,13 +178,13 @@
       "normal_colors": "RRG",
       "deep_colors": "RRG",
       "normal": [
-        "R00813",
         "R01564",
+        "R00813",
         "R01880"
       ],
       "deep": [
-        "R00162",
         "R00175",
+        "R00162",
         "R00342"
       ],
       "score": {
@@ -193,30 +193,6 @@
         "utility": 3.5,
         "penalties": -5.5,
         "total": 30.46
-      }
-    },
-    {
-      "variant": "3 focus",
-      "vessel": "Scadutree Grail",
-      "rank": 1,
-      "normal_colors": "RRR",
-      "deep_colors": "RRR",
-      "normal": [
-        "R00813",
-        "R01423",
-        "R01564"
-      ],
-      "deep": [
-        "R00162",
-        "R00175",
-        "R01256"
-      ],
-      "score": {
-        "damage": 6.61,
-        "sustain": 20.47,
-        "utility": 3.5,
-        "penalties": -2.5,
-        "total": 28.08
       }
     },
     {
@@ -231,16 +207,40 @@
         "R01299"
       ],
       "deep": [
-        "R00342",
         "R01429",
+        "R00342",
+        "R01256"
+      ],
+      "score": {
+        "damage": 13.22,
+        "sustain": 17.88,
+        "utility": 0.0,
+        "penalties": -3.0,
+        "total": 28.09
+      }
+    },
+    {
+      "variant": "3 focus",
+      "vessel": "Scadutree Grail",
+      "rank": 1,
+      "normal_colors": "RRR",
+      "deep_colors": "RRR",
+      "normal": [
+        "R00813",
+        "R01564",
+        "R01423"
+      ],
+      "deep": [
+        "R01256",
+        "R00162",
         "R00175"
       ],
       "score": {
-        "damage": 14.59,
-        "sustain": 17.88,
-        "utility": 0.0,
-        "penalties": -4.5,
-        "total": 27.97
+        "damage": 6.61,
+        "sustain": 20.47,
+        "utility": 3.5,
+        "penalties": -2.5,
+        "total": 28.08
       }
     },
     {

@@ -1,6 +1,6 @@
 # Revenant: Holy (Wrath of Gold)
 
-> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build holy --min-focus 3`; re-run 2026-11-28 on the new relic DB. The new R02106 lifts the Revenant's Chalice to the top (35.1); the previous best, the Soot-Covered Urn, is unchanged at 33.9. Re-scored 2026-11-29 after the shared curse table (melee/ranged split): `Ultimate Art Charging Impaired` is now −3 instead of disqualifying and Sleep and Madness buildup cost −1.5 at range, so the Soot-Covered Urn tops the table with a 7-curse loadout (39.9); my pick is now a 2-curse Chalice line that keeps Night Invader through R01086 (35.1 → 36.7), and the Decrepit Goblet alternative swaps R01857 (Continuous HP Loss, now −12) for R00175 (34.0 → 35.5). Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
+> Run 2026-11-02 with `uv run scripts/revenant_incant.py --build holy --min-focus 3`; re-run 2026-11-28 on the new relic DB. The new R02106 lifts the Revenant's Chalice to the top (35.1); the previous best, the Soot-Covered Urn, is unchanged at 33.9. Re-scored 2026-11-29 after the shared curse table (melee/ranged split): `Ultimate Art Charging Impaired` is now −3 instead of disqualifying and Sleep and Madness buildup cost −1.5 at range, so the Soot-Covered Urn tops the table with a 7-curse loadout (39.9); my pick is now a 2-curse Chalice line that keeps Night Invader through R01086 (35.1 → 36.7), and the Decrepit Goblet alternative swaps R01857 (Continuous HP Loss, now −12) for R00175 (34.0 → 35.5). Re-run 2026-11-29 with the joint six-slot local search (greedy seeds, then the best single and two-slot swaps across both sides, scored exactly; not proven optimal): the Chalice (38.2 → 39.4), Revenant's Urn, Forgotten Goblet and Sealed Urn found better loadouts; my pick and the alternative are unchanged. Shared rules, sizes and sources: [revenant-incantation.md](revenant-incantation.md).
 >
 > **Requirements:** a `Wrath of Gold` spell relic, plus at least 3 copies of `Holy Attack Power Up` or `Improved Fundamentalist Incantations`.
 >
@@ -23,17 +23,17 @@ You own 3 `Wrath of Gold` relics: R01423 (red), R01840 (yellow) and R01880 (gree
 | Vessel | Total | Damage | Sustain | Utility | Penalties |
 |---|---|---|---|---|---|
 | Soot-Covered Revenant's Urn | 39.9 | 18.6 | 24.8 | 6.5 | −10.0 |
-| Revenant's Chalice | 38.2 | 9.9 | 28.8 | 6.0 | −6.5 |
+| Revenant's Chalice | 39.4 | 16.1 | 29.4 | 6.0 | −12.0 |
 | Decrepit Revenant's Goblet | 36.5 | 19.7 | 13.8 | 9.0 | −6.0 |
 | Sacred Erdtree Grail | 35.6 | 19.2 | 18.9 | 7.5 | −10.0 |
-| Revenant's Urn | 34.0 | 14.8 | 23.7 | 2.5 | −7.0 |
-| Forgotten Revenant's Goblet | 33.7 | 10.4 | 24.8 | 3.5 | −5.0 |
+| Revenant's Urn | 34.9 | 18.6 | 25.7 | 0.0 | −9.5 |
+| Forgotten Revenant's Goblet | 34.0 | 8.5 | 30.5 | 6.5 | −11.5 |
 | Revenant's Goblet | 30.5 | 6.6 | 25.9 | 3.5 | −5.5 |
+| Sealed Revenant's Urn | 28.1 | 13.2 | 17.9 | 0.0 | −3.0 |
 | Scadutree Grail | 28.1 | 6.6 | 20.5 | 3.5 | −2.5 |
-| Sealed Revenant's Urn | 28.0 | 14.6 | 17.9 | 0.0 | −4.5 |
 | Spirit Shelter Grail | 25.0 | 14.4 | 20.6 | 0.0 | −10.0 |
 
-Every row changed relics. The holy buff relics you own carry a lot of on-hit curses, and the shared ranged rule makes them cheap: R01228 (Madness), R01259 (Madness, Frost, Ultimate Art Charging Impaired), R00175 (Sleep), R01086 and R01259 (Ultimate Art Charging Impaired, which disqualified a relic here before) and R01405 (Death) now fill most top loadouts. With `--max-curses 3` the order is Chalice 36.7, Soot-Covered Urn 35.4, Decrepit Goblet 34.8.
+Every row changed relics. The holy buff relics you own carry a lot of on-hit curses, and the shared ranged rule makes them cheap: R01228 (Madness), R01259 (Madness, Frost, Ultimate Art Charging Impaired), R00175 (Sleep), R01086 and R01259 (Ultimate Art Charging Impaired, which disqualified a relic here before) now fill most top loadouts. With `--max-curses 3` the order is Chalice 37.3, Soot-Covered Urn 35.4, Decrepit Goblet 34.8; that Chalice is my pick with **R00342** Deep Polished Tranquil Scene (Improved Physical Damage Negation +2 *(curse: Reduced Flask HP Restoration)*; Holy Attack Power Up +2) in place of R01429, +0.6 for a third curse that costs −3.
 
 ## Best by score: Soot-Covered Revenant's Urn (Normal R Y Y / Deep R Y Y)
 
@@ -71,7 +71,7 @@ Every row changed relics. The holy buff relics you own carry a lot of on-hit cur
 - **`unverified_effect` flags:** none.
 - **Rally:** none. Rally is only scored at 25% here (claw hits), so the loadout gives it up for three holy buffs plus Night Invader.
 - **Why it changed:** `Ultimate Art Charging Impaired` used to disqualify a relic on Revenant. At −3, R01086's `Holy Attack Power Up +3` meets the 3-focus rule in a deep slot, which frees the white slot for R00156. The previous loadout (R00823, R01880, **R02106** Grand Luminous Scene (FP Restoration upon Hammer Attacks *(scored 0)*; Ultimate Art Auto Charge +3; Holy Attack Power Up +1) / **R00359** Deep Polished Drizzly Scene ([Scholar] Reduced FP consumption when using Character Skill on self *(wasted on Revenant)*; Holy Attack Power Up +4 *(curse: Reduced Intelligence and Dexterity)*), R00377, **R00454** Deep Polished Tranquil Scene (Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Poison Buildup When Below Max HP)*; Improved Incantations)) now scores 35.6 (damage 10.4, sustain 21.2, utility 6.0, penalties −2.0): 3 curses, rally +2, full Art gauge gain. Take it if you lean on Immortal March.
-- **Build file's Chalice (38.2):** damage 9.9, sustain 28.8, utility 6.0, penalties −6.5. R00823, R01880, R02106 / R01086, **R01228** Deep Grand Luminous Scene (Holy Attack Power Up +4 *(curse: Reduced Strength and Intelligence)*; Improved Lightning Damage Negation +2 *(curse: Reduced Intelligence and Dexterity)*; Improved Physical Damage Negation +1 *(curse: Taking Damage Causes Madness Buildup)*), R00454. 5 curses, including Madness buildup and Ultimate Art Charging Impaired.
+- **Build file's Chalice (39.4):** damage 16.1, sustain 29.4, utility 6.0, penalties −12.0. Same normal side as my pick (R00823, R01880, R00156) and R01086, with **R01259** Deep Grand Luminous Scene (Partial HP Restoration upon Post-Damage Attacks +2 *(curse: Ultimate Art Charging Impaired)*; Holy Attack Power Up +4 *(curse: Taking Damage Causes Madness Buildup)*; Improved Fire Damage Negation +1 *(curse: Taking Damage Causes Frost Buildup)*) and **R00342** Deep Polished Tranquil Scene (Improved Physical Damage Negation +2 *(curse: Reduced Flask HP Restoration)*; Holy Attack Power Up +2) in place of R00377 and R01429. It adds rally +2 and 11 points of sustain, but carries 5 curses: Ultimate Art Charging Impaired twice (−3 each; whether two copies slow the gauge further is unverified), Madness and Frost buildup on every hit (−1.5 each) and Reduced Flask HP Restoration (−3). No Dormant Powers, no `unverified_effect` flags. The joint six-slot search found it (the old split search topped out at 38.2 here); I'd still take the 2-curse line over two `Taking Damage` buildups.
 
 ## Alternative: Decrepit Revenant's Goblet (Normal R R Y / Deep R R Y)
 

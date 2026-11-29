@@ -11,7 +11,7 @@
         "--weapon",
         "hammer"
       ],
-      "generated_at": "2026-11-29T05:05:00Z",
+      "generated_at": "2026-11-29T16:44:17Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "undertaker_successive",
@@ -28,7 +28,7 @@
         "--weapon",
         "dual"
       ],
-      "generated_at": "2026-11-29T05:05:56Z",
+      "generated_at": "2026-11-29T16:44:30Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "undertaker_successive",
@@ -47,8 +47,8 @@
       "normal_colors": "GGB",
       "deep_colors": "YRR",
       "normal": [
-        "R01101",
         "R01931",
+        "R01101",
         "R00823"
       ],
       "deep": [
@@ -77,15 +77,15 @@
       ],
       "deep": [
         "R00467",
-        "R01065",
+        "R01257",
         "R00128"
       ],
       "score": {
         "damage": 43.71,
-        "sustain": 36.33,
-        "utility": 13.0,
-        "penalties": -13.82,
-        "total": 79.22
+        "sustain": 47.65,
+        "utility": 10.0,
+        "penalties": -21.88,
+        "total": 79.47
       }
     },
     {
@@ -96,20 +96,20 @@
       "deep_colors": "BGG",
       "normal": [
         "R00823",
-        "R01101",
-        "R01931"
+        "R01931",
+        "R01101"
       ],
       "deep": [
-        "R01097",
-        "R00462",
+        "R00467",
+        "R01257",
         "R01949"
       ],
       "score": {
-        "damage": 17.26,
-        "sustain": 59.89,
+        "damage": 30.39,
+        "sustain": 61.57,
         "utility": 4.0,
-        "penalties": -6.0,
-        "total": 75.15
+        "penalties": -17.5,
+        "total": 78.46
       }
     },
     {
@@ -119,21 +119,21 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
-        "R00871",
+        "R01931",
         "R01101",
-        "R01931"
+        "R00871"
       ],
       "deep": [
         "R01949",
-        "R02012",
-        "R02108"
+        "R00462",
+        "R01257"
       ],
       "score": {
-        "damage": 17.26,
-        "sustain": 44.81,
+        "damage": 23.89,
+        "sustain": 55.17,
         "utility": 10.0,
-        "penalties": -1.5,
-        "total": 70.57
+        "penalties": -17.0,
+        "total": 72.06
       }
     },
     {
@@ -149,15 +149,15 @@
       ],
       "deep": [
         "R00467",
-        "R01065",
+        "R01257",
         "R00128"
       ],
       "score": {
         "damage": 45.71,
-        "sustain": 36.33,
-        "utility": 13.0,
-        "penalties": -13.82,
-        "total": 81.22
+        "sustain": 47.65,
+        "utility": 10.0,
+        "penalties": -21.88,
+        "total": 81.47
       }
     },
     {
@@ -167,8 +167,8 @@
       "normal_colors": "GGB",
       "deep_colors": "YRR",
       "normal": [
-        "R01101",
         "R01931",
+        "R01101",
         "R00823"
       ],
       "deep": [
@@ -192,20 +192,20 @@
       "deep_colors": "BGG",
       "normal": [
         "R00823",
-        "R01101",
-        "R01931"
+        "R01931",
+        "R01101"
       ],
       "deep": [
-        "R01097",
-        "R00462",
+        "R00467",
+        "R01257",
         "R01949"
       ],
       "score": {
-        "damage": 17.26,
-        "sustain": 59.89,
+        "damage": 30.39,
+        "sustain": 61.57,
         "utility": 4.0,
-        "penalties": -6.0,
-        "total": 75.15
+        "penalties": -17.5,
+        "total": 78.46
       }
     },
     {
@@ -215,21 +215,21 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
-        "R00871",
+        "R01931",
         "R01101",
-        "R01931"
+        "R00871"
       ],
       "deep": [
         "R01949",
-        "R02012",
-        "R02108"
+        "R00462",
+        "R01257"
       ],
       "score": {
-        "damage": 17.26,
-        "sustain": 44.81,
+        "damage": 23.89,
+        "sustain": 55.17,
         "utility": 10.0,
-        "penalties": -1.5,
-        "total": 70.57
+        "penalties": -17.0,
+        "total": 72.06
       }
     }
   ]

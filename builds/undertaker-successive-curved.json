@@ -11,7 +11,7 @@
         "--weapon",
         "curved"
       ],
-      "generated_at": "2026-11-29T05:04:23Z",
+      "generated_at": "2026-11-29T16:44:22Z",
       "relic_scan": "20261128T193306Z",
       "scorer": {
         "config": "undertaker_successive",
@@ -55,8 +55,8 @@
       "deep_colors": "BGG",
       "normal": [
         "R02086",
-        "R01101",
-        "R01931"
+        "R01931",
+        "R01101"
       ],
       "deep": [
         "R00669",
@@ -78,8 +78,8 @@
       "normal_colors": "GGB",
       "deep_colors": "YRR",
       "normal": [
-        "R01101",
         "R01931",
+        "R01101",
         "R01031"
       ],
       "deep": [
@@ -102,14 +102,14 @@
       "normal_colors": "GGG",
       "deep_colors": "GGG",
       "normal": [
+        "R01931",
         "R00722",
-        "R01101",
-        "R01931"
+        "R01101"
       ],
       "deep": [
         "R00534",
-        "R01257",
-        "R01949"
+        "R01949",
+        "R01257"
       ],
       "score": {
         "damage": 30.08,
