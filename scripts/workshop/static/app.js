@@ -372,7 +372,6 @@ async function showEditor(st) {
 
 function summaryHtml(st) {
   const items = loadoutRelics(st);
-  const relics = items.map((x) => x.relic).filter(Boolean);
   const curses = [];
   const dormant = [];
   const unverified = [];
@@ -440,7 +439,6 @@ function summaryHtml(st) {
       ${unverified.length ? `<span class="fact bad" title="${esc(unverified.join("\n"))}">Unverified: ${unverified.length}</span>` : ""}
       ${wasted.length ? `<span class="fact" title="${esc(wasted.join("\n"))}">Wasted tags: ${wasted.length}</span>` : ""}
       ${empty ? `<span class="fact warn">Empty slots: ${empty}</span>` : ""}
-      <span class="fact">${relics.length} relics</span>
     </div>`;
 }
 
