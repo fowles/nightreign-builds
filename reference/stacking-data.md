@@ -14,7 +14,7 @@ Checked 2026-11-28 against [ParaphrazeTutorials/nightreign-data-tools](https://g
 | Attack buffs stack (Physical/element Attack Up, Affinity, Sorceries/Incantations, weapon class, Guard Counters, ISA, Crits) | `SelfStacking = 1` on every one |
 | Conditional attack buffs count highest tier only **(unverified)**: grease, `... in Vicinity Improves Attack Power`, `Taking attacks improves attack power`, `3+ X Equipped` | `SelfStacking = 0`: duplicates don't stack |
 | `Attack power increased for each Night Invader defeated`: copies don't stack **(unverified)** | `SelfStacking = 0` |
-| wiki.gg: `Partial HP Restoration +1` and `+2` stack with each other **(unverified)** | Description: each tier "does not stack with similar effects", except `+1` and `+2` with each other. Duplicates `SelfStacking = 0` |
+| wiki.gg: `Partial HP Restoration +1` and `+2` stack with each other **(unverified)** | Description: each tier "does not stack with similar effects", except `+1` and `+2` with each other. Duplicates `SelfStacking = 0`. **Adopted:** the pair's multipliers multiply (`RALLY_PAIR`) |
 | Rally `+1`/`+2` heal 25% / 35% more | `1.25x` / `1.35x` |
 | `Improved Initial Standard Attack` 15% | `1.15x` |
 | `Improved Critical Hits` 18% | `1.18x` |

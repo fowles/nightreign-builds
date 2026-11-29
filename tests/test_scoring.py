@@ -148,3 +148,35 @@ class RequirementTest(unittest.TestCase):
         self.assertIn("Glass Necklace", b.broken([relics["R00823"]]))
         self.assertNotIn("Glass Necklace", b.broken([relics["R01931"]]))
         self.assertNotIn("Glass Necklace", scoring.get("undertaker_successive", no_necklace=True).broken([relics["R00823"]]))
+
+
+def fake_relic(rid, *texts):
+    from scoring.relics import Relic
+
+    return Relic({"relic_id": rid, "relic": {"name": rid, "color": "Red", "kind": "standard", "flags": [],
+                                              "effects": [{"text": t, "curse": None} for t in texts]}})
+
+
+class StackingTest(unittest.TestCase):
+    RALLY = "Partial HP Restoration upon Post-Damage Attacks"
+
+    def sustain(self, *texts):
+        b = scoring.get("guardian_sustain")
+        return b.breakdown([fake_relic(f"X{i}", t) for i, t in enumerate(texts)])["sustain"]
+
+    def test_rally_plus1_and_plus2_multiply(self):
+        b = scoring.get("guardian_sustain")
+        one, two = self.sustain(f"{self.RALLY} +1"), self.sustain(f"{self.RALLY} +2")
+        pair = self.sustain(f"{self.RALLY} +1", f"{self.RALLY} +2")
+        bars = 1.5 * 1.25 * 1.35
+        expected = b.sustain([Pct(0, "heal", "self", bars)])
+        self.assertAlmostEqual(pair, expected, places=6)
+        self.assertGreater(pair, max(one, two))
+
+    def test_base_rally_does_not_stack(self):
+        self.assertAlmostEqual(self.sustain(self.RALLY, f"{self.RALLY} +2"), self.sustain(f"{self.RALLY} +2"))
+        self.assertAlmostEqual(self.sustain(f"{self.RALLY} +1", f"{self.RALLY} +1"), self.sustain(f"{self.RALLY} +1"))
+
+    def test_max_hp_copies_multiply(self):
+        one = self.sustain("Increased Maximum HP")
+        self.assertGreater(self.sustain("Increased Maximum HP", "Increased Maximum HP"), 2 * one)

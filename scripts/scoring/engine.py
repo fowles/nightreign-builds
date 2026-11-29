@@ -6,7 +6,7 @@ needs logic that tables can't express. Instances never share mutable state,
 so any number of builds (and variants) can score side by side.
 """
 from .damage import coverage_slices, damage_points
-from .model import CATEGORIES, DEFENSE_STACKING, POINTS_PER_PCT, RALLY, Pct
+from .model import CATEGORIES, DEFENSE_STACKING, POINTS_PER_PCT, RALLY, RALLY_PAIR, Pct
 from .sustain import sustain_points
 from .vessels import load_vessels
 
@@ -29,6 +29,7 @@ class Ctx:
         self.slices = None
         self.bars_extra = 0.0  # max-HP bars per fight added (or lost) in the penalty eHP product
         self.maxhp_curse = []  # extra max-HP percentages from curses, applied in the penalty product
+        self.rally_tiers = set()  # Rally tiers on the loadout (RALLY_PAIR stacks)
 
 
 class Build:
@@ -234,6 +235,8 @@ class Build:
             for fam, tier in rt:
                 if tier > tiers.get(fam, -1):
                     tiers[fam] = tier
+                if fam == RALLY:
+                    ctx.rally_tiers.add(tier)
             for cat, v in always:
                 if isinstance(v, Pct):
                     pcts.append(v)
@@ -248,6 +251,10 @@ class Build:
             ctx.starts += r.start
             if unverified:
                 parts["penalties"] += unverified
+        if all(t in ctx.rally_tiers for t in RALLY_PAIR):
+            for cat, w in self.table.get(RALLY, ()):
+                if (RALLY, cat) in best:
+                    best[(RALLY, cat)] = self.rally_pair(w)
         for (fam, cat), v in best.items():
             if isinstance(v, Pct):
                 pcts.append(v)
@@ -257,6 +264,17 @@ class Build:
             ctx.maxhp_curse = [self.curse_maxhp[c] for c, n in curses.items() if c in self.curse_maxhp for _ in range(n)]
         ctx.slices = self.base_slices(ctx)
         return ctx
+
+    @staticmethod
+    def rally_pair(w):
+        """Weight of Rally +1 and +2 together: their multipliers over the base tier multiply."""
+        base, one, two = w[0], w[min(1, len(w) - 1)], w[min(2, len(w) - 1)]
+        if not base:
+            return max(one, two)
+        if isinstance(base, Pct):
+            size = one.size * two.size / base.size
+            return Pct(float(one) * float(two) / float(base), base.kind, base.scope, size)
+        return one * two / base
 
     def breakdown(self, relics, report=None):
         """Score split into damage / sustain / utility / penalties; values sum to the total."""
